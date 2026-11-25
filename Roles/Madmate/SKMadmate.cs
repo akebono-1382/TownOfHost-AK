@@ -19,7 +19,7 @@ public sealed class SKMadmate : RoleBase, IKillFlashSeeable, IDeathReasonSeeable
             "sm",
             OptionSort: (1, 0),
             introSound: () => GetIntroSound(RoleTypes.Impostor),
-            assignInfo: new RoleAssignInfo(CustomRoles.Madmate, CustomRoleTypes.Madmate)
+            assignInfo: new RoleAssignInfo(CustomRoles.SKMadmate, CustomRoleTypes.Madmate)
             {
                 AssignCountRule = new(0, 15, 1),
                 IsInitiallyAssignableCallBack = () => false

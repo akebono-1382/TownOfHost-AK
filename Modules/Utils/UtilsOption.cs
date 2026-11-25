@@ -934,10 +934,14 @@ namespace TownOfHost
                 case From.RevolutionaryHostRoles: Fromtext += $"<#3cb371>RevolutionaryHostRoles</color>"; break;
                 case From.Love_Couple_Mod: Fromtext += "<#ff6be4>Love Couple Mod</color>"; break;
                 case From.TownOfHost_K: Fromtext += "<#00bfff>TownOfHost-K</color>"; break;
-                case From.TownOfHost_hamo: Fromtext += "<#fb85ff>Town Of Host-hamo</color>"; break;
-                case From.TownOfHost_Pko: Fromtext += "<#FF9631>Town Of Host-Pko</color>"; break;
+                case From.TownOfHost_hamo: Fromtext += "<#fb85ff>TownOfHost-hamo</color>"; break;
+                case From.TownOfHost_Pko: Fromtext += "<#FF9631>TownOfHost-Pko</color>"; break;
+                case From.Endless_Host_Roles: Fromtext += "<#00ffff>EndlessHostRoles</color>"; break;
             }
-            if (role is CustomRoles.MadSuicide) Fromtext += "  <#000000>(<#ff1919>崇拝者</color>)</color>";
+            if (Main.UseingJapanese)
+            {
+                if (role is CustomRoles.MadSuicide) Fromtext += "  <#000000>(<#ff1919>崇拝者</color>)</color>";
+            }
             return Fromtext;
         }
         public static void SetVision(this IGameOptions opt, bool HasImpVision)
