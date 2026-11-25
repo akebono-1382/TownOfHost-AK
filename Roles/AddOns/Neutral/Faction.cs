@@ -12,10 +12,10 @@ class Faction
     public static OptionItem CantKillFaction;
     public static void SetUpOption()
     {
-        Options.SetupRoleOptions(19600, TabGroup.Addons, CustomRoles.Faction, new(1, 1, 1), fromtext: UtilsOption.GetFrom(From.TownOfHost_K));
-        CanSeeFactionMate = BooleanOptionItem.Create(19611, "CanSeeFactionMate", false, TabGroup.Addons, false).SetSubRoleOptionItem(CustomRoles.Faction);
-        CantKillFaction = BooleanOptionItem.Create(19613, "CantKillFaction", false, TabGroup.Addons, false).SetSubRoleOptionItem(CustomRoles.Faction);
-        ObjectOptionitem.Create(19612, "AddonOption", true, "", TabGroup.Addons).SetOptionName(() => "Assign Option").SetSubRoleOptionItem(CustomRoles.Faction);
+        Options.SetupRoleOptions(19600, TabGroup.Combinations, CustomRoles.Faction, new(1, 1, 1), fromtext: UtilsOption.GetFrom(From.TownOfHost_K));
+        CanSeeFactionMate = BooleanOptionItem.Create(19611, "CanSeeFactionMate", false, TabGroup.Combinations, false).SetSubRoleOptionItem(CustomRoles.Faction);
+        CantKillFaction = BooleanOptionItem.Create(19613, "CantKillFaction", false, TabGroup.Combinations, false).SetSubRoleOptionItem(CustomRoles.Faction);
+        ObjectOptionitem.Create(19612, "AddonOption", true, "", TabGroup.Combinations).SetOptionName(() => "Assign Option").SetSubRoleOptionItem(CustomRoles.Faction);
 
         var id = 19620;
         List<CustomRoles> AddWinners = [CustomRoles.Amanojaku];
@@ -30,7 +30,7 @@ class Faction
                 AddWinners.Add(role);
                 continue;
             }
-            var option = BooleanOptionItem.Create(id++, "AssingroleType", true, TabGroup.Addons, false).SetSubRoleOptionItem(CustomRoles.Faction).SetEnabled(() =>
+            var option = BooleanOptionItem.Create(id++, "AssingroleType", true, TabGroup.Combinations, false).SetSubRoleOptionItem(CustomRoles.Faction).SetEnabled(() =>
             {
                 if (role is not CustomRoles.Jackal) return role.IsEnable();
 
@@ -46,7 +46,7 @@ class Faction
 
         foreach (var role in AddWinners)
         {
-            var option = BooleanOptionItem.Create(id++, "AssingroleType", true, TabGroup.Addons, false).SetSubRoleOptionItem(CustomRoles.Faction).SetEnabled(() => role.IsEnable());
+            var option = BooleanOptionItem.Create(id++, "AssingroleType", true, TabGroup.Combinations, false).SetSubRoleOptionItem(CustomRoles.Faction).SetEnabled(() => role.IsEnable());
             option.ReplacementDictionary = new Dictionary<string, string> { { "%roletype%", UtilsRoleText.GetRoleColorAndtext(role) } };
 
             if (!OptionRole.TryAdd(role, option))

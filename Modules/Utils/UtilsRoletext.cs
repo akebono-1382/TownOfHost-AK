@@ -136,7 +136,14 @@ namespace TownOfHost
                             {
                                 break;
                             }
-                            roleText = Utils.ColorString(roleColor, GetString("Last-")) + roleText;
+                            roleText = ColorString(roleColor, GetString("Last-")) + roleText;
+                            break;
+                        case CustomRoles.OneWolf:
+                            if (Options.ChRoleText.GetBool())
+                            {
+                                break;
+                            }
+                            roleText = GetRoleColorAndtext(CustomRoles.OneWolf) + roleText;
                             break;
                     }
                 }
@@ -197,7 +204,7 @@ namespace TownOfHost
                         case CustomRoles.News: sb.Append(News.SubRoleMark); break;
                         case CustomRoles.Notice: sb.Append(Notice.SubRoleMark); break;
                         case CustomRoles.Sunglasses: sb.Append(Sunglasses.SubRoleMark); break;
-                        case CustomRoles.OneWolf: sb.Append(OneWolf.SubRoleMark); break;
+                        case CustomRoles.OneWolf: if (Options.ChRoleText.GetBool()) sb.Append(OneWolf.SubRoleMark); break;
                         case CustomRoles.Workhorse: sb.Append(Workhorse.SubRoleMark); break;
                     }
                 }
@@ -560,8 +567,7 @@ namespace TownOfHost
                 {
                     if (role is CustomRoles.NotAssigned or
                                 CustomRoles.LastImpostor or
-                                CustomRoles.LastNeutral
-                                //従来のラスト表示を使うならcontinue
+                                CustomRoles.LastNeutral or CustomRoles.OneWolf
                                 && Options.ChRoleText.GetBool() is false
                                 //or CustomRoles.Amanojaku
                     ) continue;

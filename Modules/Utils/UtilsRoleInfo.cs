@@ -36,7 +36,7 @@ namespace TownOfHost
                 // Impostor役職
                 roleCommands.Add((CustomRoles)(-1), $"【=== {GetString("Impostor")} ===】");  // 区切り用
                 roleCommands.Add(CustomRoles.Shapeshifter, "She");
-                //roleCommands.Add(CustomRoles.Phantom, "Pha");//アプデ対応用 仮
+                roleCommands.Add(CustomRoles.Phantom, "Pha");//アプデ対応用 仮
                 roleCommands.Add(CustomRoles.Viper, "vi");
                 ConcatCommands(CustomRoleTypes.Impostor);
 

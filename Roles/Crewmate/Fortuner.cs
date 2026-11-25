@@ -86,7 +86,8 @@ public sealed class Fortuner : RoleBase, IKiller
         CustomRoles.OneWolf,
         CustomRoles.Stack,
         CustomRoles.Connecting,
-        CustomRoles.Absorb
+        CustomRoles.Absorb,
+        CustomRoles.Amanojaku
     ];
 
     public static void SetUpOptionItem()

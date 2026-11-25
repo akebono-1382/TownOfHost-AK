@@ -69,10 +69,7 @@ class GhostRoleCore
     {
         // Add-Ons
         Amanojaku.SetupCustomOption();
-        LastImpostor.SetupCustomOption();
-        LastNeutral.SetupCustomOption();
         Stack.SetupCustomOption();
-        Notice.SetupCustomOption();
 
         ObjectOptionitem.Create(1_000_116, "Buff-Addon", true, null, TabGroup.Addons)
             .SetOptionName(() => "Buff Add-on").SetColor(UtilsRoleText.GetRoleColor(CustomRoles.Moon)).SetTag(CustomOptionTags.Role);
@@ -82,6 +79,8 @@ class GhostRoleCore
         MagicHand.SetupCustomOption();
         Powerful.SetupCustomOption();
         Connecting.SetupCustomOption();
+        LastImpostor.SetupCustomOption();
+        LastNeutral.SetupCustomOption();
         Watching.SetupCustomOption();
         PlusVote.SetupCustomOption();
         Tiebreaker.SetupCustomOption();
@@ -115,6 +114,8 @@ class GhostRoleCore
         Water.SetupCustomOption();
         Clumsy.SetupCustomOption();
         Slacker.SetupCustomOption();
+        Notice.SetupCustomOption();
+
         //ゆーれーやくしょく
         ObjectOptionitem.Create(1_000_118, "Madmate", true, null, TabGroup.GhostRoles)
             .SetOptionName(() => "Mad Ghost").SetColor(ModColors.MadMateOrenge).SetTag(CustomOptionTags.Role);

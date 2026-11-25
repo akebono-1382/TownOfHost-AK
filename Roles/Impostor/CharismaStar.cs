@@ -101,7 +101,6 @@ public sealed class CharismaStar : RoleBase, IImpostor, IUsePhantomButton, IDoub
     public bool DoubleAction(PlayerControl killer, PlayerControl target)
     {
         Player.RpcResetAbilityCooldown();
-
         return true;
     }
 
