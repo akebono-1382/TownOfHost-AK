@@ -467,6 +467,7 @@ namespace TownOfHostY
                     callId = (byte)RpcCalls.ProtectPlayer;
                     break;
             }
+            Modules.RpcTrace.Rpc(targetNetId, callId, targetClientId);
 
             // 送るたびに名前を探すのは重いので、ログを出す時だけ(普段は SendRPC のログは出さない)
             if (!Logger.IsEnabled("SendRPC")) return;

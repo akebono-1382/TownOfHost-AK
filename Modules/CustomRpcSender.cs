@@ -128,6 +128,7 @@ namespace TownOfHostY
             stream.StartMessage(2);
             stream.WritePacked(targetNetId);
             stream.Write(callId);
+            Modules.RpcTrace.Rpc(targetNetId, callId, currentRpcTarget);
 
             currentState = State.InRpc;
             return this;

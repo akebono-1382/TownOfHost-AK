@@ -33,7 +33,10 @@ namespace TownOfHostY
         {
             if (Tasks.Count == 0) return;
             TasksToRemove.Clear();
-            for (int i = 0; i < Tasks.Count; i++)
+            // この回の処理中に作られた LateTask は次のフレームから数える
+            // (同じ回で動かすと、すぐ次の LateTask を作る処理が 1 フレームの中で何千回も繰り返されて固まる)
+            int count = Tasks.Count;
+            for (int i = 0; i < count; i++)
             {
                 var task = Tasks[i];
                 try

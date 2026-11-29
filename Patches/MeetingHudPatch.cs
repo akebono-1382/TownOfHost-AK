@@ -258,27 +258,41 @@ public static class MeetingHudPatch
                         ChatUpdatePatch.DoBlockChat = false;
                         return;
                     }
-                    foreach (var seen in Main.AllPlayerControls)
+                    // チャット用の名前を送る。全員分(人数 × 人数)を 1 回で送ると、公式サーバーに送りすぎ(Hacking)で
+                    // 切断されることがあるので、見る人 1 人ずつ 0.1 秒あけて送る(15 人で約 1.5 秒)
+                    var seers = Main.AllPlayerControls.ToArray();
+                    if (seers.Length == 0) ChatUpdatePatch.DoBlockChat = false;
+                    for (int i = 0; i < seers.Length; i++)
                     {
-                        var seenName = seen.GetRealName(isMeeting: true);
-                        var coloredName = Utils.ColorString(seen.GetRoleColor(true), seenName);
-                        foreach (var seer in Main.AllPlayerControls)
+                        var seer = seers[i];
+                        var last = i == seers.Length - 1;
+                        _ = new LateTask(() =>
                         {
-                            seen.RpcSetNamePrivate(
-                                seer == seen ? coloredName : seenName,
-                                true,
-                                seer);
-                        }
-                    }
+                            if (GameStates.IsMeeting && seer != null)
+                            {
+                                foreach (var seen in Main.AllPlayerControls)
+                                {
+                                    var seenName = seen.GetRealName(isMeeting: true);
+                                    seen.RpcSetNamePrivate(
+                                        seer == seen ? Utils.ColorString(seen.GetRoleColor(true), seenName) : seenName,
+                                        true,
+                                        seer);
+                                }
+                            }
+                            if (!last) return;
+                            if (GameStates.IsMeeting)
+                            {
+                                foreach (var pc in Main.AllPlayerControls)
+                                {
+                                    if (!Main.ShowRoleInfoAtMeeting.Contains(pc.PlayerId)) continue;
 
-                    foreach (var pc in Main.AllPlayerControls)
-                    {
-                        if (!Main.ShowRoleInfoAtMeeting.Contains(pc.PlayerId)) continue;
-
-                        Utils.ShowMyRoleInfo(pc, pc.PlayerId);
-                        Main.ShowRoleInfoAtMeeting.Remove(pc.PlayerId);
+                                    Utils.ShowMyRoleInfo(pc, pc.PlayerId);
+                                    Main.ShowRoleInfoAtMeeting.Remove(pc.PlayerId);
+                                }
+                            }
+                            ChatUpdatePatch.DoBlockChat = false;
+                        }, i * 0.1f, "");
                     }
-                    ChatUpdatePatch.DoBlockChat = false;
                 }, 3f, "SetName To Chat");
                 // 通報者と死体が同じ人の古い形の強制会議だけ(今の強制会議は普通の会議と同じ処理をするので出さない)
                 if (ReportDeadBodyPatch.SpecialMeeting && ReportDeadBodyPatch.ReportTarget != null)

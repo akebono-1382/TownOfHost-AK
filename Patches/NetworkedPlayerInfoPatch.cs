@@ -66,6 +66,7 @@ class GameDataSerializePatch
         restoreColor = null;
         if (!__result || __instance == null || CustomNetObject.SerializingSprite || Roles.Madmate.MadUnknown.SerializingDisguise) return;
         if (!AmongUsClient.Instance || !AmongUsClient.Instance.AmHost || !GameStates.IsInGame) return;
+        Modules.RpcTrace.Other($"Data({__instance.PlayerId})", __instance.NetId);
         // マッドアンノウンに姿を変えられた人のデータが送られたら、ほかの人の画面の色・名前をかけ直す
         Roles.Madmate.MadUnknown.OnDataSerialized(__instance.PlayerId);
         // データが届くと、その人の名前が全員の画面でマーク(印)の無い名前に戻るので、名前を送り直す
@@ -105,6 +106,12 @@ public static class NameResync
 {
     private static readonly System.Collections.Generic.HashSet<byte> pending = new();
     private static bool scheduled;
+    private static float lastRunAt = -100f;
+    /// <summary>
+    /// 送り直しの最短間隔(秒)。1 回の送り直しで「人数 × 人数」個の名前を送るので、続けて何回も送ると
+    /// 公式サーバーに送りすぎ(Hacking)で切断される(15 人だと 1 回 210 個。試合の始まりはデータが何度も送られる)
+    /// </summary>
+    private const float MinInterval = 1.5f;
 
     public static void Request(byte playerId)
     {
@@ -112,10 +119,29 @@ public static class NameResync
         pending.Add(playerId);
         if (scheduled) return;
         scheduled = true;
+        Schedule(0.3f);
+    }
+
+    private static void Schedule(float delay)
+    {
         _ = new LateTask(() =>
         {
+            if (!GameStates.IsInGame || Main.LastNotifyNames == null) { pending.Clear(); scheduled = false; return; }
+            // イントロの間は送らない(イントロの間はデータが何度も送られる。終わってからまとめて 1 回だけ送る)
+            if (!Main.introDestroyed)
+            {
+                Schedule(0.5f);
+                return;
+            }
+            // 前の送り直しから間を空ける(その間に来た分はまとめて送る)
+            var wait = lastRunAt + MinInterval - UnityEngine.Time.realtimeSinceStartup;
+            if (wait > 0.05f)
+            {
+                Schedule(wait);
+                return;
+            }
             scheduled = false;
-            if (!GameStates.IsInGame || Main.LastNotifyNames == null) { pending.Clear(); return; }
+            lastRunAt = UnityEngine.Time.realtimeSinceStartup;
             foreach (var id in pending)
             {
                 foreach (var seer in Main.AllPlayerControls)
@@ -127,6 +153,7 @@ public static class NameResync
             }
             pending.Clear();
             Utils.NotifyRoles(isForMeeting: GameStates.IsMeeting);
-        }, 0.3f, "NameResync");
+        }, delay, "NameResync");
     }
 }
+

@@ -70,6 +70,8 @@ namespace TownOfHostY
             try
             {
                 Logger.Info($"切断(理由:{reason}:{stringReason}, ping:{__instance?.Ping})", "Session");
+                // 送りすぎなどで切断された時は、直前に送った通信を書き出す
+                if (reason is DisconnectReasons.Hacking or DisconnectReasons.Error) Modules.RpcTrace.Dump($"{reason}");
 
                 if (AmongUsClient.Instance.AmHost && GameStates.InGame)
                 {

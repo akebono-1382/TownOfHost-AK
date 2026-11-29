@@ -1,0 +1,63 @@
+using System.Text;
+using HarmonyLib;
+using UnityEngine;
+
+namespace TownOfHostY.Modules;
+
+/// <summary>
+/// 送った通信の記録 (TOH_Zero)。直近の 200 件だけを覚えておき、ホストが「Hacking」で切断された時だけログに書き出す
+/// (公式サーバーに送りすぎ・おかしな通信と判断されて切断された時に、直前に何を送ったか分かるように)
+/// </summary>
+public static class RpcTrace
+{
+    private const int Size = 200;
+    private static readonly float[] times = new float[Size];
+    private static readonly string[] kinds = new string[Size];
+    private static readonly uint[] netIds = new uint[Size];
+    private static readonly int[] targets = new int[Size];
+    private static int count;
+
+    /// <summary>RPC(callId)を 1 つ送った</summary>
+    public static void Rpc(uint netId, byte callId, int targetClientId) => Add(null, callId, netId, targetClientId);
+    /// <summary>そのほかの送信(まとめて送るメッセージ・データ)</summary>
+    public static void Other(string kind, uint netId = 0, int targetClientId = -1) => Add(kind, 0, netId, targetClientId);
+
+    private static void Add(string kind, byte callId, uint netId, int target)
+    {
+        var i = count % Size;
+        times[i] = Time.realtimeSinceStartup;
+        kinds[i] = kind ?? ("#" + callId);
+        netIds[i] = netId;
+        targets[i] = target;
+        count++;
+    }
+
+    /// <summary>覚えている分をログに書き出す</summary>
+    public static void Dump(string reason)
+    {
+        if (count == 0) return;
+        var now = Time.realtimeSinceStartup;
+        var n = Mathf.Min(count, Size);
+        var sb = new StringBuilder();
+        sb.Append($"切断({reason})の直前に送った通信 {n}件 (古い順。秒は切断の何秒前か)");
+        // 1 秒ごとの件数
+        var perSecond = new int[6];
+        for (int k = count - n; k < count; k++)
+        {
+            var i = k % Size;
+            var ago = now - times[i];
+            if (ago < 6f) perSecond[(int)ago]++;
+            sb.Append($"\n  -{ago:0.00}s {Name(kinds[i])} net:{netIds[i]} to:{(targets[i] < 0 ? "All" : targets[i].ToString())}");
+        }
+        sb.Append($"\n  件数/秒(直前から): {string.Join(", ", perSecond)}");
+        Logger.Info(sb.ToString(), "RpcTrace");
+    }
+
+    private static string Name(string kind)
+    {
+        if (kind == null || kind.Length < 2 || kind[0] != '#') return kind;
+        if (!byte.TryParse(kind.Substring(1), out var id)) return kind;
+        return $"{RPC.GetRpcName(id)}({id})";
+    }
+
+}
