@@ -1599,6 +1599,19 @@ public static class Utils
     private static StringBuilder TargetSuffix = new(20);
     public static void NotifyRoles(bool isForMeeting = false, PlayerControl SpecifySeer = null, bool NoCache = false, bool ForceLoop = false)
     {
+        // この中で送る名前はためておき、最後にまとめて送る(Modules.NameSender)
+        Modules.NameSender.BeginBatch();
+        try
+        {
+            NotifyRolesInner(isForMeeting, SpecifySeer, NoCache, ForceLoop);
+        }
+        finally
+        {
+            Modules.NameSender.EndBatch();
+        }
+    }
+    private static void NotifyRolesInner(bool isForMeeting, PlayerControl SpecifySeer, bool NoCache, bool ForceLoop)
+    {
         if (!AmongUsClient.Instance.AmHost) return;
         if (Main.AllPlayerControls == null) return;
 

@@ -166,11 +166,9 @@ static class ExtendedPlayerControl
             catch { }
             return;
         }
-        MessageWriter writer = AmongUsClient.Instance.StartRpcImmediately(player.NetId, (byte)RpcCalls.SetName, Hazel.SendOption.Reliable, clientId);
-        writer.Write(player.Data.NetId);
-        writer.Write(name);
-        writer.Write(DontShowOnModdedClient);
-        AmongUsClient.Instance.FinishRpcImmediately(writer);
+        // まとめて、ペースを守って送る(一度にたくさん送ると公式サーバーに切断されるため)
+        if (clientId < 0) return;
+        Modules.NameSender.Enqueue(player, seer, clientId, name, DontShowOnModdedClient);
     }
     public static void RpcSetRoleDesync(this PlayerControl player, RoleTypes role, int clientId, bool canOverrideRole = false)
     {

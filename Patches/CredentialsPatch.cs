@@ -200,6 +200,7 @@ namespace TownOfHostY
                 __instance.ShowModStamp();
 
                 LateTask.Update(Time.deltaTime);
+                Modules.NameSender.Update();
                 CheckMurderPatch.Update();
             }
             public static void Postfix(ModManager __instance)

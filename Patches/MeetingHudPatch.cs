@@ -270,13 +270,21 @@ public static class MeetingHudPatch
                         {
                             if (GameStates.IsMeeting && seer != null)
                             {
-                                foreach (var seen in Main.AllPlayerControls)
+                                Modules.NameSender.BeginBatch(); // この人あての名前はまとめて送る
+                                try
                                 {
-                                    var seenName = seen.GetRealName(isMeeting: true);
-                                    seen.RpcSetNamePrivate(
-                                        seer == seen ? Utils.ColorString(seen.GetRoleColor(true), seenName) : seenName,
-                                        true,
-                                        seer);
+                                    foreach (var seen in Main.AllPlayerControls)
+                                    {
+                                        var seenName = seen.GetRealName(isMeeting: true);
+                                        seen.RpcSetNamePrivate(
+                                            seer == seen ? Utils.ColorString(seen.GetRoleColor(true), seenName) : seenName,
+                                            true,
+                                            seer);
+                                    }
+                                }
+                                finally
+                                {
+                                    Modules.NameSender.EndBatch();
                                 }
                             }
                             if (!last) return;
