@@ -223,9 +223,4 @@ public sealed class BountyHunter : RoleBase, IImpostor
             ResetTarget();  // ターゲットの選びなおし
         }
     }
-    public override bool OverrideAbilityButton(out string text)
-    {
-        text = "BountyHunterChange";
-            return true;
-            }
 }

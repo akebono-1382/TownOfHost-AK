@@ -327,10 +327,5 @@ class Penguin : RoleBase, IImpostor
             }
         }
     }
-    public override bool OverrideAbilityButton(out string text)
-    {
-        text = "Timer";
-            return true;
-            }
 
 }

@@ -18,12 +18,15 @@ public static class RoleButtonImages
     /// <summary>役職ごとの (ボタン, 画像ファイル)</summary>
     private static readonly Dictionary<CustomRoles, (Slot slot, string file)[]> Images = new()
     {
-        [CustomRoles.Sheriff] = new[] { (Slot.Kill, "ButtonSheriffKill.png") },
-        [CustomRoles.Sniper] = new[] { (Slot.Ability, "ButtonSniperShot.png") },
-        [CustomRoles.SerialKiller] = new[] { (Slot.Kill, "ButtonSerialKillerKill.png") },
-        [CustomRoles.Charger] = new[] { (Slot.Ability, "ButtonChargerAbility.png") },
-        [CustomRoles.BountyHunter] = new[] { (Slot.Kill, "ButtonBountyHunterKill.png") },
-        [CustomRoles.Arsonist] = new[] { (Slot.Kill, "ButtonArsonistDouse.png"), (Slot.Pet, "ButtonArsonistIgnite.png") },
+        // 画像は Resources/Button/ に置く(Cafuelatte さんが整理)
+        [CustomRoles.Sheriff] = new[] { (Slot.Kill, "Button.SheriffKill.png") },
+        [CustomRoles.Sniper] = new[] { (Slot.Ability, "Button.SniperShot.png") },
+        [CustomRoles.SerialKiller] = new[] { (Slot.Ability, "Button.SerialKillerSuicide.png") },
+        [CustomRoles.Charger] = new[] { (Slot.Ability, "Button.ChargerAbility.png") },
+        [CustomRoles.BountyHunter] = new[] { (Slot.Kill, "Button.BountyHunterKill.png") },
+        [CustomRoles.Arsonist] = new[] { (Slot.Kill, "Button.ArsonistDouse.png"), (Slot.Pet, "Button.ArsonistIgnite.png") },
+        [CustomRoles.Penguin] = new[] { (Slot.Ability, "Button.Timer.png") },
+        [CustomRoles.CharismaStar] = new[] { (Slot.Ability, "Button.CharisMasterGather.png") },
     };
 
     // ボタンごとの元の絵(差し替える前の絵)

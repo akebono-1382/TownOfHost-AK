@@ -120,10 +120,5 @@ namespace TownOfHostY.Roles.Impostor
             SuicideTimer = null;
         }
     }
-    public override bool OverrideAbilityButton(out string text)
-    {
-        text = "SerialKillerSuicide";
-            return true;
-            }
 
 }
