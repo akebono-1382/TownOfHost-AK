@@ -444,6 +444,9 @@ public static class PlayerControlCheckVanishPatch
         {
             Logger.Info($"{phantom.GetNameWithRole()} : OnCheckVanish() == false", "CheckVanish");
 
+            // 役職が自分で透明にする時は、ボタンを元に戻さない(本編のファントムと同じボタンの動きにする)
+            if (role.HandlesVanishItself) return false;
+
             if (phantom.IsAlive())
             {
                 if (phantom.PlayerId != PlayerControl.LocalPlayer.PlayerId

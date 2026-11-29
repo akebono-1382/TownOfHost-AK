@@ -74,7 +74,16 @@ public static class RoleButtonImages
         if (!isOurs) originals[slot] = current; // バニラが絵を入れ直したら、それを元の絵として覚え直す
         var baseSprite = originals.TryGetValue(slot, out var o) ? o : null;
         var sprite = Load(file, baseSprite);
-        if (sprite != null && current != sprite) button.graphic.sprite = sprite;
+        if (sprite == null)
+        {
+            Logger.Warn($"{slot} のボタンの絵 {file} を読み込めませんでした", nameof(RoleButtonImages));
+            return;
+        }
+        if (current != sprite)
+        {
+            button.graphic.sprite = sprite;
+            Logger.Info($"{slot} のボタンの絵を {file} にしました", nameof(RoleButtonImages));
+        }
     }
 
     // 元の絵と同じ大きさになるように読み込む

@@ -122,28 +122,77 @@ public sealed class Unconscious : RoleBase, IKiller, IAdditionalWinner
     }
 
     // ───── 透明(ファントムボタン) ─────
+    /// <summary>透明はこの役職で行う(本編のファントムと同じボタンの動きにする)</summary>
+    public override bool HandlesVanishItself => true;
+
     public override bool OnCheckVanish(ref float killCooldown, ref bool canResetAbilityCooldown)
     {
         killCooldown = -1f;
-        canResetAbilityCooldown = true;
-        if (!AmongUsClient.Instance.AmHost || !Player.IsAlive() || !GameStates.IsInTask || vanished) return false;
-        // ボタンを戻すために本人へ役職が送り直されるので、その後に透明にする
-        _ = new LateTask(() =>
+        canResetAbilityCooldown = false;
+        if (!AmongUsClient.Instance.AmHost || !Player.IsAlive() || !GameStates.IsInTask || vanished || MeetingHud.Instance != null)
         {
-            if (Player != null && Player.IsAlive() && GameStates.IsInTask && MeetingHud.Instance == null) SetVanish(true);
-        }, 0.1f, "Unconscious.Vanish");
+            // 使えない時は、本人のボタンだけ元に戻す
+            SendAppearToSelf();
+            return false;
+        }
+        SetVanish(true);
         return false;
     }
+
+    private void SendAppearToSelf()
+    {
+        var clientId = Player.GetClientId();
+        if (clientId == -1 || Player.AmOwner) return;
+        var writer = AmongUsClient.Instance.StartRpcImmediately(Player.NetId, (byte)RpcCalls.StartAppear, SendOption.Reliable, clientId);
+        writer.Write(false);
+        AmongUsClient.Instance.FinishRpcImmediately(writer);
+    }
+
+    /// <summary>透明の間だけファントムに見せている人(この人たちの画面で透明になる)</summary>
+    private readonly List<int> phantomViewers = new();
+
+    /// <summary>
+    /// ほかの人の画面でアンコンシャスをファントムに見せてよいか。
+    /// インポスター側の人・自分の画面でだけインポスターの人(ジャッカルなど)にファントムを見せると、
+    /// 仲間(インポスター)に見えてしまうので、その人たちには見せない(その人たちからは透明にならない)
+    /// </summary>
+    private bool CanShowPhantomTo(PlayerControl viewer)
+        => viewer != null && viewer.PlayerId != Player.PlayerId && !viewer.AmOwner && viewer.IsAlive()
+            && !Crewmate.GuardDog.IsRealImpostorSide(viewer) && !Crewmate.GuardDog.SeesImpostorsAsCrew(viewer);
 
     private void SetVanish(bool on)
     {
         if (vanished == on) return;
         vanished = on;
-        // ほかの人の画面でも透明にする / 戻す
+        if (on)
+        {
+            // 本編はファントムの人しか透明にしないので、透明の間だけその人たちの画面でファントムに見せる(送った順に届く)
+            phantomViewers.Clear();
+            foreach (var viewer in Main.AllPlayerControls)
+            {
+                if (!CanShowPhantomTo(viewer)) continue;
+                var clientId = viewer.GetClientId();
+                if (clientId == -1) continue;
+                Player.RpcSetRoleDesync(RoleTypes.Phantom, clientId);
+                phantomViewers.Add(clientId);
+            }
+        }
+        // 透明にする / 戻す(全員に送る。ファントムに見えていない人の画面では何も起きない)
         var writer = AmongUsClient.Instance.StartRpcImmediately(Player.NetId, (byte)(on ? RpcCalls.StartVanish : RpcCalls.StartAppear), SendOption.Reliable, -1);
         if (!on) writer.Write(true);
         AmongUsClient.Instance.FinishRpcImmediately(writer);
         try { Player.SetRoleInvisibility(on, true, true); } catch { }
+        if (!on && phantomViewers.Count > 0)
+        {
+            // 姿を現す演出が終わってから、クルーに戻す
+            var viewers = phantomViewers.ToArray();
+            phantomViewers.Clear();
+            _ = new LateTask(() =>
+            {
+                if (Player == null) return;
+                foreach (var clientId in viewers) Player.RpcSetRoleDesync(RoleTypes.Crewmate, clientId);
+            }, 0.6f, "Unconscious.RestoreRole");
+        }
         // 透明の間は足が少し速い
         if (on)
         {
@@ -171,6 +220,17 @@ public sealed class Unconscious : RoleBase, IKiller, IAdditionalWinner
             if (u.vanished) u.SetVanish(false);
             return false;
         }
+    }
+
+    /// <summary>
+    /// 透明のまま死んだ時は、何も送らずに状態だけ戻す(クルーに戻すと幽霊の役職を上書きして、生きているように見えてしまう)
+    /// </summary>
+    public override void OnMurderPlayerAsTarget(MurderInfo info)
+    {
+        if (!vanished) return;
+        vanished = false;
+        phantomViewers.Clear();
+        Main.AllPlayerSpeed[Player.PlayerId] = speedBeforeVanish;
     }
 
     // ───── 部屋 ─────

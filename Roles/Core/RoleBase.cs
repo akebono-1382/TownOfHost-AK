@@ -184,6 +184,11 @@ public abstract class RoleBase : IDisposable
     /// 本人の画面では透明の間キルボタンが押せないので、透明化の直後にキルする役職は短くする
     /// </summary>
     public virtual float VanishCancelAppearDelay => 1.0f;
+    /// <summary>
+    /// OnCheckVanish で false を返しても、役職が自分で透明にする(ボタンを元に戻す処理をしない)。
+    /// ほかの人の画面でクルーに見えている役職が、本当に透明になる時に使う (TOH_Zero)
+    /// </summary>
+    public virtual bool HandlesVanishItself => false;
 
     /// <summary>
     /// タスクターンに常時呼ばれる関数
