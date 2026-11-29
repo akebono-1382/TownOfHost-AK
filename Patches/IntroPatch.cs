@@ -51,7 +51,7 @@ class SetUpRoleTextPatch
                 if (subRole == CustomRoles.ChainShifterAddon) continue;
                 __instance.RoleBlurbText.text += "\n" + Utils.ColorString(Utils.GetRoleColor(subRole), GetString($"{subRole}Info"));
             }
-            __instance.RoleText.text = RoleText.GetRoleNameText(PlayerControl.LocalPlayer.PlayerId, showSubRole: false);
+            __instance.RoleText.text = Roles.Crewmate.SillySheriff.DisguiseText(PlayerControl.LocalPlayer, RoleText.GetRoleNameText(PlayerControl.LocalPlayer.PlayerId, showSubRole: false));
 
         }, 0.01f, "Override Role Text");
     }

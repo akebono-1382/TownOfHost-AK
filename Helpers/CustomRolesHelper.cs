@@ -339,4 +339,6 @@ public enum CountTypes
     Pirate,
     /// <summary>九尾の狐(自分とキルできない人の 2 人になれば勝つキル人外)</summary>
     NineTailedFox,
+    /// <summary>トナカイ(覚醒・後悔したトナカイと、プレゼントしたサンタ)。勝利条件はジャッカルと同じ</summary>
+    Reindeer,
 }

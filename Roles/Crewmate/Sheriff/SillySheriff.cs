@@ -219,6 +219,24 @@ public sealed class SillySheriff : RoleBase, IKiller, ISchrodingerCatOwner
         // ここまで到達は通常キル
     }
     public override string GetProgressText(bool comms = false) => Utils.ColorString(CanUseKillButton() ? Color.yellow : Color.gray, $"〈{ShotLimit}〉");
+
+    // ───── 自分はシェリフだと思っている (TOH_Zero) ─────
+    /// <summary>
+    /// 自分の画面でシェリフに見せるか。生きている間・試合中だけ(死んだ後と試合結果ではバカシェリフと出る)
+    /// </summary>
+    public static bool ThinksSheriff(PlayerControl pc)
+        => pc != null && pc.Is(CustomRoles.SillySheriff) && pc.IsAlive()
+            && GameStates.IsInGame && CustomWinnerHolder.WinnerTeam == CustomWinner.Default;
+    /// <summary>役職名の文字の「バカシェリフ」を「シェリフ」に変える(自分の画面用)</summary>
+    public static string DisguiseText(PlayerControl pc, string text)
+        => ThinksSheriff(pc) && text != null
+            ? text.Replace(Utils.GetRoleName(CustomRoles.SillySheriff), Utils.GetRoleName(CustomRoles.Sheriff))
+            : text;
+    /// <summary>自分の名前の上の役職名はシェリフ(ほかの人・幽霊・GM からは本当の役職のまま)</summary>
+    public override void OverrideDisplayRoleNameAsSeen(PlayerControl seer, bool isMeeting, ref bool enabled, ref string roleText)
+    {
+        if (seer == Player) roleText = DisguiseText(Player, roleText);
+    }
     public static bool CanBeKilledBy(PlayerControl player)
     {
         var cRole = player.GetCustomRole();

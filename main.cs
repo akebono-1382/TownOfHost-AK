@@ -333,6 +333,7 @@ public enum CustomWinner
     Infectioner = CustomRoles.Infectioner,
     FirstVictim = CustomRoles.FirstVictim,
     Neet = CustomRoles.Neet,
+    Reindeer = CustomRoles.Reindeer,
     Stefinder = CustomRoles.Stefinder,
     Scarlet = CustomRoles.Scarlet,
     LoveCutter = CustomRoles.LoveCutter,

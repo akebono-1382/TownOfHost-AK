@@ -418,6 +418,9 @@ public static class Utils
                         hasTasks &= !ForRecompute;
                         break;
                 }
+            // トナカイ側になった人(プレゼントしたサンタ)のタスクは、クルーのタスク勝利に数えない(タスクはできる)
+            if (States.CountType == CountTypes.Reindeer)
+                hasTasks &= !ForRecompute;
         }
         return hasTasks;
     }
@@ -602,6 +605,7 @@ public static class Utils
         CountTypes.Jackal => GetRoleName(CustomRoles.Jackal).Color(GetRoleColor(CustomRoles.Jackal)),
         CountTypes.Pirate => GetRoleName(CustomRoles.Pirate).Color(GetRoleColor(CustomRoles.Pirate)),
         CountTypes.NineTailedFox => GetRoleName(CustomRoles.NineTailedFox).Color(GetRoleColor(CustomRoles.NineTailedFox)),
+        CountTypes.Reindeer => GetRoleName(CustomRoles.Reindeer).Color(GetRoleColor(CustomRoles.Reindeer)),
         _ => type.ToString(),
     };
     private static string BaseRoleText(RoleTypes type) => type switch
@@ -1748,6 +1752,7 @@ public static class Utils
                 || seer.Is(CustomRoles.MadUnknown)
                 || seer.Is(CustomRoles.Infectioner)
                 || seer.Is(CustomRoles.NineTailedFox)
+                || seer.Is(CustomRoles.Reindeer) // トナカイからはサンタが分かる
                 || Roles.Crewmate.GuardDog.NeedsOthersNames(seer)
                 || Roles.Neutral.Scarlet.NeedsOthersNames(seer)
                 || VentEnterTask.HaveTask(seer)

@@ -8,7 +8,7 @@ using TownOfHostY.Roles.Core.Interfaces;
 namespace TownOfHostY.Roles.Crewmate;
 
 /// <summary>
-/// サンタ / Santa (TOH_Zero・TownOfHost-Pko から移植。もとは SuperNewRoles)
+/// サンタ / Santa (TOH_Zero・SuperNewRoles から移植。TownOfHost-Pko の実装を参考)
 /// ・ペットを撫でると「タスクモード」と「プレゼントモード」を切り替える
 ///   プレゼントモードの間だけ、本人の画面でインポスターになってキルボタンが出る(ほかの人の画面ではクルーのまま)
 /// ・プレゼントモードでキルボタンを押すと、相手の役職が設定の確率でシェリフ・ライターなどに変わる
@@ -127,7 +127,26 @@ public sealed class Santa : RoleBase, IKiller
         info.DoKill = false; // プレゼントなので殺さない
         var target = info.AttemptTarget;
         if (!AmongUsClient.Instance.AmHost || target == null || !presentMode || giftsLeft <= 0) return;
+        // もう覚醒したトナカイには何も起きない(回数も使わない)
+        if (Roles.Neutral.Reindeer.IsAlreadyChanged(target))
+        {
+            Utils.SendMessageAutoSplit("このトナカイにはもうプレゼントを渡している。", true, Title, Player.PlayerId);
+            Player.SetKillCooldown();
+            return;
+        }
         giftsLeft--;
+
+        // 覚醒前のトナカイなら、役職を変えずに覚醒させる
+        if (Roles.Neutral.Reindeer.TryAwakenByGift(Player, target))
+        {
+            if (giftsLeft <= 0) SetPresentMode(false);
+            else
+            {
+                Player.SetKillCooldown();
+                Utils.NotifyRoles(SpecifySeer: Player);
+            }
+            return;
+        }
 
         if (!CanReceive(target))
         {

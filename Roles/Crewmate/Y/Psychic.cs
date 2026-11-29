@@ -177,7 +177,7 @@ public sealed class Psychic : RoleBase
         {
             roleText = GetString("TeamImpostor").Color(Palette.ImpostorRed);
         }
-        else if (seen.GetCustomRole().IsNeutral())
+        else if (seen.GetCustomRole().IsNeutral() && !Roles.Neutral.Reindeer.JudgedAsCrew(seen)) // 覚醒前のトナカイはクルー
         {
             roleText = GetString("Neutral").Color(Palette.Orange);
         }

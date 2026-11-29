@@ -134,6 +134,7 @@ namespace TownOfHostY.Roles
         {
             [CustomRoles.Immoralist] = new[] { CustomRoles.FoxSpirit },
             [CustomRoles.JClient] = new[] { CustomRoles.Jackal },
+            [CustomRoles.Reindeer] = new[] { CustomRoles.Santa },
         };
         /// <summary>相方が抽選に入っていない役職を外す(外した枠は普通のクルー・インポスターになる)</summary>
         private static void RemoveRolesWithoutPartner()

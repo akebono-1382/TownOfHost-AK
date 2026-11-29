@@ -168,7 +168,8 @@ public static class ZeroSettingUI
         CustomRoles.SpeedStar,
         CustomRoles.MindReader,
         CustomRoles.GuardDog, // 人狼ジャッジメントより
-        CustomRoles.Santa, // TownOfHost-Pko から移植
+        CustomRoles.Santa, // SuperNewRoles から移植
+        CustomRoles.Reindeer,
         CustomRoles.Infectioner,
         CustomRoles.KitsuneSpirit,
         CustomRoles.NineTailedFox,

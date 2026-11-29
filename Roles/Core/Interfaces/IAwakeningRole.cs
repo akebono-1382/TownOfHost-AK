@@ -23,7 +23,9 @@ public static class AwakeningRole
             && pc.GetRoleClass() is IAwakeningRole role && !role.IsAwakened
             && GameStates.IsInGame && CustomWinnerHolder.WinnerTeam == CustomWinner.Default;
 
-    /// <summary>自分の画面で見せる役職(覚醒前はクルーメイト)</summary>
+    /// <summary>自分の画面で見せる役職(覚醒前はクルーメイト。生きているバカシェリフはシェリフ)</summary>
     public static CustomRoles ShownRole(PlayerControl pc)
-        => IsUnaware(pc) ? CustomRoles.Crewmate : pc.GetCustomRole();
+        => IsUnaware(pc) ? CustomRoles.Crewmate
+            : TownOfHostY.Roles.Crewmate.SillySheriff.ThinksSheriff(pc) ? CustomRoles.Sheriff
+            : pc.GetCustomRole();
 }

@@ -176,12 +176,14 @@ public static class CustomRoleManager
             Lovers.VoteSuicide(attemptTarget.PlayerId);
             Janitor.VoteSuicide(attemptTarget.PlayerId);
             SignalAndCalling.OnPlayerDead(attemptTarget.PlayerId, true);
+            Reindeer.OnPlayerDead(attemptTarget.PlayerId, true);
         }
         else
         {
             Lovers.KillSuicide(attemptTarget.PlayerId);
             Janitor.KillSuicide(attemptTarget.PlayerId);
             SignalAndCalling.OnPlayerDead(attemptTarget.PlayerId, false);
+            Reindeer.OnPlayerDead(attemptTarget.PlayerId, false);
         }
 
         //TargetDeadArrow
@@ -603,6 +605,7 @@ public enum CustomRoles
     Neet,
     Stefinder,
     Scarlet,
+    Reindeer,
     DarkHide,
     LoveCutter,
     PlatonicLover,
