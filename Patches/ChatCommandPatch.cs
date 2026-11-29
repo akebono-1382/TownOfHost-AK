@@ -1086,14 +1086,16 @@ namespace TownOfHostY
         public static bool DoBlockChat = false;
         public static void Postfix(ChatController __instance)
         {
-            if (!AmongUsClient.Instance.AmHost || Main.MessagesToSend.Count < 1 || (Main.MessagesToSend[0].Item2 == byte.MaxValue && Main.MessageWait.Value > __instance.timeSinceLastMessage)) return;
-            // 個人あてのメッセージも間を空けて送る(会議の始めの役職説明などを一度に何十通も送ると、公式サーバーの不正対策でホストが切断される)
-            if (Main.MessagesToSend[0].Item2 != byte.MaxValue && __instance.timeSinceLastMessage < TargetedMessageInterval) return;
+            if (!AmongUsClient.Instance.AmHost || Main.MessagesToSend.Count < 1) return;
             if (DoBlockChat) return;
             var player = PlayerControl.LocalPlayer;
             if (player == null) return;
-            (string msg, byte sendTo, string title, bool custom) = Main.MessagesToSend[0];
-            Main.MessagesToSend.RemoveAt(0);
+            // 次に送るメッセージを選ぶ(送れるものが無ければ待つ)
+            var index = PickNextMessage(__instance);
+            if (index < 0) return;
+            (string msg, byte sendTo, string title, bool custom) = Main.MessagesToSend[index];
+            Main.MessagesToSend.RemoveAt(index);
+            LastServed[sendTo] = UnityEngine.Time.realtimeSinceStartup;
 
             if (custom)
             {
@@ -1128,11 +1130,11 @@ namespace TownOfHostY
                     .EndRpc();
                 writer.StartRpc(player.NetId, (byte)RpcCalls.SetName)
                     .Write(player.Data.NetId)
-                    .Write(PublicName(player, player.Data.PlayerName))
+                    .Write(NameAfterMessage(player, sendTo, out var needResync))
                     .EndRpc();
                 writer.EndMessage();
                 writer.SendMessage();
-                NameResync.Request(player.PlayerId);
+                if (needResync) NameResync.Request(player.PlayerId);
             }
             __instance.timeSinceLastMessage = 0f;
         }
@@ -1167,19 +1169,71 @@ namespace TownOfHostY
                     .EndRpc()
                     .StartRpc(sender.NetId, (byte)RpcCalls.SetName)
                     .Write(sender.Data.NetId)
-                    .Write(PublicName(sender, name))
+                    .Write(NameAfterMessage(sender, sendTo, out var needResync))
                     .EndRpc()
                     .EndMessage()
                     .SendMessage();
-                NameResync.Request(sender.PlayerId);
+                if (needResync) NameResync.Request(sender.PlayerId);
             }
         }
         /// <summary>
         /// システムメッセージの後にホストの名前を戻す時、全員に送る名前。
         /// マッドアンノウンに姿を変えられていれば「？？？」(本当の名前に戻すと、チャットや会議の画面で正体が分かってしまう)
         /// </summary>
-        /// <summary>個人あてのメッセージを送る間隔(秒)</summary>
-        private const float TargetedMessageInterval = 0.5f;
+        /// <summary>
+        /// 個人あてのメッセージを送る間隔(秒)。会議の始めの役職説明などを一度に何十通も送ると、公式サーバーの不正対策でホストが切断される。
+        /// 1 通は名前の書き換え 2 つとチャット 1 つ(まとめて 1 回で送る)
+        /// </summary>
+        private const float TargetedMessageInterval = 0.2f;
+
+        /// <summary>あて先ごとの、最後にメッセージを送った時刻</summary>
+        private static readonly Dictionary<byte, float> LastServed = new();
+        private static readonly HashSet<byte> pickSeen = new();
+
+        /// <summary>
+        /// 次に送るメッセージを選ぶ。あて先ごとに順番を守りつつ、一番長く待っているあて先から送る
+        /// (会議の始めに全員分の役職説明が並んでいても、コマンドの返事がその後ろで何十秒も待たないように)。
+        /// 送れるものが無ければ -1
+        /// </summary>
+        private static int PickNextMessage(ChatController chat)
+        {
+            int best = -1;
+            float bestTime = float.MaxValue;
+            pickSeen.Clear();
+            for (int i = 0; i < Main.MessagesToSend.Count; i++)
+            {
+                var to = Main.MessagesToSend[i].Item2;
+                if (!pickSeen.Add(to)) continue; // 同じあて先は先頭の 1 通だけ(順番を守る)
+                var canSend = to == byte.MaxValue
+                    ? Main.MessageWait.Value <= chat.timeSinceLastMessage
+                    : TargetedMessageInterval <= chat.timeSinceLastMessage;
+                if (!canSend) continue;
+                var last = LastServed.TryGetValue(to, out var t) ? t : -1f;
+                if (last < bestTime)
+                {
+                    best = i;
+                    bestTime = last;
+                }
+            }
+            return best;
+        }
+
+        /// <summary>
+        /// メッセージを送った後に戻すホストの名前。個人あてなら、その人の画面に出ている名前(マークなど付き)に直接戻すので、
+        /// 全員に名前を送り直さなくてよい(前は 1 通ごとに全員へ名前を送り直していて、通信がとても多かった)
+        /// </summary>
+        private static string NameAfterMessage(PlayerControl host, byte sendTo, out bool needResync)
+        {
+            needResync = true;
+            var fallback = PublicName(host, host.Data.PlayerName);
+            if (sendTo == byte.MaxValue || sendTo == host.PlayerId || !GameStates.IsInGame || Main.LastNotifyNames == null) return fallback;
+            if (Main.LastNotifyNames.TryGetValue((host.PlayerId, sendTo), out var shown) && !string.IsNullOrEmpty(shown))
+            {
+                needResync = false;
+                return shown;
+            }
+            return fallback;
+        }
 
         public static string PublicName(PlayerControl pc, string fallback)
             => pc != null && GameStates.IsInGame && Roles.Madmate.MadUnknown.IsDisguised(pc.PlayerId) ? "？？？" : fallback;
