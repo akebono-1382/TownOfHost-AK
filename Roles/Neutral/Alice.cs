@@ -1,9 +1,10 @@
 using System;
 using AmongUs.GameOptions;
 using Hazel;
+using UnityEngine;
+
 using TownOfHost.Roles.Core;
 using TownOfHost.Roles.Core.Interfaces;
-using UnityEngine;
 
 namespace TownOfHost.Roles.Neutral;
 
@@ -34,15 +35,19 @@ public sealed class Alice : RoleBase, IKiller, IPetTrigger
             {
                 if (NeedKills.GetInt() > 0 && NeedTask.GetInt() == 0)
                 {
-                    return string.Format(GetString("AliceDescKill"), NeedKills.GetInt(), NeedGuard.GetInt());
+                    return string.Format(GetString("AliceDescKill"),
+                        NeedKills.GetInt(), NeedGuard.GetInt());
                 }
                 else if (NeedKills.GetInt() == 0 && NeedTask.GetInt() > 0)
                 {
-                    return string.Format(GetString("AliceDescTask"), NeedTask.GetInt(), NeedGuard.GetInt());
+                    return string.Format(GetString("AliceDescTask"),
+                        NeedTask.GetInt(), NeedGuard.GetInt());
                 }
                 else if (NeedKills.GetInt() > 0 && NeedTask.GetInt() > 0)
                 {
-                    return string.Format(GetString("AliceDescKillTask"), NeedKills.GetInt(), NeedTask.GetInt(), NeedGuard.GetInt()) + GetString("AliceDescMode");
+                    return string.Format(GetString("AliceDescKillTask"),
+                        NeedKills.GetInt(), NeedTask.GetInt(), NeedGuard.GetInt())
+                        + GetString("AliceDescMode");
                 }
                 return string.Format(GetString("AliceDescNone"), NeedGuard.GetInt());
             }
@@ -133,8 +138,6 @@ public sealed class Alice : RoleBase, IKiller, IPetTrigger
     }
     public override void OnFixedUpdate(PlayerControl player)
     {
-        if (NowKillCool == 0f) return;
-
         if (NowKillCool <= 0f)
         {
             NowKillCool = 0f;
@@ -187,16 +190,21 @@ public sealed class Alice : RoleBase, IKiller, IPetTrigger
             _ = new LateTask(() =>
             {
                 if (Player == null || !Player.IsAlive() || TaskMode) return;
-                Player.SetKillCooldown(Math.Max(NowKillCool, 0f));
+                Player.SetKillCooldown(Math.Max(NowKillCool, 0.1f));
             }, Main.LagTime + 0.1f, "Alice SetKillCooldown", true);
         }
 
         return false;
     }
+    enum RPC_Types : byte
+    {
+        SyncState,
+    }
 
     void SendRPC()
     {
         using var sender = CreateSender();
+        //sender.Writer.Write((byte)RPC_Types.SyncState);
         sender.Writer.Write(NowKillCool);
         sender.Writer.WritePacked(GuardCount);
     }

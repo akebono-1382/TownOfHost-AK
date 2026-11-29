@@ -204,6 +204,23 @@ namespace TownOfHost
         {
             Logger.Info($"{player.GetNameWithRole().RemoveHtmlTags()}: InitTask", "TaskState.Init");
             if (player == null || player.Data == null || player.Data.Tasks == null) return;
+
+            if (player.GetCustomRole() is CustomRoles.Sheriff or CustomRoles.WolfBoy
+                or CustomRoles.Jester or CustomRoles.EvilWalker ||
+                (player.Is(CustomRoles.Walker) && Walker.NeedNormalTask.GetBool() is false))
+            {
+                //sh系のルームタスク割り当て
+                if (player.GetRoleClass() is IRoomTasker room && (room?.GetMaxTaskCount() is not null) && room.GetMaxTaskCount().Value >= 1)
+                {
+                    hasTasks = !player.Is(CustomRoles.EvilWalker);
+                    AllTasksCount = room.GetMaxTaskCount().Value;
+                }
+                else
+                {
+                    hasTasks = false;
+                }
+                return;
+            }
             //非クライアントたまにここで止まる。
             if (!UtilsTask.HasTasks(player.Data, false))
             {
@@ -212,16 +229,6 @@ namespace TownOfHost
                 return;
             }
             hasTasks = true;
-            if (player.GetCustomRole() is CustomRoles.Sheriff/* or CustomRoles.SwitchSheriff*/ or CustomRoles.WolfBoy or CustomRoles.Jester ||
-                (player.Is(CustomRoles.Walker) && Walker.NeedNormalTask.GetBool() is false))
-            {
-                //sh系のルームタスク割り当て
-                if (player.GetRoleClass() is IRoomTasker room && (room?.GetMaxTaskCount() is not null))
-                {
-                    AllTasksCount = room.GetMaxTaskCount().Value;
-                }
-                return;
-            }
             AllTasksCount = player.Data.Tasks.Count;
             if (player.GetRoleClass() is IRoomTasker roomTasker && (roomTasker?.GetMaxTaskCount() is not null))
             {

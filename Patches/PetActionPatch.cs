@@ -5,6 +5,7 @@ using Hazel;
 using TownOfHost.Attributes;
 using TownOfHost.Roles.Core;
 using TownOfHost.Roles.Core.Interfaces;
+using TownOfHost.Roles.Impostor;
 
 namespace TownOfHost.Patches;
 /*
@@ -106,6 +107,11 @@ internal static class ExternalRpcPetPatch
         if (pc.GetRoleClass() is IPetTrigger p && GameStates.IsInGame)
         {
             p.OnPetUsed();
+        }
+        // IPetTrigger持ちは置けない...
+        else if (GameStates.IsInGame && CustomRoles.Vampire.IsEnable())
+        {
+            Vampire.AddNinniku(pc.GetTruePosition(), pc);
         }
     }
 }

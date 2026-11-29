@@ -1,11 +1,12 @@
 using System.Collections.Generic;
 using System.Linq;
-using UnityEngine;
 using AmongUs.GameOptions;
-
+using TownOfHost.Attributes;
 using TownOfHost.Roles.Core;
 using TownOfHost.Roles.Core.Interfaces;
 using TownOfHost.Roles.Neutral;
+using UnityEngine;
+using static UnityEngine.GraphicsBuffer;
 
 namespace TownOfHost.Roles.Impostor
 {
@@ -32,38 +33,81 @@ namespace TownOfHost.Roles.Impostor
         )
         {
             KillDelay = OptionKillDelay.GetFloat();
+            NinnikuDis = OptionNinnikuDis.GetFloat();
 
             BittenPlayers.Clear();
             Spped = SpeedDownCount.GetFloat();
             tmpSpeed = Main.NormalOptions.PlayerSpeedMod;
         }
+        [GameModuleInitializer]
+        public static void Init()
+        {
+            Ninniku.Clear();
+            Placedids.Clear();
+        }
         static OptionItem OptionKillCool;
         static OptionItem OptionKillDelay;
+        static OptionItem OptionNinnikuDis;
         static OptionItem SpeedDown;
         static OptionItem SpeedDownCount;
         enum OptionName
         {
-            VampireKillDelay, VampireSpeedDown, VampireSpeedDownCount
+            VampireKillDelay, VampireSpeedDown, VampireSpeedDownCount,
+            VampireNinnikuDis,
         }
 
         static float KillDelay;
         static float Spped;
         static float tmpSpeed;
+        static float NinnikuDis;
         public bool CanBeLastImpostor { get; } = false;
         Dictionary<byte, float> BittenPlayers = new(14);
-
+        public static List<Vector2> Ninniku = new();
+        public static HashSet<byte> Placedids = new();
         private static void SetupOptionItem()
         {
             OptionKillCool = FloatOptionItem.Create(RoleInfo, 9, GeneralOption.KillCooldown, new(0f, 180f, 0.5f), 30f, false)
                 .SetValueFormat(OptionFormat.Seconds);
-            OptionKillDelay = FloatOptionItem.Create(RoleInfo, 10, OptionName.VampireKillDelay, new(1f, 1000f, 0.1f), 10f, false)
+            OptionKillDelay = FloatOptionItem.Create(RoleInfo, 10, OptionName.VampireKillDelay, new(1f, 200f, 0.1f), 10f, false)
                 .SetValueFormat(OptionFormat.Seconds);
+            OptionNinnikuDis = FloatOptionItem.Create(RoleInfo, 13, OptionName.VampireNinnikuDis, new(0.5f, 10f, 0.25f), 4f, false)
+                .SetValueFormat(OptionFormat.Multiplier);
             SpeedDown = BooleanOptionItem.Create(RoleInfo, 11, OptionName.VampireSpeedDown, true, false);
             SpeedDownCount = FloatOptionItem.Create(RoleInfo, 12, OptionName.VampireSpeedDownCount, new(0f, 1000f, 1f), 10f, false, SpeedDown)
             .SetValueFormat(OptionFormat.Seconds);
         }
-
         public float CalculateKillCooldown() => OptionKillCool.GetFloat();
+        public static void AddNinniku(Vector2 ninnikupos, PlayerControl player)
+        {
+            if (!CustomRoles.Vampire.IsEnable())
+            {
+                Logger.Warn("ヴァンパイアが有効化されていません", "Vampire");
+                return;
+            }
+            if (Placedids.Contains(player.PlayerId))
+            {
+                Logger.Warn($"{player.GetNameWithRole().RemoveHtmlTags()}はすでにニンニクを設置しています", "Vampire");
+                return;
+            }
+            Ninniku.Add(ninnikupos);
+            bool ik = player.GetRoleClass() is IKiller;
+
+            if (!ik)
+            {
+                player.RpcProtectedMurderPlayer();
+            }
+            else if (IUsePhantomButton.IPPlayerKillCooldown.TryGetValue(player.PlayerId, out float TurnTimer))
+            {
+                Main.AllPlayerKillCooldown.TryGetValue(player.PlayerId, out var killcool);
+                if (MeetingStates.FirstMeeting && !Options.FixFirstKillCooldown.GetBool() && killcool > 10 &&
+                (PlayerState.GetByPlayerId(player.PlayerId)?.Is10secKillButton == true))
+                    killcool = 10;
+                float cooldown = killcool - TurnTimer;
+                if (cooldown <= 1) cooldown = 0.005f;
+
+                player.SetKillCooldown(cooldown);
+            }
+        }
         public void OnCheckMurderAsKiller(MurderInfo info)
         {
             if (!info.CanKill) return; //キル出来ない相手には無効
@@ -76,6 +120,10 @@ namespace TownOfHost.Roles.Impostor
             {
                 info.IsGuard = true;
                 return;
+            }
+            foreach (var ninniku in Ninniku)
+            {
+                if (Vector2.Distance(Player.GetTruePosition(), ninniku) <= NinnikuDis) return;
             }
 
             //誰かに噛まれていなければ登録

@@ -899,6 +899,7 @@ public enum CustomRoles
     Timeleaper,
     Rocket,
     Hatekiller,
+    EvilWalker,
     //DEBUG only Impostor
     //Madmate
     MadGuardian,
@@ -919,6 +920,7 @@ public enum CustomRoles
     Nue,
     MadHacker,
     MadWare,
+    MadWalker,
     //DEBUG only Madmate
     //Crewmate(Vanilla)
     Engineer,

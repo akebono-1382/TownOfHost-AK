@@ -13,7 +13,7 @@ using static UnityEngine.ProBuilder.AutoUnwrapSettings;
 
 namespace TownOfHost.Roles.Crewmate;
 
-public sealed class SwitchSheriff : RoleBase, IKiller, ISchrodingerCatOwner, IPetTrigger
+public sealed class SwitchSheriff : RoleBase, IKiller, ISchrodingerCatOwner//, IPetTrigger
 {
     public static readonly SimpleRoleInfo RoleInfo =
         SimpleRoleInfo.Create(
@@ -57,10 +57,7 @@ public sealed class SwitchSheriff : RoleBase, IKiller, ISchrodingerCatOwner, IPe
     /// 0そのまま1シェリフ2タスク
     /// </summary>
     public static OptionItem CommsMode;
-    /// <summary>
-    /// ペット切り替え
-    /// </summary>
-    static OptionItem PetSwitch;
+    //static OptionItem PetSwitch;
     public bool Taskmode;
     float nowcool;
     int LastCooltime;
@@ -78,7 +75,7 @@ public sealed class SwitchSheriff : RoleBase, IKiller, ISchrodingerCatOwner, IPe
     public static Dictionary<CustomRoles, OptionItem> KillTargetOptions = new();
     public static Dictionary<ISchrodingerCatOwner.TeamType, OptionItem> SchrodingerCatKillTargetOptions = new();
     public int ShotLimit = 0;
-    public float CurrentKillCooldown = 30;
+    public float CurrentKillCooldown;
     int Flug3;
     public static readonly string[] KillOption =
     {
@@ -90,7 +87,7 @@ public sealed class SwitchSheriff : RoleBase, IKiller, ISchrodingerCatOwner, IPe
     };
 
     public ISchrodingerCatOwner.TeamType SchrodingerCatChangeTo => ISchrodingerCatOwner.TeamType.Crew;
-    public override bool CanClickUseVentButton => !PetSwitch.GetBool();
+    //public override bool CanClickUseVentButton => !PetSwitch.GetBool();
     private static void SetupOptionItem()
     {
         KillCooldown = FloatOptionItem.Create(RoleInfo, 10, GeneralOption.KillCooldown, new(0f, 180f, 0.5f), 30f, false)
@@ -101,7 +98,7 @@ public sealed class SwitchSheriff : RoleBase, IKiller, ISchrodingerCatOwner, IPe
             .SetValueFormat(OptionFormat.Times);
         CommsMode = StringOptionItem.Create(RoleInfo, 21, OptionName.SwitchSheriffCommsmode, Mode, 0, false);
         CanKillAllAlive = BooleanOptionItem.Create(RoleInfo, 15, OptionName.SheriffCanKillAllAlive, true, false);
-        PetSwitch = BooleanOptionItem.Create(RoleInfo, 23, OptionName.SwitchSheriffPetSwitch, false);
+        //PetSwitch = BooleanOptionItem.Create(RoleInfo, 23, OptionName.SwitchSheriffPetSwitch, false);
         SetUpKillTargetOption(CustomRoles.Madmate, 13);
         CanKillNeutrals = StringOptionItem.Create(RoleInfo, 14, OptionName.SheriffCanKillNeutrals, KillOption, 0, false);
         SetUpNeutralOptions(30);
@@ -192,10 +189,10 @@ public sealed class SwitchSheriff : RoleBase, IKiller, ISchrodingerCatOwner, IPe
     public override void ApplyGameOptions(IGameOptions opt)
     {
         opt.SetVision(false);
-        AURoleOptions.EngineerCooldown = PetSwitch.GetBool() ? nowcool : 0f;
+        AURoleOptions.EngineerCooldown = /*PetSwitch.GetBool() ? nowcool : */0f;
         AURoleOptions.EngineerInVentMaxTime = 0.1f;
     }
-    bool IPetTrigger.OnPetUsed()
+    /*bool IPetTrigger.OnPetUsed()
     {
         if (!CanChangeMode()) return false;
         if (PetSwitch.GetBool() is false) return false;
@@ -210,7 +207,7 @@ public sealed class SwitchSheriff : RoleBase, IKiller, ISchrodingerCatOwner, IPe
             _ = new LateTask(() => Player.SetKillCooldown(nowcool), 0.2f, "", true);
         }
         return true;
-    }
+    }*/
     public void OnCheckMurderAsKiller(MurderInfo info)
     {
         if (Is(info.AttemptKiller) && !info.IsSuicide)

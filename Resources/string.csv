@@ -93,6 +93,7 @@
 "Timeleaper","Time Leaper","タイムリーパー"
 "Rocket","Rocket","ロケット"
 "Hatekiller","Hate Killer","ヘイトキラー"
+"EvilWalker","Evil Walker","イビルウォーカー"
 "#ImpostorName"
 
 "# マッドメイト系役職"
@@ -114,6 +115,7 @@
 "MadHacker","MadHacker","マッドハッカー"
 "MadWare","MadWare","マッドウェア"
 "Nue","Nue","鵺"
+"MadWalker","Mad Walker","マッドウォーカー"
 "#MadmateName"
 
 "# 特殊クルー役職"
@@ -419,6 +421,7 @@
 "TimeleaperInfo","","あの時をもう一度やり直そう"
 "RocketInfo","","空高く打ち上がれ！"
 "HatekillerInfo","","疑心こそが力となる"
+"EvilWalkerInfo","","インポスターの為、歩き続けろ"
 "#ImpostorInfo"
 
 "# マッドメイト系役職"
@@ -497,7 +500,7 @@
 "MerlinInfo","Make it work","アサシンに気づかれる事無く、上手くやり通せ。"
 "ObserverInfo","I'm keeping an eye on you.","見張ってるで...!"
 "AnalyzerInfo","","さぁて...今どんな感じかな?"
-"MediumInfo","","死は終わりではない"
+"MediumInfo","","霊の声を聞き取ろう"
 "RecorderInfo","","記憶は嘘をつかない"
 "#CrewmateInfo"
 
@@ -701,6 +704,7 @@
 "TimeleaperInfoLong","","ワンクリックボタンを使用すると一定時間録画することができる。\n録画が終わると録画を始めた時まで時間が巻き戻る。クールダウン・シェイプは戻らない。"
 "RocketInfoLong","","キルボタンを使用するとターゲットを掴むことができる。\n掴まれたプレイヤーはロケットの位置に拘束される。\n一人以上掴んでいる状態でワンクリックボタンを押すと掴まれたプレイヤーを打ち上げることができる。\n打ち上げられたプレイヤーは上に飛んでいき、一定時間経過又は会議開始時に死体が残らず死亡する。打ち上げられているプレイヤーは誰からもキルできず、打ち上げられている状態だとタスク・キルが不可能になる。\nペンギンと違い、掴める人数に制限はない。\n通常キルを行うことはできない。"
 "HatekillerInfoLong","","会議で自身に投票された票数1票につき、1ターンだけキルクールが設定値だけ減少する。(設定有)"
+"EvilWalkerInfoLong","","インポスターだが部屋に行くタスクが割り当てられる。\n生存中に部屋に行くタスクをすべて完了させると、その時点でインポスター勝利できる。\nこの役職の部屋に行くタスクはクルーのタスク勝利には影響しない。"
 "#ImpostorInfoLong"
 
 "# マッドメイト系役職"

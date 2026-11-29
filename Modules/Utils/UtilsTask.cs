@@ -56,7 +56,8 @@ namespace TownOfHost
                             hasTasks = true;
                         }
                     }
-                    if (role.IsImpostor()) hasTasks = false;
+                    //イビルウォーカーはProgressの関係で変えない。
+                    if (role.IsImpostor() && role is not CustomRoles.EvilWalker) hasTasks = false;
 
                     foreach (var subRole in States.SubRoles)
                         switch (subRole)

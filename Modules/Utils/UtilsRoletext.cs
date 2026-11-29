@@ -440,6 +440,11 @@ namespace TownOfHost
                 TaskCompleteColor = Color.green;
                 NonCompleteColor = Color.gray;
             }
+            if (pc.Is(CustomRoles.EvilWalker))
+            {
+                TaskCompleteColor = Color.green;
+                NonCompleteColor = Color.yellow;
+            }
             if (pc.GetRoleClass() is Alice al)
             {
                 if (al.Comp())

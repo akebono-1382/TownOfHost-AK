@@ -171,7 +171,7 @@ namespace TownOfHost
                             }
                         }
                         {
-                            RoomTaskAssign.AllRoomTasker.Values.Do(tasker => tasker?.fixupdate());
+                            RoomTaskAssign.AllRoomTasker.Values.Do(tasker => tasker?.Fixupdate());
                         }
                     }
 

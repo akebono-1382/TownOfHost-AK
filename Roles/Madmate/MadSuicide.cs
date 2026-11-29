@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace TownOfHost.Roles.Madmate;
 
-public sealed class MadSuicide : RoleBase, IKiller, IUsePhantomButton, IKillFlashSeeable, IDeathReasonSeeable, IPetTrigger
+public sealed class MadSuicide : RoleBase, IKiller, IUsePhantomButton, IKillFlashSeeable, IDeathReasonSeeable//, IPetTrigger
 {
     public static readonly SimpleRoleInfo RoleInfo =
         SimpleRoleInfo.Create(
@@ -18,7 +18,7 @@ public sealed class MadSuicide : RoleBase, IKiller, IUsePhantomButton, IKillFlas
             CustomRoles.MadSuicide,
             () =>
             {
-                var mode = (Modes)OptionMode.GetValue();
+                /*var mode = (Modes)OptionMode.GetValue();
                 if (mode is Modes.PetandReplaceCrew)
                 {
                     if (OptionCanusevent.GetBool())
@@ -29,7 +29,7 @@ public sealed class MadSuicide : RoleBase, IKiller, IUsePhantomButton, IKillFlas
                 else if (mode is Modes.Kill)
                 {
                     return RoleTypes.Impostor;
-                }
+                }*/
                 return RoleTypes.Phantom;
             },
             CustomRoleTypes.Madmate,
@@ -48,7 +48,7 @@ public sealed class MadSuicide : RoleBase, IKiller, IUsePhantomButton, IKillFlas
         () => HasTask.False
     )
     {
-        CoolDownTimer = OptionAbilityCoolDown.GetFloat();
+        //CoolDownTimer = OptionAbilityCoolDown.GetFloat();
         flug = false;
     }
     static OptionItem OptionKillCoolDown;
@@ -57,14 +57,14 @@ public sealed class MadSuicide : RoleBase, IKiller, IUsePhantomButton, IKillFlas
     static OptionItem OptionAbilityDeathreason;
     static OptionItem OptionCanusevent;
     static OptionItem OptionKillSuicidetargetkiller;
-    static OptionItem OptionMode;
+    //static OptionItem OptionMode;
     static OptionItem OptionVentCooldown;
     static OptionItem OptionVentIntime;
     public static readonly CustomDeathReason[] deathReasons =
     {
         CustomDeathReason.Kill,CustomDeathReason.Suicide,CustomDeathReason.Misfire,CustomDeathReason.Counter
     };
-    enum Modes
+    /*enum Modes
     {
         OcKillPet,
         OcKill,
@@ -72,9 +72,9 @@ public sealed class MadSuicide : RoleBase, IKiller, IUsePhantomButton, IKillFlas
         Oc,
         Kill,
         PetandReplaceCrew,
-    }
+    }*/
 
-    private static readonly string[] ModeText =
+    /*private static readonly string[] ModeText =
     {
         "MadSuicide.Mode.OcAkiAP",
         "MadSuicide.Mode.OcAKi",
@@ -82,7 +82,7 @@ public sealed class MadSuicide : RoleBase, IKiller, IUsePhantomButton, IKillFlas
         "MadSuicide.Mode.Oc",
         "MadSuicide.Mode.Kill",
         "MadSuicide.Mode.Pet",
-    };
+    };*/
     enum OptionName
     {
         MadSuicideKillDeathreason,
@@ -94,25 +94,25 @@ public sealed class MadSuicide : RoleBase, IKiller, IUsePhantomButton, IKillFlas
     static void SetupOptionItem()
     {
         var cRolesString = deathReasons.Select(x => $"DeathReason.{x}".ToString()).ToArray();
-        OptionMode = StringOptionItem.Create(RoleInfo, 23, OptionName.MadSuicideMode, ModeText, 1, false);
+        //OptionMode = StringOptionItem.Create(RoleInfo, 23, OptionName.MadSuicideMode, ModeText, 1, false);
         OptionKillCoolDown = FloatOptionItem.Create(RoleInfo, 10, GeneralOption.KillCooldown, OptionBaseCoolTime, 20f, false)
             .SetValueFormat(OptionFormat.Seconds)
-            .SetEnabled(() => (Modes)OptionMode.GetValue() is not Modes.OcPet and not Modes.Oc and not Modes.PetandReplaceCrew);
+            /*.SetEnabled(() => (Modes)OptionMode.GetValue() is not Modes.OcPet and not Modes.Oc and not Modes.PetandReplaceCrew)*/;
         OptionKillDeathreason = StringOptionItem.Create(RoleInfo, 11, OptionName.MadSuicideKillDeathreason, cRolesString, 2, false)
-            .SetEnabled(() => (Modes)OptionMode.GetValue() is not Modes.OcPet and not Modes.Oc and not Modes.PetandReplaceCrew);
+            /*.SetEnabled(() => (Modes)OptionMode.GetValue() is not Modes.OcPet and not Modes.Oc and not Modes.PetandReplaceCrew)*/;
         OptionKillSuicidetargetkiller = BooleanOptionItem.Create(RoleInfo, 12, OptionName.MadSuicideKillSuicidetargetkiller, false, false)
-            .SetEnabled(() => (Modes)OptionMode.GetValue() is not Modes.OcPet and not Modes.Oc and not Modes.PetandReplaceCrew);
+            /*.SetEnabled(() => (Modes)OptionMode.GetValue() is not Modes.OcPet and not Modes.Oc and not Modes.PetandReplaceCrew)*/;
         OptionAbilityCoolDown = FloatOptionItem.Create(RoleInfo, 15, GeneralOption.Cooldown, OptionBaseCoolTime, 20f, false).SetValueFormat(OptionFormat.Seconds)
-            .SetEnabled(() => (Modes)OptionMode.GetValue() is not Modes.Kill);
+            /*.SetEnabled(() => (Modes)OptionMode.GetValue() is not Modes.Kill)*/;
         OptionAbilityDeathreason = StringOptionItem.Create(RoleInfo, 16, OptionName.MadSuicideAbilityDeathreason, cRolesString, 0, false)
-            .SetEnabled(() => (Modes)OptionMode.GetValue() is not Modes.Kill);
+            /*.SetEnabled(() => (Modes)OptionMode.GetValue() is not Modes.Kill)*/;
         OptionCanusevent = BooleanOptionItem.Create(RoleInfo, 20, GeneralOption.CanVent, true, false);
         OptionVentCooldown = FloatOptionItem.Create(RoleInfo, 21, StringNames.EngineerCooldown, OptionBaseCoolTime, 15, false, OptionCanusevent)
             .SetValueFormat(OptionFormat.Seconds)
-            .SetEnabled(() => OptionCanusevent.GetBool() && (Modes)OptionMode.GetValue() is Modes.PetandReplaceCrew);
+            /*.SetEnabled(() => OptionCanusevent.GetBool() && (Modes)OptionMode.GetValue() is Modes.PetandReplaceCrew)*/;
         OptionVentIntime = FloatOptionItem.Create(RoleInfo, 22, StringNames.EngineerInVentCooldown, OptionBaseCoolTime, 5, false, OptionCanusevent)
             .SetZeroNotation(OptionZeroNotation.Infinity).SetValueFormat(OptionFormat.Seconds)
-            .SetEnabled(() => OptionCanusevent.GetBool() && (Modes)OptionMode.GetValue() is Modes.PetandReplaceCrew);
+            /*.SetEnabled(() => OptionCanusevent.GetBool() && (Modes)OptionMode.GetValue() is Modes.PetandReplaceCrew)*/;
         RoleAddAddons.Create(RoleInfo, 30, MadMate: true);
     }
     public bool? CheckKillFlash(MurderInfo info) => Options.MadmateCanSeeKillFlash.GetBool();
@@ -124,18 +124,18 @@ public sealed class MadSuicide : RoleBase, IKiller, IUsePhantomButton, IKillFlas
         AURoleOptions.EngineerCooldown = OptionVentCooldown.GetFloat();
         AURoleOptions.EngineerInVentMaxTime = OptionVentIntime.GetFloat();
     }
-    public bool CanUseKillButton() => (Modes)OptionMode.GetValue() is Modes.Kill or Modes.OcKill or Modes.OcKillPet;
-    public bool CanUseImpostorVentButton() => OptionCanusevent.GetBool() && (Modes)OptionMode.GetValue() is not Modes.PetandReplaceCrew;
+    //public bool CanUseKillButton() => (Modes)OptionMode.GetValue() is Modes.Kill or Modes.OcKill or Modes.OcKillPet;
+    public bool CanUseImpostorVentButton() => OptionCanusevent.GetBool()/* && (Modes)OptionMode.GetValue() is not Modes.PetandReplaceCrew*/;
     public bool CanUseSabotageButton() => false;
     public float CalculateKillCooldown() => OptionKillCoolDown.GetFloat();
-    public override bool CanUseAbilityButton() =>
+    /*public override bool CanUseAbilityButton() =>
         (Modes)OptionMode.GetValue() is Modes.PetandReplaceCrew ? OptionCanusevent.GetBool() :
-        (Modes)OptionMode.GetValue() is not Modes.PetandReplaceCrew and not Modes.Kill;
+        (Modes)OptionMode.GetValue() is not Modes.PetandReplaceCrew and not Modes.Kill;*/
 
-    bool IUsePhantomButton.IsPhantomRole => (Modes)OptionMode.GetValue() is not Modes.PetandReplaceCrew and not Modes.Kill;
-    bool IUsePhantomButton.UseOneclickButton => (Modes)OptionMode.GetValue() is not Modes.PetandReplaceCrew and not Modes.Kill;
+    //bool IUsePhantomButton.IsPhantomRole => (Modes)OptionMode.GetValue() is not Modes.PetandReplaceCrew and not Modes.Kill;
+    //bool IUsePhantomButton.UseOneclickButton => (Modes)OptionMode.GetValue() is not Modes.PetandReplaceCrew and not Modes.Kill;
     bool IKiller.IsKiller => false;
-    float CoolDownTimer;
+    //float CoolDownTimer;
     public void OnCheckMurderAsKiller(MurderInfo info)
     {
         var (killer, target) = info.AttemptTuple;
@@ -190,7 +190,7 @@ public sealed class MadSuicide : RoleBase, IKiller, IUsePhantomButton, IKillFlas
         Player.RpcMurderPlayer(Player);
     }
 
-    public override void OnFixedUpdate(PlayerControl player)
+    /*public override void OnFixedUpdate(PlayerControl player)
     {
         if (CoolDownTimer <= 0f) return;
         CoolDownTimer -= Time.fixedDeltaTime;
@@ -200,7 +200,7 @@ public sealed class MadSuicide : RoleBase, IKiller, IUsePhantomButton, IKillFlas
     {
         CoolDownTimer = OptionAbilityCoolDown.GetFloat();
     }
-
+    
     bool IPetTrigger.OnPetUsed()
     {
         if (CoolDownTimer > 0.1f ||
@@ -210,13 +210,10 @@ public sealed class MadSuicide : RoleBase, IKiller, IUsePhantomButton, IKillFlas
             ) return false;
         Suicide();
         return true;
-    }
+    }*/
 
     public bool OverrideKillButtonText(out string text) { text = GetString("Suicide"); return true; }
-    public override string GetAbilityButtonText()
-    {
-        return GetString("Suicide");
-    }
+    public override string GetAbilityButtonText() => GetString("Suicide");
     public override bool OverrideAbilityButton(out string text)
     {
         text = "MadSuicide_Ability";

@@ -31,7 +31,7 @@ public class RoomTaskAssign
         Mystate = playerid.GetPlayerState();
     }
 
-    public void fixupdate()
+    public void Fixupdate()
     {
         if (!AmongUsClient.Instance.AmHost) return;
         if ((playerid.GetPlayerControl()?.GetRoleClass() as IRoomTasker)?.IsAssignRoomTask() is not true) return;
