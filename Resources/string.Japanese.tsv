@@ -821,6 +821,7 @@ SillySheriffProbability	正しく認識してキルできない確率
 SillySheriffKillMotion	キルする時のモーション
 MotionNone	動かずにキルする
 SillySheriffSuicideMotion	自爆する時のモーション
+SillySheriffThinksSheriff	自分をシェリフだと思い込む
 MotionKilled	相手がキルする
 HunterKnowTargetIsImpostor	キルした時、敵陣営かどうか分かる
 HunterKnowTargetMadIsImpostor	マッドメイトはインポスター判定で表示する

@@ -48,6 +48,8 @@ public sealed class SillySheriff : RoleBase, IKiller, ISchrodingerCatOwner
     public static OptionItem Probability;
     public static OptionItem OptionKillMotion;
     public static OptionItem OptionSuicideMotion;
+    /// <summary>自分をシェリフだと思い込むか (TOH_Zero)</summary>
+    public static OptionItem OptionThinksSheriff;
     private static OptionItem CanKillAllAlive;
     public static OptionItem CanKillNeutrals;
     enum OptionName
@@ -59,6 +61,7 @@ public sealed class SillySheriff : RoleBase, IKiller, ISchrodingerCatOwner
         SillySheriffProbability,
         SillySheriffKillMotion,
         SillySheriffSuicideMotion,
+        SillySheriffThinksSheriff,
         SheriffCanKillAllAlive,
         SheriffCanKillNeutrals,
         SheriffCanKill,
@@ -98,6 +101,7 @@ public sealed class SillySheriff : RoleBase, IKiller, ISchrodingerCatOwner
             .SetValueFormat(OptionFormat.Percent);
         OptionKillMotion = StringOptionItem.Create(RoleInfo, 21, OptionName.SillySheriffKillMotion, EnumHelper.GetAllNames<KillMotionOption>(), 0, false);
         OptionSuicideMotion = StringOptionItem.Create(RoleInfo, 22, OptionName.SillySheriffSuicideMotion, EnumHelper.GetAllNames<SuicideMotionOption>(), 0, false);
+        OptionThinksSheriff = BooleanOptionItem.Create(RoleInfo, 23, OptionName.SillySheriffThinksSheriff, true, false);
         MisfireKillsTarget = BooleanOptionItem.Create(RoleInfo, 11, OptionName.SheriffMisfireKillsTarget, false, false);
         CanKillAllAlive = BooleanOptionItem.Create(RoleInfo, 15, OptionName.SheriffCanKillAllAlive, true, false);
         SetUpKillTargetOption(CustomRoles.Madmate, 13);
@@ -225,7 +229,8 @@ public sealed class SillySheriff : RoleBase, IKiller, ISchrodingerCatOwner
     /// 自分の画面でシェリフに見せるか。生きている間・試合中だけ(死んだ後と試合結果ではバカシェリフと出る)
     /// </summary>
     public static bool ThinksSheriff(PlayerControl pc)
-        => pc != null && pc.Is(CustomRoles.SillySheriff) && pc.IsAlive()
+        => OptionThinksSheriff?.GetBool() != false
+            && pc != null && pc.Is(CustomRoles.SillySheriff) && pc.IsAlive()
             && GameStates.IsInGame && CustomWinnerHolder.WinnerTeam == CustomWinner.Default;
     /// <summary>役職名の文字の「バカシェリフ」を「シェリフ」に変える(自分の画面用)</summary>
     public static string DisguiseText(PlayerControl pc, string text)
