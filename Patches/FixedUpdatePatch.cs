@@ -314,7 +314,7 @@ namespace TownOfHostY
                     try
                     {
                         if (seer?.Data != null && seer.Data.IsDead && seer.KnowDeathReason(target))
-                            DeathReason = $"({Utils.ColorString(Utils.GetRoleColor(CustomRoles.Doctor), Utils.GetVitalText(target.PlayerId))})";
+                            DeathReason = Utils.DeathReasonText(target.PlayerId, seer);
                     }
                     catch (Exception ex)
                     {

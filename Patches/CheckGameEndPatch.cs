@@ -289,15 +289,16 @@ namespace TownOfHostY
                 yield return new WaitForSeconds(EndGameDelay);
             }
 
-            //try
-            //{
-            //    SetRoleSummaryText();
-            //}
-            //catch (System.Exception ex)
-            //{
-            //    Logger.Exception(ex, "SetRoleSummaryText");
-            //}
-            //yield return new WaitForSeconds(EndGameDelay);
+            // MOD を入れていない人の試合結果の画面に、どの陣営が勝ったかを出す(勝者の名前の上に「〇〇勝利」)
+            try
+            {
+                SetRoleSummaryText();
+            }
+            catch (System.Exception ex)
+            {
+                Logger.Exception(ex, "SetRoleSummaryText");
+            }
+            yield return new WaitForSeconds(EndGameDelay);
 
             // ゲーム終了
             GameManager.Instance.RpcEndGame(reason, false);
@@ -367,6 +368,14 @@ namespace TownOfHostY
             }
             var winnerSize = GetScale(CustomWinnerText.RemoveHtmlTags().Length, 1.6, 2.5);
             CustomWinnerText = $"<size={winnerSize}><color={CustomWinnerColor}>{CustomWinnerText}</color></size>";
+            // 追加勝利(ニートなど)も並べる
+            var additional = CustomWinnerHolder.AdditionalWinnerRoles
+                .Where(r => r != CustomRoles.NotAssigned && (CustomWinner)r != CustomWinnerHolder.WinnerTeam)
+                .Distinct()
+                .Select(r => Utils.ColorString(Utils.GetRoleColor(r), Utils.GetRoleName(r)))
+                .ToArray();
+            if (additional.Length > 0)
+                CustomWinnerText += $"\n<size=1.4>＋{string.Join("・", additional)}</size>";
             static double GetScale(int input, double min, double max)
                 => min + (max - min) * (1 - (double)(input - 1) / 13);
 

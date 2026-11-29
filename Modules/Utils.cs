@@ -314,6 +314,18 @@ public static class Utils
         }
         return deathReason;
     }
+    /// <summary>
+    /// 名前の横に出す死因「(キル)」など (TOH_Zero)。
+    /// 見る人が死んでいる時・GM の時は、キルした人の体の色で色を付ける(誰がキルしたか分かる)。
+    /// 生きている人(ドクターなど)には今まで通りの色(キルした人が分かると強すぎるため)
+    /// </summary>
+    public static string DeathReasonText(byte targetId, PlayerControl seer)
+    {
+        var byKiller = seer != null && (!seer.IsAlive() || Modules.GMSettings.IsGM(seer));
+        return byKiller
+            ? $"({GetVitalText(targetId, true)})"
+            : $"({ColorString(GetRoleColor(CustomRoles.Doctor), GetVitalText(targetId))})";
+    }
     public static (string, Color) GetRoleTextHideAndSeek(RoleTypes oRole, CustomRoles hRole)
     {
         string text = "Invalid";
@@ -1673,7 +1685,7 @@ public static class Utils
             //seerの役職名とSelfTaskTextとseerのプレイヤー名とSelfMarkを合成
             var (enabled, text) = GetRoleNameAndProgressTextData(isForMeeting, seer);
             string SelfRoleName = enabled ? $"<size={fontSize}>{text}</size>" : "";
-            string SelfDeathReason = seer.KnowDeathReason(seer) ? $"({ColorString(GetRoleColor(CustomRoles.Doctor), GetVitalText(seer.PlayerId))})" : "";
+            string SelfDeathReason = seer.KnowDeathReason(seer) ? DeathReasonText(seer.PlayerId, seer) : "";
 
             StringBuilder SelfName = new();
             if (!(Options.IsSyncColorMode && isForMeeting && seer.IsAlive())
@@ -1813,7 +1825,7 @@ public static class Utils
 
                     string TargetDeathReason = "";
                     if (seer.KnowDeathReason(target))
-                        TargetDeathReason = $"({ColorString(GetRoleColor(CustomRoles.Doctor), GetVitalText(target.PlayerId))})";
+                        TargetDeathReason = DeathReasonText(target.PlayerId, seer);
 
                     if (IsActive(SystemTypes.Comms) && Options.CommsCamouflage.GetBool() && !isForMeeting && !Options.IsSyncColorMode)
                         TargetPlayerName = $"<size=0%>{TargetPlayerName}</size>";
@@ -2028,7 +2040,8 @@ public static class Utils
         builder.AppendFormat("<pos={0}em>", pos).Append(isForChat ? GetProgressText(id).RemoveColorTags() : GetProgressText(id)).Append("</pos>");
         // "(00/00) " = 4em
         pos += 4f;
-        builder.AppendFormat("<pos={0}em>", pos).Append(GetVitalText(id)).Append("</pos>");
+        // 試合結果の死因は、キルした人の体の色で色を付ける(誰がキルしたか分かる)
+        builder.AppendFormat("<pos={0}em>", pos).Append(GetVitalText(id, true)).Append("</pos>");
         // "Lover's Suicide " = 8em
         // "回線切断 " = 4.5em
         pos += DestroyableSingleton<TranslationController>.Instance.currentLanguage.languageID == SupportedLangs.English ? 8f : 4.5f;

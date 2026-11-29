@@ -42,7 +42,7 @@ class EndGamePatch
                 if (date == DateTime.MinValue) continue;
                 var killerId = kvp.Value.GetRealKiller();
                 var targetId = kvp.Key;
-                sb.Append($"\n{date:T} {Main.AllPlayerNames[targetId]}({RoleText.GetRoleNameText(targetId, showSubRole:false)}) [{Utils.GetVitalText(kvp.Key)}]");
+                sb.Append($"\n{date:T} {Main.AllPlayerNames[targetId]}({RoleText.GetRoleNameText(targetId, showSubRole:false)}) [{Utils.GetVitalText(kvp.Key, true)}]");
                 if (killerId != byte.MaxValue && killerId != targetId)
                     sb.Append($"\n\t\t<size=75%>⇐ {Main.AllPlayerNames[killerId]}({RoleText.GetRoleNameText(killerId, showSubRole: false)})</size>");
             }
