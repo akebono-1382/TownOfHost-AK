@@ -53,6 +53,7 @@ public static class MeetingHudPatch
             }
 
             MeetingVoteManager.Instance?.SetVote(srcPlayerId, suspectPlayerId);
+            Roles.Neutral.Unconscious.OnVote(srcPlayerId, suspectPlayerId); // アンコンシャスに投票した人との信頼が減る
             return true;
         }
     }

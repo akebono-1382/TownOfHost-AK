@@ -170,6 +170,7 @@ public static class ZeroSettingUI
         CustomRoles.GuardDog, // 人狼ジャッジメントより
         CustomRoles.Santa, // SuperNewRoles から移植
         CustomRoles.Reindeer,
+        CustomRoles.Unconscious,
         CustomRoles.Infectioner,
         CustomRoles.KitsuneSpirit,
         CustomRoles.NineTailedFox,

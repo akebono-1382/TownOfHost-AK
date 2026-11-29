@@ -208,6 +208,7 @@ NineTailedFox	九尾の狐
 NoLimiter	ノーリミッター
 Scarlet	スカーレット
 Reindeer	トナカイ
+Unconscious	アンコンシャス
 Stefinder	ステファインダー
 Neet	ニート
 FirstVictim	ファーストビィクティム
@@ -257,6 +258,7 @@ NineTailedFoxInfo	私の計算からは誰も逃れられない
 NoLimiterInfo	私に制御という文字はない
 ScarletInfo	“それでも、愛してる”
 ReindeerInfo	赤鼻のトナカイさん
+UnconsciousInfo	心閉ざし者
 StefinderInfo	一回だけ犯罪をしよう
 NeetInfo	全てを他の人に任せて、宇宙の旅を楽しもう
 FirstVictimInfo	何がなんでも初手死してやる
@@ -306,6 +308,7 @@ NineTailedFoxInfoLong	[ニュートラル]\n[キルボタン]：妖術をかけ�
 NoLimiterInfoLong	[インポスター陣営]\nキルクールが短い代わりに、キルクールが明けた瞬間にキル範囲内に人がいると自動でキルする(一番近い人)。\nキルクールが明けた時にキルできる相手がいなければ、自分が死亡する。【死因：自殺】\n(ネタ役)
 ScarletInfoLong	[ニュートラル]\n[ファントムボタン]：一番近くの人を本命にする(1人だけ)。\n[キルボタン]：相手をキープにする(設定人数まで・キルはしない)。キープの役職は自分に見える。\n本命・キープと自分の間にはハートが付く。本命とスカーレットは、どちらかが死ぬともう一方も後追いする。\n会議で自投票してから投票すると、深紅の号令で本命とキープの投票先も同じ人にできる。\n本命と自分が生きていて本命が勝つと、スカーレットと本命の勝利で上書きする。ベント・サボタージュ不可。\n(Nebula on the Shipから移植)
 ReindeerInfoLong	[ニュートラル(判定・カウントは最初クルー)]\nサンタがいる時だけ出る。サンタが誰か分かる。最初の勝利条件はクルーの勝利に追加勝利。\nサンタにプレゼントされると覚醒: キルできるようになり、勝利条件はジャッカルと同じになる(判定はインポスター)。プレゼントしたサンタもトナカイ側になり、トナカイが勝つと追加勝利(サンタの元の勝利条件は無くなる)。設定で、トナカイが死ぬとそのサンタが後追いする。\n覚醒する前にサンタが全員死ぬと「後悔」: キルできるようになるが、設定秒数キルしないと自爆する(勝利条件はジャッカルと同じ)。
+UnconsciousInfoLong	[ニュートラル]\n毎ターン、行かないといけない部屋が決まる(画面の下に出る)。その部屋に設定秒数いないまま会議になると失敗。設定回数失敗すると会議の後に自殺する。\n誰かの近くにいるとその人との信頼が貯まり、名前の横にゲージで出る(何人でも)。信頼が満タンの人が勝つと共存勝利(生きていれば)。自分に投票した人との信頼は減る。\nファントムボタンで透明になり、足が少し速くなる。キルはできない。
 StefinderInfoLong	[ニュートラル]\n1回だけキルできる(サボタージュ不可・ベントは設定)。インポスターとは互いに分からない。\nキルしていない間は名前がライム色で、クルーの勝利を乗っ取る。キルすると名前が赤くなり、インポスターの勝利を乗っ取る(生きていれば・勝利優先度で比べる)。\n(SuperNewRolesから移植)
 NeetInfoLong	[ニュートラル]\n何もできない第三陣営。タスクはなく、カメラ・アドミン・バイタル・ベントが使えない。設定で、緊急会議とサボタージュの修理もできない。\nゲーム終了時に生きていれば追加勝利(設定で単独勝利にもできる)。\n(ExtremeRolesのニートを移植)
 FirstVictimInfoLong	[ニュートラル]\n一番最初のキルで死亡すると単独勝利。\n最初のキルで自身が死亡しなかった場合、死亡する。【死因：絶望死】\nほかの勝利と同時になったときは勝利優先度の高い方が勝つ。\n(ネタ役)
@@ -1790,6 +1793,12 @@ ReindeerAwakenKillCooldown	覚醒時キルクール
 ReindeerRegretKillCooldown	後悔時キルクール
 ReindeerRegretSeconds	後悔時、キルしないと自爆するまでの時間
 ReindeerSantaFollow	トナカイが死んだらサンタが後追いする
+UnconsciousVanishCooldown	ファントムクール
+UnconsciousVanishDuration	透明効果時間
+UnconsciousStaySeconds	部屋待機秒数
+UnconsciousFailsToDie	死亡までの失敗回数(0で死なない)
+UnconsciousTrustSeconds	信頼が満タンになるまで近くにいる時間
+UnconsciousVotePenalty	投票された時に減る信頼
 StefinderCanVent	ベントが使える
 StefinderWinPriority	勝利優先度
 StefinderAdditionalWin	追加勝利にする

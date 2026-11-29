@@ -334,6 +334,7 @@ public enum CustomWinner
     FirstVictim = CustomRoles.FirstVictim,
     Neet = CustomRoles.Neet,
     Reindeer = CustomRoles.Reindeer,
+    Unconscious = CustomRoles.Unconscious,
     Stefinder = CustomRoles.Stefinder,
     Scarlet = CustomRoles.Scarlet,
     LoveCutter = CustomRoles.LoveCutter,

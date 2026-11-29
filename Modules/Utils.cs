@@ -1788,6 +1788,7 @@ public static class Utils
                 || seer.Is(CustomRoles.Infectioner)
                 || seer.Is(CustomRoles.NineTailedFox)
                 || seer.Is(CustomRoles.Reindeer) // トナカイからはサンタが分かる
+                || seer.Is(CustomRoles.Unconscious) // 信頼のゲージ
                 || Roles.Crewmate.GuardDog.NeedsOthersNames(seer)
                 || Roles.Neutral.Scarlet.NeedsOthersNames(seer)
                 || VentEnterTask.HaveTask(seer)

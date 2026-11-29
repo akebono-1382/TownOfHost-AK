@@ -606,6 +606,7 @@ public enum CustomRoles
     Stefinder,
     Scarlet,
     Reindeer,
+    Unconscious,
     DarkHide,
     LoveCutter,
     PlatonicLover,
