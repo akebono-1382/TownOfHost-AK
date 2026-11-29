@@ -1754,6 +1754,13 @@ GuardDogDesignateCount	指定可能回数
 GuardDogBiteCooldown	噛み殺しのクールダウン
 GuardDogOwnerKnowsDog	飼い主から番犬が分かる
 GuardDogKnowOwnerRole	飼い主の役職が分かる
+TeamChat	陣営チャット(/tc /lc /jc /rc)
+TeamChatImpostor	インポスター(/tc)
+TeamChatLovers	ラバーズ(/lc)
+TeamChatJackal	ジャッカル(/jc)
+TeamChatReindeer	トナカイ(/rc)
+TeamChatInTask	タスク中も使える
+CoCommand	COコマンド(/co /cl)
 SantaKillCooldown	プレゼントクールタイム
 SantaGiftLimit	プレゼントの配布上限回数
 SantaCanTaskCount	能力を発揮するタスク数

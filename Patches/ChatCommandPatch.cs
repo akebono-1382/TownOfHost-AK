@@ -353,6 +353,27 @@ namespace TownOfHostY
                         SendPrivateMessage(PlayerControl.LocalPlayer, args);
                         break;
 
+                    // 陣営チャット(/tc /lc /jc /rc)
+                    case "/tc": case "/impchat":
+                    case "/lc": case "/loverschat":
+                    case "/jc": case "/jackalchat":
+                    case "/rc": case "/reindeerchat":
+                        canceled = true;
+                        if (Modules.TeamChat.TryGetTeam(args[0], out var hostTeam))
+                            Modules.TeamChat.Command(PlayerControl.LocalPlayer, args, hostTeam);
+                        break;
+
+                    // CO(/co 役職名)・CO の一覧(/cl)
+                    case "/co":
+                        canceled = true;
+                        Modules.CoCommand.HandleCo(PlayerControl.LocalPlayer, args);
+                        break;
+                    case "/cl":
+                    case "/colist":
+                        canceled = true;
+                        Modules.CoCommand.HandleList(PlayerControl.LocalPlayer);
+                        break;
+
                     // モデレーターの追加・解除(/mod)と、ホストも使えるモデレーター用コマンド
                     case "/mod":
                     case "/kick":
@@ -1026,6 +1047,22 @@ namespace TownOfHostY
 
                 case "/c":
                     SendPrivateMessage(player, args);
+                    break;
+
+                case "/tc": case "/impchat":
+                case "/lc": case "/loverschat":
+                case "/jc": case "/jackalchat":
+                case "/rc": case "/reindeerchat":
+                    if (Modules.TeamChat.TryGetTeam(args[0], out var team))
+                        Modules.TeamChat.Command(player, args, team);
+                    break;
+
+                case "/co":
+                    Modules.CoCommand.HandleCo(player, args);
+                    break;
+                case "/cl":
+                case "/colist":
+                    Modules.CoCommand.HandleList(player);
                     break;
 
                 case "/add":

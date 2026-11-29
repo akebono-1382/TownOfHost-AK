@@ -858,6 +858,8 @@ public static class Options
         Modules.VanillaRoles.SetupCustomOption((int)Options.offsetId.FeatOther + 631);
         // モデレーターが使えるコマンドのオン/オフ
         Modules.Moderator.SetupCustomOption((int)Options.offsetId.FeatOther + 3000);
+        Modules.TeamChat.SetupCustomOption((int)Options.offsetId.FeatOther + 3100);
+        Modules.CoCommand.SetupCustomOption((int)Options.offsetId.FeatOther + 3200);
 
         TextOptionItem.Create((int)offsetId.GModeAdd, "Head.GameMode", TabGroup.ModMainSettings).SetColor(Color.yellow).SetGameMode(CustomGameMode.Standard);
         // シンクロカラーモード
