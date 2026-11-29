@@ -136,16 +136,68 @@ namespace TownOfHostY.Roles
             [CustomRoles.JClient] = new[] { CustomRoles.Jackal },
             [CustomRoles.Reindeer] = new[] { CustomRoles.Santa },
         };
-        /// <summary>相方が抽選に入っていない役職を外す(外した枠は普通のクルー・インポスターになる)</summary>
+        /// <summary>
+        /// 相方が抽選に入っていない役職を外し、外した枠は同じ陣営のほかの役職で引き直す (TOH_Zero)。
+        /// 引き直せる役職が無ければ、今まで通り普通のクルー・インポスターになる
+        /// </summary>
         private static void RemoveRolesWithoutPartner()
         {
-            foreach (var (role, partners) in RequiredPartners)
+            // 引き直した役職がまた相方の要る役職になることもあるので、変わらなくなるまで繰り返す(念のため回数に上限)
+            for (int round = 0; round < 5; round++)
             {
-                if (!AssignRoleList.Contains(role)) continue;
-                if (partners.Any(p => AssignRoleList.Contains(p))) continue;
-                var removed = AssignRoleList.RemoveAll(r => r == role);
-                Logger.Info($"{role} は相方({string.Join(",", partners)})がいないので外しました ({removed}人)", "AssignRoleList");
+                var changed = false;
+                foreach (var (role, partners) in RequiredPartners)
+                {
+                    if (!AssignRoleList.Contains(role)) continue;
+                    if (partners.Any(p => AssignRoleList.Contains(p))) continue;
+                    var removed = AssignRoleList.RemoveAll(r => r == role);
+                    changed = true;
+                    Logger.Info($"{role} は相方({string.Join(",", partners)})がいないので外しました ({removed}人)", "AssignRoleList");
+                    for (int i = 0; i < removed; i++)
+                    {
+                        var replacement = DrawReplacement(role.GetAssignRoleType(), role);
+                        if (replacement == null)
+                        {
+                            Logger.Info($"{role} の代わりに引ける役職が無いので、普通の役職になります", "AssignRoleList");
+                            continue;
+                        }
+                        AssignRoleList.Add(replacement.Value);
+                        Logger.Info($"{role} の代わりに {replacement} を引き直しました", "AssignRoleList");
+                    }
+                }
+                if (!changed) break;
             }
+        }
+
+        /// <summary>
+        /// 外した枠の代わりの役職を引く。同じ陣営(アサイン枠)で、出現率が 0% でなく、まだ最大人数まで出ていない 1 人用の役職から、
+        /// 出現率の重みで選ぶ。相方の要る役職で相方がいないもの・外した役職そのものは選ばない
+        /// </summary>
+        private static CustomRoles? DrawReplacement(CustomRoleTypes type, CustomRoles removedRole)
+        {
+            var candidates = new List<(CustomRoles role, int weight)>();
+            foreach (var role in AllMainRoles)
+            {
+                if (role == removedRole || !role.IsAssignable()) continue;
+                if (!Options.IsCCMode && role.IsCCLeaderRoles()) continue;
+                var chance = role.GetChance();
+                if (chance <= 0) continue;
+                var units = role.GetAssignUnitRolesArray();
+                if (units.Length != 1 || units[0] != role) continue; // コンビ役などは枠の数が変わるので選ばない
+                if (role.GetAssignRoleType() != type) continue;
+                if (AssignRoleList.Count(r => r == role) >= role.GetAssignCount()) continue;
+                if (RequiredPartners.TryGetValue(role, out var partners) && !partners.Any(p => AssignRoleList.Contains(p))) continue;
+                candidates.Add((role, chance));
+            }
+            if (candidates.Count == 0) return null;
+            var total = candidates.Sum(c => c.weight);
+            var r = IRandom.Instance.Next(total);
+            foreach (var (role, weight) in candidates)
+            {
+                if (r < weight) return role;
+                r -= weight;
+            }
+            return candidates[^1].role;
         }
         ///<summary>
         ///役職の固定アサイン抽選
