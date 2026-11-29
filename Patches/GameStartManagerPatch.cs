@@ -18,6 +18,20 @@ namespace TownOfHostY
     public class GameStartManagerPatch
     {
         private static float timer = 600f;
+
+        /// <summary>
+        /// ロビーが閉じるまでの残り時間(/timer)。オンラインのロビーでホストの時だけ。それ以外は null
+        /// </summary>
+        public static string LobbyTimeLeftText()
+        {
+            if (!GameStates.IsLobby || AmongUsClient.Instance == null || !AmongUsClient.Instance.AmHost
+                || AmongUsClient.Instance.NetworkMode != NetworkModes.OnlineGame)
+                return null;
+            var text = $"ロビーが閉じるまで あと {(int)timer / 60:00}:{(int)timer % 60:00}";
+            var autoLeft = Modules.AutoLobby.SecondsUntilAutoStart(timer);
+            if (autoLeft != null) text += $"\n自動スタートまで あと {(int)autoLeft / 60:00}:{(int)autoLeft % 60:00}";
+            return text;
+        }
         private static TextMeshPro warningText;
         public static TextMeshPro HideName;
         private static PassiveButton cancelButton;

@@ -1267,6 +1267,7 @@ public static class Utils
         sb.Append("\n/lc ・ /jc ・ /rc <内容> - ラバーズ・ジャッカル・トナカイの仲間だけに送る");
         sb.Append("\n/co <役職名> - 全員に CO を出す");
         sb.Append("\n/cl - これまでの CO の一覧");
+        sb.Append("\n/timer - ロビーが閉じるまでの残り時間");
         sb.Append($"\n/end - 廃村にする(Shift+Enter+L と同じ)");
         sb.Append($"\n/mf - 会議を即座に終了する(Shift+Enter+M と同じ)");
         sb.Append($"\n/add <役職名> - 指定闇鍋で好きな役職を入れる(ロビーのみ)");
@@ -1305,6 +1306,7 @@ public static class Utils
         sb.Append("\n/lc ・ /jc ・ /rc <内容> - ラバーズ・ジャッカル・トナカイの仲間だけに送る");
         sb.Append("\n/co <役職名> - 全員に CO を出す");
         sb.Append("\n/cl - これまでの CO の一覧");
+        sb.Append("\n/timer - ロビーが閉じるまでの残り時間");
         sb.Append("\n/add <役職名> - 指定闇鍋で好きな役職を入れる(ロビーのみ)");
         sb.Append("\n\n<color=#ffd84d>陣営で絞り込み</color>: /n ・ /n r ・ /a r ・ /h n の後ろに");
         sb.Append("\n I(インポスター) M(マッド) C(クルー) N(ニュートラル) U(コンビ) A(属性)");

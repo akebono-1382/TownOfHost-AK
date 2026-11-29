@@ -363,6 +363,13 @@ namespace TownOfHostY
                             Modules.TeamChat.Command(PlayerControl.LocalPlayer, args, hostTeam);
                         break;
 
+                    // ロビーの残り時間(/timer)
+                    case "/timer":
+                    case "/tm":
+                        canceled = true;
+                        ShowLobbyTimer(PlayerControl.LocalPlayer);
+                        break;
+
                     // CO(/co 役職名)・CO の一覧(/cl)
                     case "/co":
                         canceled = true;
@@ -815,6 +822,14 @@ namespace TownOfHostY
             // 覚醒したマインドリーダーには中身が見える
             Roles.Crewmate.MindReader.OnPrivateMessage(sender, target, senderName, ColoredPlayerName(target), body);
         }
+        /// <summary>/timer: ロビーが閉じるまでの残り時間を、打った人にだけ出す(誰でも使える)</summary>
+        private static void ShowLobbyTimer(PlayerControl player)
+        {
+            if (!AmongUsClient.Instance.AmHost || player == null) return;
+            var text = GameStartManagerPatch.LobbyTimeLeftText()
+                ?? (GameStates.IsLobby ? "ローカルの部屋には時間の制限がありません。" : "/timer はロビーでだけ使えます。");
+            SendPrivateSystemMessage(player, text, "<color=#7fd4ff>【ロビーの残り時間】</color>");
+        }
         /// <summary>指定したプレイヤーだけに届くシステムメッセージ(ホスト本人宛ての場合は自分のチャット欄に表示)</summary>
         private static void SendPrivateSystemMessage(PlayerControl to, string text, string title = "")
         {
@@ -1055,6 +1070,11 @@ namespace TownOfHostY
                 case "/rc": case "/reindeerchat":
                     if (Modules.TeamChat.TryGetTeam(args[0], out var team))
                         Modules.TeamChat.Command(player, args, team);
+                    break;
+
+                case "/timer":
+                case "/tm":
+                    ShowLobbyTimer(player);
                     break;
 
                 case "/co":
