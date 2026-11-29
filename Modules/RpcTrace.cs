@@ -51,6 +51,17 @@ public static class RpcTrace
         }
         sb.Append($"\n  件数/秒(直前から): {string.Join(", ", perSecond)}");
         Logger.Info(sb.ToString(), "RpcTrace");
+        // ゲームを起動し直すと BepInEx のログは消えるので、別のファイルにも残す(追記)
+        try
+        {
+            System.IO.Directory.CreateDirectory("TOHZ_DATA");
+            System.IO.File.AppendAllText("./TOHZ_DATA/DisconnectTrace.log",
+                $"===== {System.DateTime.Now:yyyy-MM-dd HH:mm:ss} =====\n{sb}\n\n");
+        }
+        catch (System.Exception ex)
+        {
+            Logger.Warn($"DisconnectTrace.log に書けませんでした: {ex.Message}", "RpcTrace");
+        }
     }
 
     private static string Name(string kind)
