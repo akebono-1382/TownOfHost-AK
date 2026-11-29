@@ -435,6 +435,11 @@ namespace TownOfHost
             Color TextColor = Color.yellow;
             var TaskCompleteColor = HasTasks(info) ? Color.green : GetRoleColor(state.MainRole).ShadeColor(0.5f); //タスク完了後の色
             var NonCompleteColor = HasTasks(info) ? Color.yellow : Color.white; //カウントされない人外は白色
+            if (pc.GetRoleClass() is Jester jester && Jester.NeedRoomTasks.GetBool())
+            {
+                TaskCompleteColor = Color.green;
+                NonCompleteColor = Color.gray;
+            }
             if (pc.GetRoleClass() is Alice al)
             {
                 if (al.Comp())

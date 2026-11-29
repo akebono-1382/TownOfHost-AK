@@ -107,6 +107,10 @@ static class Event
         CustomRoles.Poisoner,
         CustomRoles.Miner,
         CustomRoles.Blinker,
+
+        CustomRoles.Raccoon,
+        CustomRoles.RaccoonChild,
+        CustomRoles.DebateMaster,
     };
 
     public static Dictionary<(CustomRoles role, bool isApiData), bool> cachedEventFlags = new(EventRoles.Count);

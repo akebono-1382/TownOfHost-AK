@@ -4,6 +4,7 @@ using AmongUs.GameOptions;
 using HarmonyLib;
 using TownOfHost.Roles.Core;
 using TownOfHost.Roles.Core.Interfaces;
+using TownOfHost.Roles.Crewmate;
 using UnityEngine;
 
 namespace TownOfHost
@@ -211,7 +212,8 @@ namespace TownOfHost
                 return;
             }
             hasTasks = true;
-            if (player.GetCustomRole() is CustomRoles.Sheriff/* or CustomRoles.SwitchSheriff*/ or CustomRoles.WolfBoy)
+            if (player.GetCustomRole() is CustomRoles.Sheriff/* or CustomRoles.SwitchSheriff*/ or CustomRoles.WolfBoy or CustomRoles.Jester ||
+                (player.Is(CustomRoles.Walker) && Walker.NeedNormalTask.GetBool() is false))
             {
                 //sh系のルームタスク割り当て
                 if (player.GetRoleClass() is IRoomTasker room && (room?.GetMaxTaskCount() is not null))

@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace TownOfHost.Roles.Neutral;
 
-public sealed class Jester : RoleBase, IKiller
+public sealed class Jester : RoleBase, IKiller, IRoomTasker
 {
     //Memo
     //エンジニア置き換えのベントをいつかする。
@@ -17,7 +17,8 @@ public sealed class Jester : RoleBase, IKiller
             player => new Jester(player),
             CustomRoles.Jester,
             () => CanUseShape.GetBool() ? RoleTypes.Shapeshifter :
-                  CanUseVent.GetBool() || CanOutburst.GetBool() || CanSabotage.GetBool() ? RoleTypes.Impostor
+                  CanOutburst.GetBool() || CanSabotage.GetBool() ? RoleTypes.Impostor :
+                  CanUseVent.GetBool() ? RoleTypes.Engineer
                   : RoleTypes.Crewmate,
             CustomRoleTypes.Neutral,
             14200,
@@ -38,29 +39,33 @@ public sealed class Jester : RoleBase, IKiller
                 {
                     info += string.Format(GetString("JesterDescOutburst"), OutburstDelay.GetFloat());
                 }
-
                 return info;
             }
         );
     public Jester(PlayerControl player)
     : base(
         RoleInfo,
-        player
+        player,
+        () => NeedRoomTasks.GetBool() ? HasTask.ForRecompute : HasTask.False
     )
     {
         Outburst = OutburstLimit.GetInt();
+        completeroom = 0;
     }
     static OptionItem CanUseShape;
     static OptionItem CanUseVent;
     static OptionItem Cooldown;
     static OptionItem Duration;
     static OptionItem CanVentMove;
+    public static OptionItem NeedRoomTasks;
     public static OptionItem CanOutburst;
     static OptionItem OutburstCooldown;
     static OptionItem OutburstLimit;
     static OptionItem OutburstDelay;
     static OptionItem CanSabotage;
+    public static OptionItem WalkTaskCount;
     int Outburst;
+    public int completeroom;
     enum Op
     {
         JesterCanUseShapeshift, MadmateCanMovedByVent,
@@ -78,6 +83,9 @@ public sealed class Jester : RoleBase, IKiller
         CanUseVent = BooleanOptionItem.Create(RoleInfo, 6, GeneralOption.CanVent, false, false);
         CanVentMove = BooleanOptionItem.Create(RoleInfo, 7, Op.MadmateCanMovedByVent, false, false, CanUseVent);
         CanSabotage = BooleanOptionItem.Create(RoleInfo, 13, GeneralOption.CanUseSabotage, true, false);
+        NeedRoomTasks = BooleanOptionItem.Create(RoleInfo, 15, "JesterNeedWalkTask", false, false);
+        WalkTaskCount = IntegerOptionItem.Create(RoleInfo, 16, "WalkerWalkTaskCount", (1, 99, 1), 5, false, NeedRoomTasks)
+            .SetValueFormat(OptionFormat.Pieces);
 
         CanOutburst = BooleanOptionItem.Create(RoleInfo, 14, Op.JesterCanOutburst, true, false);
         OverrideKilldistance.Create(RoleInfo, 9);
@@ -104,7 +112,6 @@ public sealed class Jester : RoleBase, IKiller
 
         var target = info.AttemptTarget;
         if (target.GetRoleClass() is not IKiller killer) return;
-        if (!killer.CanUseKillButton()) return;
         if (target.GetCustomRole() is
             CustomRoles.Arsonist or CustomRoles.Chef or CustomRoles.CurseMaker or
             CustomRoles.Koala or CustomRoles.MassMedia or CustomRoles.PhantomThief or
@@ -113,10 +120,6 @@ public sealed class Jester : RoleBase, IKiller
             CustomRoles.MadSuicide or CustomRoles.MadChanger or CustomRoles.Fortuner or CustomRoles.NiceLogger or
             CustomRoles.UltraStar
             ) return;
-        if (target.GetRoleClass() is Nue nue)
-        {
-            if (nue.IsKilled || !nue.GuessedFool) return;
-        }
         if (target.Is(CustomRoles.Opportunist) && !Opportunist.CanKill.GetBool()) return;
 
         --Outburst;
@@ -125,8 +128,18 @@ public sealed class Jester : RoleBase, IKiller
         _ = new LateTask(() =>
         {
             var targ = target.GetKillTarget(true);
+            if (GameStates.CalledMeeting || GameStates.IsMeeting) return;
             if (targ == null) return;
             if (Is(targ)) return;
+            if (!killer.CanUseKillButton()) return;
+            if (target.GetRoleClass() is Nue nue)
+            {
+                if (nue.IsKilled || !nue.GuessedFool) return;
+            }
+            if (target.GetRoleClass() is BakeCat bake)
+            {
+                if (bake.CanKill is false) return;
+            }
 
             if (CustomRoleManager.OnCheckMurder(target, targ, target, targ))
             {
@@ -148,15 +161,74 @@ public sealed class Jester : RoleBase, IKiller
             $"({Outburst})"
             );
     }
-    void SendRPC()
+    int? IRoomTasker.GetMaxTaskCount() => WalkTaskCount.GetInt();
+    bool IRoomTasker.IsAssignRoomTask() => completeroom != WalkTaskCount.GetInt() && NeedRoomTasks.GetBool();
+    enum RPC_Types : byte
+    {
+        SyncLimit,
+        ChengeRoom,
+        CompleteRoom
+    }
+    void CheckFin()
+    {
+        if (MyTaskState.CompletedTasksCount < MyTaskState.AllTasksCount) return;
+        UtilsGameLog.AddGameLog("Task", string.Format(Translator.GetString("Taskfin"), UtilsName.GetPlayerColor(Player, true)));
+    }
+    void IRoomTasker.OnComplete(int completeroom)
+    {
+        this.completeroom = completeroom;
+        SendRPC_CompleteRoom(completeroom);
+        CheckFin();
+        MyTaskState.Update(Player);
+    }
+    void IRoomTasker.ChangeRoom(PlainShipRoom TaskRoom)
+    {
+        SendRPC_ChengeRoom(TaskRoom);
+    }
+    public override string GetLowerText(PlayerControl seer, PlayerControl seen = null, bool isForMeeting = false, bool isForHud = false)
+    {
+        seen ??= seer;
+        if (isForMeeting || seer != seen) return "";
+        return (seer.GetRoleClass() as IRoomTasker)?.GetLowerText(seer, RoleInfo.RoleColorCode) ?? "";
+    }
+    public void SendRPC_CompleteRoom(int completeroom)
     {
         using var sender = CreateSender();
-        sender.Writer.WritePacked(Outburst);
+        sender.Writer.WritePacked((int)RPC_Types.CompleteRoom);
+        sender.Writer.Write(completeroom);
+    }
+    public void SendRPC_ChengeRoom(PlainShipRoom TaskPSR)
+    {
+        using var sender = CreateSender();
+        sender.Writer.WritePacked((int)RPC_Types.ChengeRoom);
+        sender.Writer.Write((byte)TaskPSR.RoomId);
+    }
+    private void SendRPC()
+    {
+        using var sender = CreateSender();
+        sender.Writer.Write((byte)RPC_Types.SyncLimit);
+        sender.Writer.Write(Outburst);
     }
     public override void ReceiveRPC(MessageReader reader)
     {
-        Outburst = reader.ReadPackedInt32();
+        var iroomtasker = Player.GetRoleClass() is IRoomTasker roomTasker ? roomTasker : null;
+        switch ((RPC_Types)reader.ReadPackedInt32())
+        {
+            case RPC_Types.SyncLimit:
+                Outburst = reader.ReadInt32();
+                break;
+            case RPC_Types.ChengeRoom:
+                iroomtasker?.ReceiveRoom(Player.PlayerId, reader);
+                break;
+            case RPC_Types.CompleteRoom:
+                var a = MessageReader.Get(reader);
+                iroomtasker?.ReceiveCompleteRoom(Player.PlayerId, reader);
+                completeroom = a.ReadInt32();
+                MyTaskState.Update(Player);
+                break;
+        }
     }
+
     public override void ApplyGameOptions(IGameOptions opt)
     {
         AURoleOptions.ShapeshifterCooldown = Cooldown.GetFloat();
@@ -170,6 +242,7 @@ public sealed class Jester : RoleBase, IKiller
     {
         if (AddOns.Common.Amnesia.CheckAbilityreturn(Player)) return;
         if (!AmongUsClient.Instance.AmHost || Player.PlayerId != exiled.PlayerId) return;
+        if (NeedRoomTasks.GetBool() && completeroom < WalkTaskCount.GetInt()) return;
 
         if (CustomWinnerHolder.ResetAndSetAndChWinner(CustomWinner.Jester, Player.PlayerId))
         {

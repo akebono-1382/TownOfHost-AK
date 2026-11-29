@@ -20,7 +20,8 @@ public sealed class Walker : RoleBase, IRoomTasker
             "wa",
             "#057a2c",
             (8, 2),
-            from: From.TownOfHost_K
+            from: From.TownOfHost_K,
+            Desc: () => NeedNormalTask.GetBool() ? GetString("WalkerInfoLong") : GetString("WalkerDescNotNeed")
         );
     public Walker(PlayerControl player)
     : base(
@@ -41,7 +42,8 @@ public sealed class Walker : RoleBase, IRoomTasker
     static void SetupOptionItem()
     {
         WalkTaskCount = IntegerOptionItem.Create(RoleInfo, 10, OptionName.WalkerWalkTaskCount, (1, 99, 1), 5, false);
-        OverrideTasksData.Create(RoleInfo, 15, tasks: (true, 1, 0, 0));
+        NeedNormalTask = BooleanOptionItem.Create(RoleInfo, 11, OptionName.WalkerNeedNormalTask, false, false);
+        OverrideTasksData.Create(RoleInfo, 15, tasks: (true, 2, 0, 2));
     }
     int? IRoomTasker.GetMaxTaskCount() => WalkTaskCount.GetInt();
     bool IRoomTasker.IsAssignRoomTask() => completeroom != WalkTaskCount.GetInt();

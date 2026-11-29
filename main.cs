@@ -59,8 +59,6 @@ namespace TownOfHost
         public const string PluginGuid = "com.akebono.TownOfHost-AK";
         public const string PluginVersion = "11.21";
         public const string PluginShowVersion = "11.21b";
-        public const string ModVersion = ".0";//リリースver用バージョン変更
-
         /// 配布するデバッグ版なのであればtrue。リリース時にはfalseにすること。
         public static bool DebugVersion = true;
 
@@ -305,7 +303,6 @@ namespace TownOfHost
         public static bool IsAndroid()//参考元、SNR
         {
             //Android対応は参加者限定で一旦様子見たいなぁって思ってます。
-            //
             try
             {
                 return Constants.GetPlatformType() == Platforms.Android;

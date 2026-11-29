@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 
 using TownOfHost.Roles.Core;
+using TownOfHost.Roles.Crewmate;
 using TownOfHost.Roles.Neutral;
 using static TownOfHost.Options;
 
@@ -87,18 +88,44 @@ namespace TownOfHost
             this.Role = role;
             var rolename = RoleName == CustomRoles.NotAssigned ? role : RoleName;
             Dictionary<string, string> replacementDic = new() { { "%role%", Utils.ColorString(UtilsRoleText.GetRoleColor(rolename), UtilsRoleText.GetRoleName(rolename)) } };
-            doOverride = BooleanOptionItem.Create(idStart++, "doOverride", tasks?.defo ?? false, tab, false).SetParent(parent is null ? CustomRoleSpawnChances[role] : parent).SetParentRole(role)
-                .SetValueFormat(OptionFormat.None);
-            doOverride.ReplacementDictionary = replacementDic;
-            numCommonTasks = IntegerOptionItem.Create(idStart++, "roleCommonTasksNum", new(0, 99, 1), tasks?.common ?? 3, tab, false).SetParent(doOverride).SetParentRole(role)
-                .SetValueFormat(OptionFormat.Pieces);
-            numCommonTasks.ReplacementDictionary = replacementDic;
-            numLongTasks = IntegerOptionItem.Create(idStart++, "roleLongTasksNum", new(0, 99, 1), tasks?.Long ?? 3, tab, false).SetParent(doOverride).SetParentRole(role)
-                .SetValueFormat(OptionFormat.Pieces);
-            numLongTasks.ReplacementDictionary = replacementDic;
-            numShortTasks = IntegerOptionItem.Create(idStart++, "roleShortTasksNum", new(0, 99, 1), tasks?.Short ?? 3, tab, false).SetParent(doOverride).SetParentRole(role)
-                .SetValueFormat(OptionFormat.Pieces);
-            numShortTasks.ReplacementDictionary = replacementDic;
+            if (role is CustomRoles.Walker || RoleName is CustomRoles.Walker)
+            {
+                doOverride = BooleanOptionItem.Create(idStart++, "doOverride", tasks?.defo ?? false, tab, false)
+                    .SetParent(Walker.NeedNormalTask)
+                    .SetParentRole(CustomRoles.Walker)
+                    .SetValueFormat(OptionFormat.None);
+                doOverride.ReplacementDictionary = replacementDic;
+                numCommonTasks = IntegerOptionItem.Create(idStart++, "roleCommonTasksNum", new(0, 99, 1), tasks?.common ?? 3, tab, false)
+                    .SetParent(doOverride)
+                    .SetParentRole(CustomRoles.Walker)
+                    .SetValueFormat(OptionFormat.Pieces);
+                numCommonTasks.ReplacementDictionary = replacementDic;
+                numLongTasks = IntegerOptionItem.Create(idStart++, "roleLongTasksNum", new(0, 99, 1), tasks?.Long ?? 3, tab, false)
+                    .SetParent(doOverride)
+                    .SetParentRole(CustomRoles.Walker)
+                    .SetValueFormat(OptionFormat.Pieces);
+                numLongTasks.ReplacementDictionary = replacementDic;
+                numShortTasks = IntegerOptionItem.Create(idStart++, "roleShortTasksNum", new(0, 99, 1), tasks?.Short ?? 3, tab, false)
+                    .SetParent(doOverride)
+                    .SetParentRole(CustomRoles.Walker)
+                    .SetValueFormat(OptionFormat.Pieces);
+                numShortTasks.ReplacementDictionary = replacementDic;
+            }
+            else
+            {
+                doOverride = BooleanOptionItem.Create(idStart++, "doOverride", tasks?.defo ?? false, tab, false).SetParent(parent is null ? CustomRoleSpawnChances[role] : parent).SetParentRole(role)
+                    .SetValueFormat(OptionFormat.None);
+                doOverride.ReplacementDictionary = replacementDic;
+                numCommonTasks = IntegerOptionItem.Create(idStart++, "roleCommonTasksNum", new(0, 99, 1), tasks?.common ?? 3, tab, false).SetParent(doOverride).SetParentRole(role)
+                    .SetValueFormat(OptionFormat.Pieces);
+                numCommonTasks.ReplacementDictionary = replacementDic;
+                numLongTasks = IntegerOptionItem.Create(idStart++, "roleLongTasksNum", new(0, 99, 1), tasks?.Long ?? 3, tab, false).SetParent(doOverride).SetParentRole(role)
+                    .SetValueFormat(OptionFormat.Pieces);
+                numLongTasks.ReplacementDictionary = replacementDic;
+                numShortTasks = IntegerOptionItem.Create(idStart++, "roleShortTasksNum", new(0, 99, 1), tasks?.Short ?? 3, tab, false).SetParent(doOverride).SetParentRole(role)
+                    .SetValueFormat(OptionFormat.Pieces);
+                numShortTasks.ReplacementDictionary = replacementDic;
+            }
 
             role = RoleName == CustomRoles.NotAssigned ? role : RoleName;
 

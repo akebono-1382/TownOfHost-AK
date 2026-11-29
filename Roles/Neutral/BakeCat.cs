@@ -133,7 +133,7 @@ namespace TownOfHost.Roles.Neutral
             if (killer.GetRoleClass() is ISchrodingerCatOwner catOwner)
             {
                 catOwner.OnBakeCatKill(this);
-                RpcSetTeam((TeamType)catOwner.SchrodingerCatChangeTo);
+                RpcSetTeam( catOwner.SchrodingerCatChangeTo);
                 owner = catOwner;
 
                 if (AmongUsClient.Instance.AmHost)
