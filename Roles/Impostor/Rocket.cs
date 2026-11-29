@@ -8,6 +8,7 @@ using TownOfHost.Attributes;
 
 using AmongUs.GameOptions;
 using UnityEngine;
+using Hazel;
 
 namespace TownOfHost.Roles.Impostor;
 // メモ
@@ -42,6 +43,190 @@ public sealed class Rocket : RoleBase, IImpostor, IUsePhantomButton
         GrabWaits.Clear();
         Rockets.Add(this);
     }
+
+    #region RPC
+    enum RPC_Type
+    {
+        SyncGrabbedPlayers,
+        SyncIgnore,
+        AddstaticGrab,
+        AddLaunched,
+        AddWaits,
+    }
+
+    public override void ReceiveRPC(MessageReader reader)
+    {
+        var type = (RPC_Type)reader.ReadByte();
+        switch (type)
+        {
+            case RPC_Type.SyncGrabbedPlayers:
+                {
+                    GrabbedPlayers.Clear();
+                    var count = reader.ReadInt32();
+                    for (int i = 0; i < count; i++)
+                    {
+                        GrabbedPlayers.Add(reader.ReadByte());
+                    }
+                }
+                break;
+            case RPC_Type.SyncIgnore:
+                {
+                    Ignore.Clear();
+                    var count = reader.ReadInt32();
+                    for (int i = 0; i < count; i++)
+                    {
+                        Ignore.Add(reader.ReadByte());
+                    }
+                }
+                break;
+            case RPC_Type.AddstaticGrab:
+                {
+                    var add = reader.ReadBoolean();
+                    var id = reader.ReadByte();
+                    if (add)
+                    {
+                        if (!StaticGrabbedPlayers.Contains(id)) StaticGrabbedPlayers.Add(id);
+                    }
+                    else
+                    {
+                        StaticGrabbedPlayers.Remove(id);
+                    }
+                }
+                break;
+            case RPC_Type.AddLaunched:
+                {
+                    var add = reader.ReadBoolean();
+                    var id = reader.ReadByte();
+                    if (add)
+                    {
+                        LaunchedPlayers[id] = LaunchTime;
+                    }
+                    else
+                    {
+                        LaunchedPlayers.Remove(id);
+                    }
+                }
+                break;
+            case RPC_Type.AddWaits:
+                {
+                    var add = reader.ReadBoolean();
+                    var id = reader.ReadByte();
+                    if (add)
+                    {
+                        Waits[id] = WaitTime;
+                    }
+                    else
+                    {
+                        Waits.Remove(id);
+                    }
+                }
+                break;
+        }
+    }
+
+    void SendRPC_GrabbedPlayers()
+    {
+        if (!AmongUsClient.Instance.AmHost) return;
+        using var sender = CreateSender();
+        sender.Writer.Write((byte)RPC_Type.SyncGrabbedPlayers);
+        sender.Writer.Write(GrabbedPlayers.Count);
+        for (int i = 0; i < GrabbedPlayers.Count; i++)
+        {
+            sender.Writer.Write(GrabbedPlayers[i]);
+        }
+    }
+    void SendRPC_Ignore()
+    {
+        if (!AmongUsClient.Instance.AmHost) return;
+        using var sender = CreateSender();
+        sender.Writer.Write((byte)RPC_Type.SyncIgnore);
+        sender.Writer.Write(Ignore.Count);
+        for (int i = 0; i < Ignore.Count; i++)
+        {
+            sender.Writer.Write(Ignore[i]);
+        }
+    }
+    void SendRPC_AddstaticGrab(byte playerId, bool add)
+    {
+        if (!AmongUsClient.Instance.AmHost) return;
+        using var sender = CreateSender();
+        sender.Writer.Write((byte)RPC_Type.AddstaticGrab);
+        sender.Writer.Write(add);
+        sender.Writer.Write(playerId);
+    }
+    void SendRPC_AddLaunched(byte playerId, bool add)
+    {
+        if (!AmongUsClient.Instance.AmHost) return;
+        using var sender = CreateSender();
+        sender.Writer.Write((byte)RPC_Type.AddLaunched);
+        sender.Writer.Write(add);
+        sender.Writer.Write(playerId);
+    }
+    void SendRPC_Waits(byte playerId, bool add)
+    {
+        if (!AmongUsClient.Instance.AmHost) return;
+        using var sender = CreateSender();
+        sender.Writer.Write((byte)RPC_Type.AddWaits);
+        sender.Writer.Write(add);
+        sender.Writer.Write(playerId);
+    }
+    #endregion
+
+    #region 変更+同期
+    // 各コレクションの変更は必ずここを通し、変更と同時にRPCを送る
+    void AddGrabbed(byte id)
+    {
+        if (!GrabbedPlayers.Contains(id)) GrabbedPlayers.Add(id);
+        SendRPC_GrabbedPlayers();
+    }
+    void RemoveGrabbed(byte id)
+    {
+        if (GrabbedPlayers.Remove(id)) SendRPC_GrabbedPlayers();
+    }
+    void ClearGrabbed()
+    {
+        if (GrabbedPlayers.Count == 0) return;
+        GrabbedPlayers.Clear();
+        SendRPC_GrabbedPlayers();
+    }
+    void AddIgnore(byte id)
+    {
+        if (!Ignore.Contains(id)) Ignore.Add(id);
+        SendRPC_Ignore();
+    }
+    void RemoveIgnore(byte id)
+    {
+        if (Ignore.Remove(id)) SendRPC_Ignore();
+    }
+    void AddStaticGrab(byte id)
+    {
+        if (!StaticGrabbedPlayers.Contains(id)) StaticGrabbedPlayers.Add(id);
+        SendRPC_AddstaticGrab(id, true);
+    }
+    void RemoveStaticGrab(byte id)
+    {
+        if (StaticGrabbedPlayers.Remove(id)) SendRPC_AddstaticGrab(id, false);
+    }
+    void AddLaunched(byte id)
+    {
+        LaunchedPlayers[id] = LaunchTime;
+        SendRPC_AddLaunched(id, true);
+    }
+    void RemoveLaunched(byte id)
+    {
+        if (LaunchedPlayers.Remove(id)) SendRPC_AddLaunched(id, false);
+    }
+    void AddWait(byte id)
+    {
+        Waits[id] = WaitTime;
+        SendRPC_Waits(id, true);
+    }
+    void RemoveWait(byte id)
+    {
+        if (Waits.Remove(id)) SendRPC_Waits(id, false);
+    }
+    #endregion
+
     public static HashSet<Rocket> Rockets = new();
     public List<byte> GrabbedPlayers = new();
     public List<byte> Ignore = new();
@@ -117,23 +302,35 @@ public sealed class Rocket : RoleBase, IImpostor, IUsePhantomButton
     }
     public override void OnReportDeadBody(PlayerControl reporter, NetworkedPlayerInfo target)
     {
-        foreach (var launched in LaunchedPlayers.Keys)
+        foreach (var launched in LaunchedPlayers.Keys.ToArray())
         {
             var pc = PlayerCatch.GetPlayerById(launched);
             var state = PlayerState.GetByPlayerId(launched);
 
-            if (pc is null) return;
+            if (pc is null) continue;
 
             pc.SetRealKiller(Player);
             pc.RpcExileV3();
+            if (state is null) continue;
             state.SetDead();
             state.DeathReason = CustomDeathReason.Launched;
         }
-        Waits.Clear();
-        LaunchedPlayers.Clear();
+        // 全員分の状態をクライアントにも反映
+        foreach (var id in LaunchedPlayers.Keys.ToArray())
+        {
+            RemoveLaunched(id);
+            RemoveStaticGrab(id);
+            RemoveIgnore(id);
+        }
+        foreach (var id in Waits.Keys.ToArray())
+        {
+            RemoveWait(id);
+        }
     }
     public override void OnFixedUpdate(PlayerControl player)
     {
+        if (!AmongUsClient.Instance.AmHost) return;
+
         if (!Player.IsAlive())
         {
             ReleaseAll();
@@ -144,17 +341,20 @@ public sealed class Rocket : RoleBase, IImpostor, IUsePhantomButton
         {
             if (SavedPoss.ContainsKey(grab))
             {
-                GrabbedPlayers.Remove(grab);
+                RemoveGrabbed(grab);
                 continue;
             }
             var pc = PlayerCatch.GetPlayerById(grab);
             if (pc is null) continue;
             if (Vector2.Distance(pc.GetTruePosition(), Player.GetTruePosition()) < 1f) continue;
-            GrabWaits[grab]--;
-            if (GrabWaits[grab] > 0) continue;
+            if (GrabWaits.TryGetValue(grab, out var wait))
+            {
+                GrabWaits[grab] = --wait;
+                if (wait > 0) continue;
+            }
             pc.RpcSnapToForced(player.transform.position);
         }
-        foreach (var launch in LaunchedPlayers.Keys)
+        foreach (var launch in LaunchedPlayers.Keys.ToArray())
         {
             var pc = PlayerCatch.GetPlayerById(launch);
 
@@ -179,7 +379,7 @@ public sealed class Rocket : RoleBase, IImpostor, IUsePhantomButton
                 continue;
             }
             if (pc is null) continue;
-    
+
             if (Waits.ContainsKey(launch))
             {
                 Waits[launch] -= Time.fixedDeltaTime;
@@ -189,16 +389,16 @@ public sealed class Rocket : RoleBase, IImpostor, IUsePhantomButton
                     var pos = pc.transform.position;
                     pos.y += LaunchSpeed * speed;
                     pc.RpcSnapToForced(pos);
-                    Waits[launch] = WaitTime;
+                    Waits[launch] = WaitTime; 
                 }
             }
         }
         foreach (var rm in remove)
         {
-            LaunchedPlayers.Remove(rm);
-            StaticGrabbedPlayers.Remove(rm);
-            Waits.Remove(rm);
-            Ignore.Remove(rm);
+            RemoveLaunched(rm);
+            RemoveStaticGrab(rm);
+            RemoveWait(rm);
+            RemoveIgnore(rm);
         }
     }
     public void OnCheckMurderAsKiller(MurderInfo info)
@@ -209,13 +409,13 @@ public sealed class Rocket : RoleBase, IImpostor, IUsePhantomButton
         if (StaticGrabbedPlayers.Contains(target.PlayerId)) return;
         Logger.Info($"{Player.GetNameWithRole().RemoveHtmlTags()}が{target.GetNameWithRole().RemoveHtmlTags()}を掴んだ", nameof(Rocket));
 
-        Ignore.Add(target.PlayerId);
-        GrabbedPlayers.Add(target.PlayerId);
-        GrabWaits.Add(target.PlayerId, Math.Clamp(target.PlayerId, (byte)0, (byte)TPWaits));
-        StaticGrabbedPlayers.Add(target.PlayerId);
+        AddIgnore(target.PlayerId);
+        AddGrabbed(target.PlayerId);
+        GrabWaits[target.PlayerId] = Math.Clamp(target.PlayerId, (byte)0, (byte)TPWaits);
+        AddStaticGrab(target.PlayerId);
 
         target.GetPlayerState().CanMove = false;
-        SavedSpeeds.Add(target.PlayerId, Main.AllPlayerSpeed.TryGetValue(target.PlayerId, out var speed) ? speed : Main.NormalOptions.PlayerSpeedMod);
+        SavedSpeeds[target.PlayerId] = Main.AllPlayerSpeed.TryGetValue(target.PlayerId, out var speed) ? speed : Main.NormalOptions.PlayerSpeedMod;
         Main.AllPlayerSpeed[target.PlayerId] = Main.MinSpeed;
         target.MarkDirtySettings();
 
@@ -229,18 +429,13 @@ public sealed class Rocket : RoleBase, IImpostor, IUsePhantomButton
     {
         if (GrabedCanKill) return true;
         var target = info.AttemptTarget;
-        if (!GrabbedPlayers.Contains(target?.PlayerId ?? byte.MaxValue)) return true; 
+        if (!GrabbedPlayers.Contains(target?.PlayerId ?? byte.MaxValue)) return true;
         return false;
     }
     public override void AfterMeetingTasks()
     {
         if (!LaunchAfterMeeting)
         {
-            foreach (var grab in GrabbedPlayers)
-            {
-                StaticGrabbedPlayers.Remove(grab);
-                Ignore.Remove(grab);
-            }
             ReleaseAll();
             return;
         }
@@ -257,26 +452,34 @@ public sealed class Rocket : RoleBase, IImpostor, IUsePhantomButton
         foreach (var grab in GrabbedPlayers)
         {
             Logger.Info($"{Player.GetNameWithRole().RemoveHtmlTags()}が{PlayerCatch.GetPlayerById(grab)?.GetNameWithRole().RemoveHtmlTags() ?? "???"}を打ち上げた", nameof(Rocket));
-            LaunchedPlayers.Add(grab, LaunchTime);
-            Waits.Add(grab, WaitTime);
+            AddLaunched(grab);
+            AddWait(grab);
         }
-        GrabbedPlayers.Clear();
+        ClearGrabbed();
     }
 
     void ReleaseAll()
     {
+        if (GrabbedPlayers.Count == 0) return;
+
         foreach (var grab in GrabbedPlayers)
         {
             Logger.Info($"{Player.GetNameWithRole().RemoveHtmlTags()}が{PlayerCatch.GetPlayerById(grab)?.GetNameWithRole().RemoveHtmlTags() ?? "???"}を解放した", nameof(Rocket));
 
-            Main.AllPlayerSpeed[grab] = SavedSpeeds[grab];
-            StaticGrabbedPlayers.Remove(grab);      
+            if (SavedSpeeds.TryGetValue(grab, out var saved))
+            {
+                Main.AllPlayerSpeed[grab] = saved;
+                SavedSpeeds.Remove(grab);
+            }
+            GrabWaits.Remove(grab);
+            RemoveStaticGrab(grab);
+            RemoveIgnore(grab);
 
             var state = PlayerState.GetByPlayerId(grab);
-            if (state == null) return;
+            if (state != null) state.CanMove = true;
 
-            state.CanMove = true;
+            PlayerCatch.GetPlayerById(grab)?.MarkDirtySettings();
         }
-        GrabbedPlayers.Clear();
+        ClearGrabbed();
     }
 }

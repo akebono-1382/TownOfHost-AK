@@ -55,6 +55,10 @@ public sealed class EvilSatellite : RoleBase, IImpostor
     {
         EvilSatellites.Add(this);
     }
+    public override void OnDestroy()
+    {
+        EvilSatellites.Remove(this);
+    }
     enum OptionName
     {
         EvilSatelliteRandom

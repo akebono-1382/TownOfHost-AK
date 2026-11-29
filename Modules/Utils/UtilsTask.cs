@@ -1,6 +1,7 @@
 using System;
 using AmongUs.GameOptions;
 using TownOfHost.Roles.Core;
+using TownOfHost.Roles.Core.Interfaces;
 
 namespace TownOfHost
 {
@@ -19,8 +20,8 @@ namespace TownOfHost
                 var hasTasks = true;
                 var States = PlayerState.GetByPlayerId(p.PlayerId);
                 if (States is null) return false;
-                if (p.Role.IsImpostor)
-                    hasTasks = false; //タスクはCustomRoleを元に判定する
+                //if (p.Role.IsImpostor)
+                //    hasTasks = false; //タスクはCustomRoleを元に判定する
                 if (Options.CurrentGameMode == CustomGameMode.HideAndSeek)
                 {
                     if (p.IsDead) hasTasks = false;
@@ -48,6 +49,11 @@ namespace TownOfHost
                             case HasTask.ForRecompute:
                                 hasTasks = !ForRecompute;
                                 break;
+                        }
+                        //RoomTasker判定
+                        if (roleClass is IRoomTasker room && (room.GetMaxTaskCount() ?? 0) > 0)
+                        {
+                            hasTasks = true;
                         }
                     }
                     if (role.IsImpostor()) hasTasks = false;

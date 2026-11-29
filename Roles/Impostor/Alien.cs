@@ -68,7 +68,7 @@ public sealed class Alien : RoleBase, IMeetingTimeAlterable, IImpostor, INekomat
     public override void OnDestroy()
     {
         PuppetCooltime.Clear();
-        Aliens.Clear();
+        Aliens.Remove(this);
         Puppets.Clear();
         AbductVictim = null;
     }

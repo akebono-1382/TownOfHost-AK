@@ -12,7 +12,7 @@ using static TownOfHost.Translator;
 
 namespace TownOfHost.Roles.Crewmate;
 
-public sealed class Sheriff : RoleBase, IKiller, ISchrodingerCatOwner
+public sealed class Sheriff : RoleBase, IKiller, ISchrodingerCatOwner, IRoomTasker
 {
     public static readonly SimpleRoleInfo RoleInfo =
         SimpleRoleInfo.Create(
@@ -39,11 +39,12 @@ public sealed class Sheriff : RoleBase, IKiller, ISchrodingerCatOwner
         () => HasTask.False
     )
     {
+        completeroom = 0;
         Flug3 = 0;
         ShotLimit = ShotLimitOpt.GetInt();
         CurrentKillCooldown = KillCooldown.GetFloat();
     }
-
+    int completeroom;
     public static OptionItem KillCooldown;
     private static OptionItem MisfireKillsTarget;
     private static OptionItem CanKillMadmate;
@@ -51,6 +52,7 @@ public sealed class Sheriff : RoleBase, IKiller, ISchrodingerCatOwner
     public static OptionItem CanKillAllAlive;
     public static OptionItem CanKillNeutrals;
     public static OptionItem CanKillLovers;
+    public static OptionItem WalkTaskCount;
     enum OptionName
     {
         SheriffMisfireKillsTarget,
@@ -58,7 +60,8 @@ public sealed class Sheriff : RoleBase, IKiller, ISchrodingerCatOwner
         SheriffCanKillAllAlive,
         SheriffCanKillNeutrals,
         SheriffCanKill,
-        SheriffCanKillLovers
+        SheriffCanKillLovers,
+        WalkerWalkTaskCount
     }
     public static Dictionary<CustomRoles, OptionItem> KillTargetOptions = new();
     public static Dictionary<ISchrodingerCatOwner.TeamType, OptionItem> SchrodingerCatKillTargetOptions = new();
@@ -74,12 +77,13 @@ public sealed class Sheriff : RoleBase, IKiller, ISchrodingerCatOwner
 
     private static void SetupOptionItem()
     {
-        KillCooldown = FloatOptionItem.Create(RoleInfo, 10, GeneralOption.KillCooldown, new(0f, 990f, 0.5f), 30f, false)
+        KillCooldown = FloatOptionItem.Create(RoleInfo, 10, GeneralOption.KillCooldown, new(0f, 180f, 0.5f), 30f, false)
             .SetValueFormat(OptionFormat.Seconds);
         OverrideKilldistance.Create(RoleInfo, 8);
         MisfireKillsTarget = BooleanOptionItem.Create(RoleInfo, 11, OptionName.SheriffMisfireKillsTarget, false, false);
         ShotLimitOpt = IntegerOptionItem.Create(RoleInfo, 12, OptionName.SheriffShotLimit, new(1, 15, 1), 15, false)
             .SetValueFormat(OptionFormat.Times);
+        WalkTaskCount = IntegerOptionItem.Create(RoleInfo, 17, OptionName.WalkerWalkTaskCount, (0, 99, 1), 5, false);
         CanKillAllAlive = BooleanOptionItem.Create(RoleInfo, 15, OptionName.SheriffCanKillAllAlive, true, false);
         CanKillMadmate = SetUpKillTargetOption(CustomRoles.Madmate, 13);
         CanKillNeutrals = StringOptionItem.Create(RoleInfo, 14, OptionName.SheriffCanKillNeutrals, KillOption, 0, false);
@@ -138,14 +142,72 @@ public sealed class Sheriff : RoleBase, IKiller, ISchrodingerCatOwner
         ShotLimit = ShotLimitOpt.GetInt();
         Logger.Info($"{PlayerCatch.GetPlayerById(playerId)?.GetNameWithRole().RemoveHtmlTags()} : 残り{ShotLimit}発", "Sheriff");
     }
+    int? IRoomTasker.GetMaxTaskCount() => WalkTaskCount.GetInt();
+    bool IRoomTasker.IsAssignRoomTask() => completeroom != WalkTaskCount.GetInt();
+    enum RPC_Types : byte
+    {
+        SyncLimit,
+        ChengeRoom,
+        CompleteRoom
+    }
+    void CheckFin()
+    {
+        if (MyTaskState.CompletedTasksCount < MyTaskState.AllTasksCount) return;
+        UtilsGameLog.AddGameLog("Task", string.Format(Translator.GetString("Taskfin"), UtilsName.GetPlayerColor(Player, true)));
+    }
+    void IRoomTasker.OnComplete(int completeroom)
+    {
+        this.completeroom = completeroom;
+        SendRPC_CompleteRoom(completeroom);
+        CheckFin();
+        MyTaskState.Update(Player);
+    }
+    void IRoomTasker.ChangeRoom(PlainShipRoom TaskRoom)
+    {
+        SendRPC_ChengeRoom(TaskRoom);
+    }
+    public override string GetLowerText(PlayerControl seer, PlayerControl seen = null, bool isForMeeting = false, bool isForHud = false)
+    {
+        seen ??= seer;
+        if (isForMeeting || seer != seen) return "";
+        return (seer.GetRoleClass() as IRoomTasker)?.GetLowerText(seer, RoleInfo.RoleColorCode) ?? "";
+    }
+    public void SendRPC_CompleteRoom(int completeroom)
+    {
+        using var sender = CreateSender();
+        sender.Writer.WritePacked((int)RPC_Types.CompleteRoom);
+        sender.Writer.Write(completeroom);
+    }
+    public void SendRPC_ChengeRoom(PlainShipRoom TaskPSR)
+    {
+        using var sender = CreateSender();
+        sender.Writer.WritePacked((int)RPC_Types.ChengeRoom);
+        sender.Writer.Write((byte)TaskPSR.RoomId);
+    }
     private void SendRPC()
     {
         using var sender = CreateSender();
+        sender.Writer.Write((byte)RPC_Types.SyncLimit);
         sender.Writer.Write(ShotLimit);
     }
     public override void ReceiveRPC(MessageReader reader)
     {
-        ShotLimit = reader.ReadInt32();
+        var iroomtasker = Player.GetRoleClass() is IRoomTasker roomTasker ? roomTasker : null;
+        switch ((RPC_Types)reader.ReadPackedInt32())
+        {
+            case RPC_Types.SyncLimit:
+                ShotLimit = reader.ReadInt32();
+                break;
+            case RPC_Types.ChengeRoom:
+                iroomtasker?.ReceiveRoom(Player.PlayerId, reader);
+                break;
+            case RPC_Types.CompleteRoom:
+                var a = MessageReader.Get(reader);
+                iroomtasker?.ReceiveCompleteRoom(Player.PlayerId, reader);
+                completeroom = a.ReadInt32();
+                MyTaskState.Update(Player);
+                break;
+        }
     }
     public float CalculateKillCooldown() => CanUseKillButton() ? CurrentKillCooldown : 0f;
     public bool CanUseKillButton()

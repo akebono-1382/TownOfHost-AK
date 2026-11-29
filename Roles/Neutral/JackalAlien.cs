@@ -80,7 +80,7 @@ public sealed class JackalAlien : RoleBase, IMeetingTimeAlterable, ILNKiller, IS
     public override void OnDestroy()
     {
         PuppetCooltime.Clear();
-        Aliens.Clear();
+        Aliens.Remove(this);
         Puppets.Clear();
         AbductVictim = null;
     }

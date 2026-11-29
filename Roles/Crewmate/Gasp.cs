@@ -42,7 +42,7 @@ public sealed class Gasp : RoleBase
         OverrideTasksData.Create(RoleInfo, 20);
     }
     public override void Add() => Gasps.Add(this);
-    public override void OnDestroy() => Gasps.Clear();
+    public override void OnDestroy() => Gasps.Remove(this);
 
     public override void OnFixedUpdate(PlayerControl player)
     {

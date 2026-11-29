@@ -38,7 +38,7 @@ public sealed class Raccoon : RoleBase, IKiller, IUsePhantomButton, IRoomTasker,
     }
     public override void OnDestroy()
     {
-        Raccoons = new();
+        Raccoons.Remove(this);
         GrabPlayer = null;
     }
     ISchrodingerCatOwner.TeamType ISchrodingerCatOwner.SchrodingerCatChangeTo => ISchrodingerCatOwner.TeamType.Raccoon;

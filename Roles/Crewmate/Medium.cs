@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using AmongUs.GameOptions;
-
+using Hazel;
 using TownOfHost.Roles.Core;
 using TownOfHost.Roles.Core.Interfaces;
 using UnityEngine;
@@ -198,6 +198,7 @@ public sealed class Medium : RoleBase, ISelfVoter
             use--;
         if (onemeeting != 999)
             onemeeting--;
+        SendRPC();
 
         Utils.SendMessage(
             string.Format(GetString("Medium.Result"),
@@ -254,4 +255,15 @@ public sealed class Medium : RoleBase, ISelfVoter
             Player.PlayerId);
     }
     #endregion
+    void SendRPC()
+    {
+        using var sender = CreateSender();
+        sender.Writer.Write(use);
+        sender.Writer.Write(onemeeting);
+    }
+    public override void ReceiveRPC(MessageReader reader)
+    {
+        use = reader.ReadInt32();
+        onemeeting = reader.ReadInt32();
+    }
 }

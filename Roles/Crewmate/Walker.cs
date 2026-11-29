@@ -32,10 +32,12 @@ public sealed class Walker : RoleBase, IRoomTasker
     }
     enum OptionName
     {
-        WalkerWalkTaskCount
+        WalkerWalkTaskCount,
+        WalkerNeedNormalTask,
     }
     int completeroom;
     public static OptionItem WalkTaskCount;
+    public static OptionItem NeedNormalTask;
     static void SetupOptionItem()
     {
         WalkTaskCount = IntegerOptionItem.Create(RoleInfo, 10, OptionName.WalkerWalkTaskCount, (1, 99, 1), 5, false);

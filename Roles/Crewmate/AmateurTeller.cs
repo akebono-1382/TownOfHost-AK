@@ -88,7 +88,7 @@ public sealed class AmateurTeller : RoleBase, ISelfVoter
     }
     public override void OnDestroy()
     {
-        tellers.Clear();
+        tellers.Remove(this);
     }
     private static void SetupOptionItem()
     {

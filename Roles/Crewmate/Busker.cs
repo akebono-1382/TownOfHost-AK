@@ -236,8 +236,7 @@ class AssignRoleOnDeathPatch
 {
     public static bool Prefix(RoleManager __instance, PlayerControl player)
     {
-        //デーモンサポーターは多分考えなくておけ。
-        if (player.Is(CustomRoleTypes.Impostor)) return true;
+        if (player.Is(CustomRoleTypes.Impostor) || player.Is(CustomRoles.Madmate)) return true;
         __instance.SetRole(player, RoleTypes.CrewmateGhost);
         return false; //ImpostorGhostでタスク消さないように。
     }

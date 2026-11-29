@@ -984,6 +984,7 @@ public enum CustomRoles
     DebateMaster,
     Busker,
     Medium,
+    Recorder,
     //DEBUG only Crewmate
     Analyzer,
     //Neutral

@@ -113,6 +113,7 @@ namespace TownOfHost.Roles.Neutral
                 RPC.PlaySoundRPC(user.PlayerId, Sounds.TaskComplete);
                 Logger.Info($"Remotekillerのターゲット{target.name}のキルに成功", "Remotekiller.kill");
                 ReamoteTargetId = byte.MaxValue;
+                CustomButtonHud.BottonHud();
                 return !OptionKillAnimation.GetBool();
             }
             return true;

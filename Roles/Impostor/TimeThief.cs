@@ -41,7 +41,6 @@ namespace TownOfHost.Roles.Impostor
         public static float KillCooldown;
         public static int DecreaseMeetingTime;
         public static bool ReturnStolenTimeUponDeath;
-
         public bool RevertOnDie => ReturnStolenTimeUponDeath;
 
         private static void SetupOptionItem()

@@ -1,9 +1,12 @@
 using System.Collections.Generic;
 using System.Linq;
 using AmongUs.GameOptions;
+using Cpp2IL.Core.Graphs;
 using Epic.OnlineServices.Presence;
+using MS.Internal.Xml.XPath;
 using TownOfHost.Roles.Core;
 using TownOfHost.Roles.Core.Interfaces;
+using TownOfHost.Roles.Crewmate;
 using UnityEngine;
 
 namespace TownOfHost.Roles.Impostor;
@@ -33,7 +36,7 @@ public sealed class Warlock : RoleBase, IImpostor, IUsePhantomButton
         CantMoveTime = OptionCantMoveTime.GetFloat();
         OneClick = OptionOneClick.GetBool();
         Cooldown = OptionCoolDown.GetFloat();
-        Max = OptionMax.GetInt();
+        Anime = OptionAnime.GetBool();
     }
     enum Op
     {
@@ -43,19 +46,19 @@ public sealed class Warlock : RoleBase, IImpostor, IUsePhantomButton
     public float CalculateKillCooldown() => KillCooldown;
     static OptionItem OptionKillCoolDown; static float KillCooldown;
     static OptionItem OptionCantMoveTime; static float CantMoveTime;
-    static OptionItem OptionMax; int Max;
     static OptionItem OptionOneClick; static bool OneClick;
     static OptionItem OptionCoolDown; static float Cooldown;
+    static OptionItem OptionAnime; static bool Anime;
     bool IUsePhantomButton.IsPhantomRole => OneClick;
     bool IUsePhantomButton.UseOneclickButton => OneClick;
     static void SetUpOptionItem()
     {
         OptionKillCoolDown = FloatOptionItem.Create(RoleInfo, 10, GeneralOption.KillCooldown, OptionBaseCoolTime, 30f)
             .SetValueFormat(OptionFormat.Seconds);
-        /*OptionMax = IntegerOptionItem.Create(RoleInfo, 14, GeneralOption.OptionCount, new(1, 99, 1), 4)
-            .SetValueFormat(OptionFormat.Times);
         OptionCantMoveTime = FloatOptionItem.Create(RoleInfo, 11, Op.WarlockCantMoveTime, OptionBaseCoolTime, 5f)
-            .SetValueFormat(OptionFormat.Seconds);*/
+            .SetValueFormat(OptionFormat.Seconds);
+        OptionAnime = BooleanOptionItem.Create(RoleInfo, 14, GeneralOption.PlayShapeAnimate, false, false)
+            .SetEnabled(() => OptionOneClick.GetBool() is false);
         OptionOneClick = BooleanOptionItem.Create(RoleInfo, 12, Op.WarlockOneClick, true);
         OptionCoolDown = FloatOptionItem.Create(RoleInfo, 13, GeneralOption.Cooldown, OptionBaseCoolTime, 30f, parent: OptionOneClick)
             .SetValueFormat(OptionFormat.Seconds);
@@ -153,25 +156,24 @@ public sealed class Warlock : RoleBase, IImpostor, IUsePhantomButton
             {
                 Achievements.RpcCompleteAchievement(Player.PlayerId, 0, achievements[1]);
             }
+            if (CantMoveTime == 0f) return;
+            var tmpSpeed = Main.AllPlayerSpeed[Player.PlayerId];
+            Main.AllPlayerSpeed[Player.PlayerId] = Main.MinSpeed;
+            Player.MarkDirtySettings();
+            _ = new LateTask(() =>
+            {
+                Main.AllPlayerSpeed[Player.PlayerId] = tmpSpeed;
+                Player.MarkDirtySettings();
+                RPC.PlaySoundRPC(Player.PlayerId, Sounds.TaskComplete);
+            }, CantMoveTime, "Trapper BlockMove");
             return;
         }
 
-        //アンフォーチュナーのやつ流用！(
-        float TurnTimer = 0;
-        IUsePhantomButton.IPPlayerKillCooldown.TryGetValue(Player.PlayerId, out TurnTimer);
-        Main.AllPlayerKillCooldown.TryGetValue(Player.PlayerId, out var killcool);
-        if (MeetingStates.FirstMeeting && !Options.FixFirstKillCooldown.GetBool() && killcool > 10 &&
-        (PlayerState.GetByPlayerId(Player.PlayerId)?.Is10secKillButton == true))
-            killcool = 10;
-        float cooldown = killcool - TurnTimer;
-        if (cooldown <= 1) cooldown = 0.005f;
-
-        Player.SetKillCooldown(cooldown);
+        RPC.PlaySoundRPC(Player.PlayerId, Sounds.KillSound);
     }
     public override bool CheckShapeshift(PlayerControl target, ref bool shouldAnimate)
     {
-        //さすがにアニメーションは弱い。
-        shouldAnimate = false;
+        shouldAnimate = Anime;
         return true;
     }
     public override void OnShapeshift(PlayerControl target)
@@ -209,6 +211,17 @@ public sealed class Warlock : RoleBase, IImpostor, IUsePhantomButton
                 Achievements.RpcCompleteAchievement(Player.PlayerId, 1, achievements[0]);
                 if (killTarget.IsTeammate(Player))
                     Achievements.RpcCompleteAchievement(Player.PlayerId, 0, achievements[1]);
+                if (CantMoveTime == 0f) return;
+                var tmpSpeed = Main.AllPlayerSpeed[Player.PlayerId];
+                Main.AllPlayerSpeed[Player.PlayerId] = Main.MinSpeed;
+                Player.MarkDirtySettings();
+                _ = new LateTask(() =>
+                {
+                    Main.AllPlayerSpeed[Player.PlayerId] = tmpSpeed;
+                    Player.MarkDirtySettings();
+                    RPC.PlaySoundRPC(Player.PlayerId, Sounds.TaskComplete);
+                }, CantMoveTime, "Trapper BlockMove");
+                RPC.PlaySoundRPC(Player.PlayerId, Sounds.KillSound);
             }
         }
     }

@@ -74,7 +74,7 @@ public sealed class Psychic : RoleBase
         return true;
     }
     public override CustomRoles Misidentify() => Awakened ? CustomRoles.NotAssigned : CustomRoles.Crewmate;
-    public override void OnDestroy() => Psychics.Clear();
+    public override void OnDestroy() => Psychics.Remove(this);
     public float GetChance()
     {
         if (MyTaskState.HasCompletedEnoughCountOfTasks(cantaskcount) is false) return 0;

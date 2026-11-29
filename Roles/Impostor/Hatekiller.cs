@@ -2,6 +2,7 @@ using TownOfHost.Roles.Core;
 using TownOfHost.Roles.Core.Interfaces;
 
 using AmongUs.GameOptions;
+using Hazel;
 
 namespace TownOfHost.Roles.Impostor;
 
@@ -31,7 +32,16 @@ public sealed class Hatekiller : RoleBase , IImpostor
         ImpostorVote = OptionImpostorVote.GetBool();
         SelfVote = OptionSelfVote.GetBool();
     }
-
+    void SendRPC()
+    {
+        if (!PlayerCatch.AnyModClient()) return;
+        using var sender = CreateSender();
+        sender.Writer.Write(KillCooldown);
+    }
+    public override void ReceiveRPC(MessageReader reader)
+    {
+        KillCooldown = reader.ReadSingle();
+    }
     #region オプション
     private static OptionItem OptionKillCooldown; float KillCooldown;
     private static OptionItem OptionDecreaseKillCool; static float DecreaseKillCool;
@@ -82,5 +92,6 @@ public sealed class Hatekiller : RoleBase , IImpostor
         hatekiller.KillCooldown -= decraase;
         if (hatekiller.KillCooldown < MinKillCooldown) hatekiller.KillCooldown = MinKillCooldown;
         Logger.Info($"{hatekiller.Player.GetNameWithRole().RemoveHtmlTags()}のキルクールを{hatekiller.KillCooldown}秒に短縮", "HateKiller");
+        hatekiller.SendRPC(); 
     }
 }

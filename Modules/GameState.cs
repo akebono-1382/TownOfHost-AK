@@ -211,6 +211,15 @@ namespace TownOfHost
                 return;
             }
             hasTasks = true;
+            if (player.GetCustomRole() is CustomRoles.Sheriff/* or CustomRoles.SwitchSheriff*/ or CustomRoles.WolfBoy)
+            {
+                //sh系のルームタスク割り当て
+                if (player.GetRoleClass() is IRoomTasker room && (room?.GetMaxTaskCount() is not null))
+                {
+                    AllTasksCount = room.GetMaxTaskCount().Value;
+                }
+                return;
+            }
             AllTasksCount = player.Data.Tasks.Count;
             if (player.GetRoleClass() is IRoomTasker roomTasker && (roomTasker?.GetMaxTaskCount() is not null))
             {

@@ -58,7 +58,7 @@ public sealed class PlagueDoctor : RoleBase, IKiller
     }
     public override void OnDestroy()
     {
-        PlagueDoctors.Clear();
+        PlagueDoctors.Remove(this);
     }
     public bool CanKill { get; private set; } = false;
 

@@ -91,7 +91,7 @@ public sealed class CurseMaker : RoleBase, IKiller, IUsePhantomButton
     }
     public override void OnDestroy()
     {
-        curseMakers.Clear();
+        curseMakers.Remove(this);
     }
     public void OnCheckMurderAsKiller(MurderInfo info)
     {

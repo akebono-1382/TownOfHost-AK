@@ -27,7 +27,6 @@ static class Event
 
     /// <summary>
     /// 役職が使用可能かチェックします
-    /// (元期間限定用。期間限定役は追加予定なし)
     /// </summary>
     /// <returns>役職が使用可能か</returns>
     public static bool CheckRole(CustomRoles role, bool useApiData = true)
@@ -44,7 +43,7 @@ static class Event
 
         //封印役でない場合のみ実行
         //期間限定役がいないならtrue
-        if (EventRoles.Count < 1) return true;
+        if (EventRoles.Any() is false) return true;
 
         //イベント役職以外はtrueを返す!!
         if (!EventRoles.TryGetValue(role, out var check)) return true;
@@ -106,6 +105,8 @@ static class Event
         CustomRoles.Mafia,
         CustomRoles.EvilChainer,
         CustomRoles.Poisoner,
+        CustomRoles.Miner,
+        CustomRoles.Blinker,
     };
 
     public static Dictionary<(CustomRoles role, bool isApiData), bool> cachedEventFlags = new(EventRoles.Count);

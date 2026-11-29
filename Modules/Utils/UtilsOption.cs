@@ -980,6 +980,7 @@ namespace TownOfHost
                 Logger.Warn("NotHost Send All Setting", "SyncAllSetting");
                 return;
             }
+            Logger.Info("Syncing all settings...", "Utils");
             PlayerGameOptionsSender.SetDirtyToAll();
             GameOptionsSender.SendAllGameOptions();
         }

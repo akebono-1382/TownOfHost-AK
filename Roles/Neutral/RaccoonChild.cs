@@ -42,7 +42,7 @@ public sealed class RaccoonChild : RoleBase, IKiller, IRoomTasker
     }
     public override void OnDestroy()
     {
-        Raccoons = new();
+        Raccoons.Remove(this);
         GrabPlayer = null;
     }
     static bool CanVent;

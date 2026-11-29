@@ -50,7 +50,7 @@ namespace TownOfHost.Roles.Impostor
         }
         public override void OnDestroy()
         {
-            Witches.Clear();
+            Witches.Remove(this);
             SpelledPlayer.Clear();
             CustomRoleManager.MarkOthers.Remove(GetMarkOthers);
         }

@@ -55,8 +55,9 @@ public sealed class Fortuner : RoleBase, IKiller
     {
         AwakeningTaskcount,
         FortunerAddGiveAddon,
-        FortunerGiveOne
+        FortunerGiveOne,
     }
+
     public static CustomRoles[] DefaltAddon =
     [
         CustomRoles.Autopsy,

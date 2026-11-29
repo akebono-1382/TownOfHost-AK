@@ -72,10 +72,9 @@ public sealed class ShapeKiller : RoleBase, IImpostor, ISidekickable
     public static void SetDummyReport(ref PlayerControl reporter, NetworkedPlayerInfo target)
     {
         if (target == null) return;
-        if (reporter == null || !reporter.Is(CustomRoles.ShapeKiller)) return;
+        if (reporter == null || reporter.GetRoleClass() is not ShapeKiller shapeKiller) return;
         if (reporter.PlayerId == target.PlayerId) return;
 
-        var shapeKiller = (ShapeKiller)reporter.GetRoleClass();
         if (shapeKiller.shapeTarget != null && (canDeadReport || shapeKiller.shapeTarget.IsAlive()))
         {
             // 通報者書き換え

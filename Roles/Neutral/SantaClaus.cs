@@ -88,7 +88,7 @@ public sealed class SantaClaus : RoleBase, IAdditionalWinner
     public override void ApplyGameOptions(IGameOptions opt)
     {
         AURoleOptions.EngineerCooldown = 1.1f;
-        AURoleOptions.EngineerInVentMaxTime = 1;
+        AURoleOptions.EngineerInVentMaxTime = 1f;
     }
     public override bool OnCompleteTask(uint taskid)
     {
@@ -103,7 +103,7 @@ public sealed class SantaClaus : RoleBase, IAdditionalWinner
                 {
                     Player.Data.RpcSetTasks(Array.Empty<byte>());
                     MyTaskState.CompletedTasksCount = 0;
-                }, 1, "SetTask", true);
+                }, 1f, "SetTask", true);
             }
         }
         return true;
@@ -246,7 +246,7 @@ public sealed class SantaClaus : RoleBase, IAdditionalWinner
         SendRPC();
         RoomName = ExtendedPlayerControl.GetShipRoomName(EntotuVentPos.Value);
     }
-    CustomRoles[] giveaddons =
+    static readonly CustomRoles[] giveaddons =
     {
         CustomRoles.Autopsy,
         CustomRoles.Lighting,
