@@ -336,4 +336,10 @@ public sealed class Sniper : RoleBase, IImpostor
     {
         return GetString(BulletCount <= 0 ? "DefaultShapeshiftText" : "SniperSnipeButtonText");
     }
+    public override bool OverrideAbilityButton(out string text)
+    {
+        text = "SniperShot";
+            return true;
+            }
+
 }
