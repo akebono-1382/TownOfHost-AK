@@ -77,7 +77,7 @@ namespace TownOfHost.Roles.Impostor
             .SetValueFormat(OptionFormat.Seconds);
         }
         public float CalculateKillCooldown() => OptionKillCool.GetFloat();
-        public static void AddNinniku(Vector2 ninnikupos, PlayerControl player)
+        public static void AddNinniku(PlayerControl player)
         {
             if (!CustomRoles.Vampire.IsEnable())
             {
@@ -89,13 +89,14 @@ namespace TownOfHost.Roles.Impostor
                 Logger.Warn($"{player.GetNameWithRole().RemoveHtmlTags()}はすでにニンニクを設置しています", "Vampire");
                 return;
             }
-            Ninniku.Add(ninnikupos);
+            Ninniku.Add(player.GetTruePosition());
             bool ik = player.GetRoleClass() is IKiller;
 
             if (!ik)
             {
                 player.RpcProtectedMurderPlayer();
             }
+            //IUsePhantomButtonなかったらシールド消えるけど仕方ない。
             else if (IUsePhantomButton.IPPlayerKillCooldown.TryGetValue(player.PlayerId, out float TurnTimer))
             {
                 Main.AllPlayerKillCooldown.TryGetValue(player.PlayerId, out var killcool);

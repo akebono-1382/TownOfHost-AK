@@ -10,14 +10,14 @@ using TownOfHost.Roles.Core.Interfaces;
 
 namespace TownOfHost.Roles.Impostor
 {
-    public sealed class Cloner : RoleBase, IImpostor, IUsePhantomButton, IPetTrigger
+    public sealed class Cloner : RoleBase, IImpostor//, IUsePhantomButton, IPetTrigger
     {
         public static readonly SimpleRoleInfo RoleInfo =
             SimpleRoleInfo.Create(
                 typeof(Cloner),
                 player => new Cloner(player),
                 CustomRoles.Cloner,
-                () => RoleTypes.Phantom,
+                () => RoleTypes.Shapeshifter,
                 CustomRoleTypes.Impostor,
                 26200,
                 SetupOptionItem,
@@ -31,18 +31,18 @@ namespace TownOfHost.Roles.Impostor
         )
         {
             player = null;
-            now = 0;
+            //now = 0;
             use = OptUseCount.GetInt() == 0 ? -50 : OptUseCount.GetInt();
         }
         static OptionItem KillCoolDown;
         static OptionItem CoolDown;
         static OptionItem OptUseCount;
         int use;
-        public static IEnumerable<PlayerControl> AllDeadPlayerControls =>
+        /*public static IEnumerable<PlayerControl> AllDeadPlayerControls =>
             PlayerCatch.AllPlayerControls.ToArray().Where(p => p != null && !p.IsAlive() &&
             (PlayerCatch.OldAlivePlayerControles.Contains(p) ||
             UtilsGameLog.day <= 1));
-        int now;
+        int now;*/
         private static void SetupOptionItem()
         {
             KillCoolDown = FloatOptionItem.Create(RoleInfo, 3, GeneralOption.KillCooldown, new(0, 180, 0.5f), 30f, false)
@@ -53,14 +53,52 @@ namespace TownOfHost.Roles.Impostor
                 .SetValueFormat(OptionFormat.Times).SetZeroNotation(OptionZeroNotation.Infinity);
         }
         public float CalculateKillCooldown() => KillCoolDown.GetFloat();
-        bool IUsePhantomButton.IsPhantomRole => use > 0 || use < -20;
-        bool IUsePhantomButton.IsresetAfterKill => false;
+        //bool IUsePhantomButton.IsPhantomRole => use > 0 || use < -20;
+        //bool IUsePhantomButton.IsresetAfterKill => false;
         public override void ApplyGameOptions(IGameOptions opt)
         {
-            AURoleOptions.PhantomCooldown = CoolDown.GetFloat();
+            AURoleOptions.ShapeshifterCooldown = CoolDown.GetFloat();
+            AURoleOptions.ShapeshifterDuration = 0.1f;
+            AURoleOptions.ShapeshifterLeaveSkin = false;
+            //AURoleOptions.PhantomCooldown = CoolDown.GetFloat();
         }
+        public override bool CheckShapeshift(PlayerControl target, ref bool shouldAnimate)
+        {
+            shouldAnimate = false;
+            if (use <= 0 && use > -20) return false;
 
-        void IUsePhantomButton.OnClick(ref bool AdjustKillCooldown, ref bool? ResetCooldown)
+            if (use > -20)
+            {
+                use--;
+            }
+            if (target == null || target.IsAlive()) return false;
+            var original = target.transform.position;
+            SendRPC();
+            target.RpcSnapToForced(Player.transform.position);
+            RPC.PlaySoundRPC(Player.PlayerId, Sounds.KillSound);
+
+            //キルモーション出さないためにターゲット本人は除外
+            foreach (var seer in PlayerCatch.AllPlayerControls.Where(p => p.PlayerId != target.PlayerId))
+            {
+                target.RpcMurderPlayerDesync(target, seer);
+            }
+            //タゲ視点
+            var fake = PlayerCatch.AllPlayerControls.Where(p => !p.IsAlive() && p != target).FirstOrDefault();
+            if (fake != null)
+            {
+                fake.RpcMurderPlayerDesync(fake, target);
+            }
+            target.RpcSnapToForced(original);
+            Player.RpcResetAbilityCooldown();
+            if (use <= 0 && use > -20)
+            {
+                Player.RpcSetRoleDesync(RoleTypes.Impostor, Player.PlayerId);
+                return false;
+            }
+            return false;
+        }
+        public override RoleTypes? AfterMeetingRole => use <= 0 && use > -20 ? RoleTypes.Impostor : RoleTypes.Shapeshifter;
+        /*void IUsePhantomButton.OnClick(ref bool AdjustKillCooldown, ref bool? ResetCooldown)
         {
             AdjustKillCooldown = true;
             ResetCooldown = true;
@@ -95,7 +133,7 @@ namespace TownOfHost.Roles.Impostor
             }
             pc.RpcSnapToForced(original);
         }
-
+        
         bool IPetTrigger.OnPetUsed()
         {
             if (AllDeadPlayerControls.Count() <= 0) return false;
@@ -117,7 +155,7 @@ namespace TownOfHost.Roles.Impostor
             var name = UtilsName.GetPlayerColor(AllDeadPlayerControls.ToArray()[now]);
 
             return string.Format(GetString("ClonerLower"), name); ;
-        }
+        }*/
 
         public override string GetProgressText(bool comms = false, bool GameLog = false)
             => use < -20 ? "" : Utils.ColorString(UtilsRoleText.GetRoleColor(CustomRoles.Cloner), $"({use})");

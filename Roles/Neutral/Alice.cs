@@ -5,6 +5,7 @@ using UnityEngine;
 
 using TownOfHost.Roles.Core;
 using TownOfHost.Roles.Core.Interfaces;
+using TownOfHost.Roles.Impostor;
 
 namespace TownOfHost.Roles.Neutral;
 
@@ -176,7 +177,13 @@ public sealed class Alice : RoleBase, IKiller, IPetTrigger
     bool IPetTrigger.OnPetUsed()
     {
         bool NeedModeswitch = NeedTasks() && NeedKill();
-        if (!NeedModeswitch) return true;
+        if (!Vampire.Placedids.Contains(Player.PlayerId) && !NeedModeswitch)
+        {
+            Vampire.AddNinniku(Player);
+            return true;
+        }
+
+        if (!NeedModeswitch) return false;
         TaskMode = !TaskMode;
         SendRPC();
 
@@ -192,9 +199,8 @@ public sealed class Alice : RoleBase, IKiller, IPetTrigger
                 if (Player == null || !Player.IsAlive() || TaskMode) return;
                 Player.SetKillCooldown(Math.Max(NowKillCool, 0.1f));
             }, Main.LagTime + 0.1f, "Alice SetKillCooldown", true);
-        }
-
-        return false;
+        } 
+        return true;
     }
     enum RPC_Types : byte
     {
@@ -207,11 +213,13 @@ public sealed class Alice : RoleBase, IKiller, IPetTrigger
         //sender.Writer.Write((byte)RPC_Types.SyncState);
         sender.Writer.Write(NowKillCool);
         sender.Writer.WritePacked(GuardCount);
+        sender.Writer.Write(TaskMode);
     }
 
     public override void ReceiveRPC(MessageReader reader)
     {
         NowKillCool = reader.ReadSingle();
         GuardCount = reader.ReadPackedInt32();
+        TaskMode = reader.ReadBoolean();
     }
 }

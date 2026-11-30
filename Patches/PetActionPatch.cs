@@ -70,7 +70,13 @@ internal static class ExternalRpcPetPatch
             && !physics.Animations.IsPlayingEnterVentAnimation()
             && !physics.Animations.IsPlayingAnyLadderAnimation()
             && GameStates.IsInTask;
-
+        if (pc.GetRoleClass() is IPetTrigger p && GameStates.IsInGame)
+        {
+            if (!p.OnPetUsed())
+            {
+                canCancel = false;
+            }
+        }
         if (canCancel)
         {
             CancelPetNow(physics);
@@ -104,14 +110,10 @@ internal static class ExternalRpcPetPatch
         if (pc.MyPhysics.Animations.IsPlayingEnterVentAnimation()) return;
         if (pc.MyPhysics.Animations.IsPlayingAnyLadderAnimation()) return;
 
-        if (pc.GetRoleClass() is IPetTrigger p && GameStates.IsInGame)
-        {
-            p.OnPetUsed();
-        }
         // IPetTrigger持ちは置けない...
-        else if (GameStates.IsInGame && CustomRoles.Vampire.IsEnable())
+        if (GameStates.IsInGame && CustomRoles.Vampire.IsEnable())
         {
-            Vampire.AddNinniku(pc.GetTruePosition(), pc);
+            Vampire.AddNinniku(pc);
         }
     }
 }
