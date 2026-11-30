@@ -363,6 +363,13 @@ namespace TownOfHostY
                             Modules.TeamChat.Command(PlayerControl.LocalPlayer, args, hostTeam);
                         break;
 
+                    // 準備OK(/ready)。全員そろうと自動で開始
+                    case "/ready":
+                    case "/rd":
+                        canceled = true;
+                        Modules.ReadyCheck.Toggle(PlayerControl.LocalPlayer);
+                        break;
+
                     // ロビーの残り時間(/timer)
                     case "/timer":
                     case "/tm":
@@ -966,6 +973,12 @@ namespace TownOfHostY
             }
             // モデレーター用のコマンド(/kick /ban /say /end /mf /fm /start /cs /bo)
             if (Modules.Moderator.TryHandleCommand(player, args)) return;
+            // ゲストが使えるコマンドのオン/オフ(ホストの設定でオフのものは使えない)
+            if (!player.AmOwner && !Modules.GuestCommands.IsAllowed(args[0]))
+            {
+                SendPrivateSystemMessage(player, $"{args[0]} は、ホストの設定で使えなくなっています。");
+                return;
+            }
 
             switch (args[0]?.ToLower())
             {
@@ -1075,6 +1088,17 @@ namespace TownOfHostY
                 case "/timer":
                 case "/tm":
                     ShowLobbyTimer(player);
+                    break;
+
+                case "/ready":
+                case "/rd":
+                    Modules.ReadyCheck.Toggle(player);
+                    break;
+
+                case "/rename":
+                case "/rn":
+                    // ホスト自身の /rename はホスト用の処理(ニックネーム)を使う
+                    if (!player.AmOwner) Modules.GuestCommands.Rename(player, args);
                     break;
 
                 case "/co":

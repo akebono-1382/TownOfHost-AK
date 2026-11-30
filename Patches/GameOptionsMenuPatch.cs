@@ -76,6 +76,8 @@ public static class GameOptionsMenuPatch
 
         //float num = 0.713f;
         float num = 2.0f;
+        // 畳んだ欄(見出しの下)の設定は出さない(SettingSectionFold)
+        bool sectionCollapsed = false;
         const float pos_x = 0.952f;
         const float pos_z = -2.0f;
         for (int index = 0; index < OptionItem.AllOptions.Count; index++)
@@ -115,6 +117,8 @@ public static class GameOptionsMenuPatch
 
                 categoryHeaderMasked.gameObject.SetActive(enabled);
                 ModGameOptionsMenu.CategoryHeaderList.TryAdd(index, categoryHeaderMasked);
+                SettingSectionFold.Register(index, option, categoryHeaderMasked, __instance, modTab);
+                sectionCollapsed = SettingSectionFold.IsCollapsed(option, modTab);
 
                 if (enabled)
                 {
@@ -173,10 +177,11 @@ public static class GameOptionsMenuPatch
             ModGameOptionsMenu.OptionList.TryAdd(optionBehaviour, index);
             ModGameOptionsMenu.BehaviourList.TryAdd(index, optionBehaviour);
             option.OptionBehaviour = optionBehaviour;
-            optionBehaviour.gameObject.SetActive(enabled);
+            var rowEnabled = enabled && !sectionCollapsed;
+            optionBehaviour.gameObject.SetActive(rowEnabled);
             __instance.Children.Add(optionBehaviour);
 
-            if (enabled) num -= 0.45f;
+            if (rowEnabled) num -= 0.45f;
         }
 
         __instance.ControllerSelectable.Clear();
@@ -348,6 +353,7 @@ public static class GameOptionsMenuPatch
         if (RoleTableUI.Layout(__instance, modTab, updateNavigation)) return;
 
         float num = 2.0f;
+        bool sectionCollapsed = false;
         for (int index = 0; index < OptionItem.AllOptions.Count; index++)
         {
             var option = OptionItem.AllOptions[index];
@@ -360,12 +366,16 @@ public static class GameOptionsMenuPatch
                 categoryHeaderMasked.transform.localPosition = new Vector3(-0.903f, num, -2f);
                 categoryHeaderMasked.gameObject.SetActive(enabled);
                 if (enabled) num -= 0.63f;
+                // 畳んだ欄の見出しは残して、その下の設定を隠す
+                sectionCollapsed = SettingSectionFold.IsCollapsed(option, modTab);
+                SettingSectionFold.UpdateTitle(index, option, categoryHeaderMasked, modTab);
             }
             if (ModGameOptionsMenu.BehaviourList.TryGetValue(index, out var optionBehaviour))
             {
+                var rowEnabled = enabled && !sectionCollapsed;
                 optionBehaviour.transform.localPosition = new Vector3(0.952f, num, -2f);
-                optionBehaviour.gameObject.SetActive(enabled);
-                if (enabled) num -= 0.45f;
+                optionBehaviour.gameObject.SetActive(rowEnabled);
+                if (rowEnabled) num -= 0.45f;
             }
         }
 

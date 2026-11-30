@@ -155,7 +155,7 @@ namespace TownOfHostY
                             // ・同じ TOH_Zero の同じバージョン: 水色
                             // ・別のMOD(フォーク): オレンジで上に MOD の名前
                             // ・バージョン違い: 赤で上にバージョン
-                            var playerName = __instance?.Data?.PlayerName;
+                            var playerName = Modules.ReadyCheck.Decorate(__instance.PlayerId, __instance?.Data?.PlayerName);
                             if (Main.ForkId != ver.forkId) // フォークIDが違う場合
                                 __instance.cosmetics.nameText.text = $"<color=#f07d0d><size=1.2>{ver.forkId}</size>\n{playerName}</color>";
                             else if (Main.version.CompareTo(ver.version) != 0)
@@ -170,7 +170,7 @@ namespace TownOfHostY
                     }
                     else
                     {
-                        try { __instance.cosmetics.nameText.text = __instance?.Data?.PlayerName; } catch { }
+                        try { __instance.cosmetics.nameText.text = Modules.ReadyCheck.Decorate(__instance.PlayerId, __instance?.Data?.PlayerName); } catch { }
                     }
                 }
 

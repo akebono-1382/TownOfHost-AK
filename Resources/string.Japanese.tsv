@@ -1765,6 +1765,23 @@ TeamChatJackal	ジャッカル(/jc)
 TeamChatReindeer	トナカイ(/rc)
 TeamChatInTask	タスク中も使える
 CoCommand	COコマンド(/co /cl)
+Head.GuestCommands	ゲストが使えるコマンド
+GuestCmdRename	/rename(ロビーで自分の名前を変える)
+GuestCmdLastResult	/l(前の試合の結果)
+GuestCmdKillLog	/kl(キルの記録)
+GuestCmdAll	/a(全役職)
+GuestCmdNow	/n(今の設定)
+GuestCmdHelp	/h(ヘルプ・役職の説明)
+GuestCmdMyRole	/m(自分の役職)
+GuestCmdTemplate	/t(テンプレート)
+GuestCmdVoice	/vo(読み上げ)
+GuestCmdWhisper	/c(個人秘匿)
+GuestCmdTeamChat	/tc /lc /jc /rc(陣営チャット)
+GuestCmdTimer	/timer(ロビーの残り時間)
+GuestCmdReady	/ready(準備OK・全員そろうと自動で開始)
+GuestCmdCo	/co /cl(CO)
+GuestCmdAdd	/add(指定闇鍋)
+GuestCmdKillFlash	/kf(キルフラッシュ)
 SantaKillCooldown	プレゼントクールタイム
 SantaGiftLimit	プレゼントの配布上限回数
 SantaCanTaskCount	能力を発揮するタスク数

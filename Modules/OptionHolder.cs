@@ -860,6 +860,7 @@ public static class Options
         Modules.Moderator.SetupCustomOption((int)Options.offsetId.FeatOther + 3000);
         Modules.TeamChat.SetupCustomOption((int)Options.offsetId.FeatOther + 3100);
         Modules.CoCommand.SetupCustomOption((int)Options.offsetId.FeatOther + 3200);
+        Modules.GuestCommands.SetupCustomOption((int)Options.offsetId.FeatOther + 3300);
 
         TextOptionItem.Create((int)offsetId.GModeAdd, "Head.GameMode", TabGroup.ModMainSettings).SetColor(Color.yellow).SetGameMode(CustomGameMode.Standard);
         // シンクロカラーモード

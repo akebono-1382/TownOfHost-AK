@@ -121,6 +121,7 @@ namespace TownOfHostY
                 BanManager.CheckBanPlayer(client);
                 BanManager.CheckDenyNamePlayer(client);
                 try { RPC.RpcVersionCheck(); } catch { }
+                Modules.ReadyCheck.OnPlayerJoined();
             }
             catch (Exception ex)
             {
@@ -137,6 +138,7 @@ namespace TownOfHostY
             try
             {
                 if (data == null || data.Character == null) return;
+                Modules.ReadyCheck.OnPlayerLeft(data.Character.PlayerId);
 
                 if (CustomRoles.Executioner.IsPresent())
                     Executioner.ChangeRoleByTarget(data.Character.PlayerId);

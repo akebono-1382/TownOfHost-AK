@@ -1251,30 +1251,46 @@ public static class Utils
 
         sb.Append(formatTag);
         sb.Append(GetString("CommandList"));
-        sb.Append($"\n/winner - {GetString("Command.winner")}");
+        sb.Append("\n<color=#b4e6a0>■ みんなが使えるコマンド</color>");
         sb.Append($"\n/lastresult - {GetString("Command.lastresult")}");
-        sb.Append($"\n/rename - {GetString("Command.rename")}");
+        sb.Append($"\n/kl - {GetString("Command.killlog")}");
         sb.Append($"\n/now - {GetString("Command.now")}");
         sb.Append($"\n/h now - {GetString("Command.h_now")}");
         sb.Append("\n/a r <陣営> - その陣営の全ての役職を表示(設定に入っていない役職も)");
         sb.Append($"\n/h roles {GetString("Command.h_roles")}");
         sb.Append($"\n/h addons {GetString("Command.h_addons")}");
         sb.Append($"\n/h modes {GetString("Command.h_modes")}");
-        sb.Append($"\n/dump - {GetString("Command.dump")}");
-        sb.Append($"\n/brackout - {GetString("Command.killflashall")}");
+        sb.Append($"\n/m - {GetString("Command.myrole")}");
+        sb.Append($"\n/t <名前> - {GetString("Command.template")}");
+        sb.Append($"\n/vo - {GetString("Command.voice")}");
+        sb.Append($"\n/kf - {GetString("Command.killflash")}");
         sb.Append($"\n/c <色> <内容> - {GetString("Command.privatemessage")}");
         sb.Append("\n/tc <内容> - インポスターの仲間だけに送る(陣営チャット)");
         sb.Append("\n/lc ・ /jc ・ /rc <内容> - ラバーズ・ジャッカル・トナカイの仲間だけに送る");
         sb.Append("\n/co <役職名> - 全員に CO を出す");
         sb.Append("\n/cl - これまでの CO の一覧");
         sb.Append("\n/timer - ロビーが閉じるまでの残り時間");
-        sb.Append($"\n/end - 廃村にする(Shift+Enter+L と同じ)");
-        sb.Append($"\n/mf - 会議を即座に終了する(Shift+Enter+M と同じ)");
+        sb.Append("\n/ready - 準備OK(もう一度で取り消し)。ホストも含めて全員そろうと自動で開始");
         sb.Append($"\n/add <役職名> - 指定闇鍋で好きな役職を入れる(ロビーのみ)");
+
+        sb.Append("\n\n<color=#ffb347>■ ホスト用コマンド</color>");
+        sb.Append("\n<size=90%>(モデレーターのコマンドは、ホストはいつでも全部使える)</size>");
         sb.Append("\n/mod <ID・色・名前> - モデレーターに追加・解除(/mod だけで一覧)");
         sb.Append("\n/kick ・ /ban <ID・色・名前> - キック・BAN");
-        sb.Append("\n/fm - 強制会議 ・ /start <秒> - 開始 ・ /cs - 開始を止める");
+        sb.Append("\n/say <内容> - ホストとしてお知らせを出す");
+        sb.Append($"\n/end - 廃村にする(Shift+Enter+L と同じ)");
+        sb.Append($"\n/mf - 会議を即座に終了する(Shift+Enter+M と同じ)");
+        sb.Append("\n/fm - 強制会議");
+        sb.Append("\n/start <秒> - 開始 ・ /cs - 開始を止める");
         sb.Append("\n/kill <色・ID・名前> - その人を強制的に死亡させる(試合中)");
+        sb.Append($"\n/brackout ・ /bo - {GetString("Command.killflashall")}");
+        sb.Append($"\n/rename <名前> - {GetString("Command.rename")}");
+        sb.Append("\n/hidename <文字> - 部屋のコードを隠す時の文字");
+        sb.Append("\n/mw <秒> - メッセージを送る間隔");
+        sb.Append($"\n/winner - {GetString("Command.winner")}");
+        sb.Append($"\n/dump - {GetString("Command.dump")}");
+        sb.Append("\n/version - 参加者の MOD のバージョン");
+
         sb.Append($"\n\n陣営で絞り込み: /n ・ /n r ・ /a r ・ /h n の後ろに I M C N U A (例: /n r i)");
         sb.Append($"\n\n視界が暗転した参加者が発生した場合は、\nチャットコマンド[/brackout・/bo]か、左Control,K,Lを同時に押下してください");
 
@@ -1307,6 +1323,8 @@ public static class Utils
         sb.Append("\n/co <役職名> - 全員に CO を出す");
         sb.Append("\n/cl - これまでの CO の一覧");
         sb.Append("\n/timer - ロビーが閉じるまでの残り時間");
+        sb.Append("\n/ready - 準備OK(もう一度で取り消し)。ホストも含めて全員そろうと自動で開始");
+        sb.Append("\n/rename <名前> - ロビーで自分の名前を変える");
         sb.Append("\n/add <役職名> - 指定闇鍋で好きな役職を入れる(ロビーのみ)");
         sb.Append("\n\n<color=#ffd84d>陣営で絞り込み</color>: /n ・ /n r ・ /a r ・ /h n の後ろに");
         sb.Append("\n I(インポスター) M(マッド) C(クルー) N(ニュートラル) U(コンビ) A(属性)");
