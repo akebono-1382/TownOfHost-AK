@@ -18,8 +18,7 @@ public sealed class EvilWalker : RoleBase, IRoomTasker, IImpostor
             29400,
             SetupOptionItem,
             "ewa",
-            OptionSort: (2, 11),
-            from: From.TownOfHost_K
+            OptionSort: (2, 11)
         );
     public EvilWalker(PlayerControl player)
     : base(

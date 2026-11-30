@@ -11,7 +11,7 @@ using static TownOfHost.Roles.Impostor.Assassin;
 
 namespace TownOfHost.Roles.Impostor;
 
-public sealed class Amnesiac : RoleBase, IImpostor, IUsePhantomButton, IDoubleTrigger, IKillFlashSeeable, IPetTrigger
+public sealed class Amnesiac : RoleBase, IImpostor, IUsePhantomButton, IDoubleTrigger, IKillFlashSeeable//, IPetTrigger
 {
     public static readonly SimpleRoleInfo RoleInfo =
         SimpleRoleInfo.Create(
@@ -407,7 +407,7 @@ public sealed class Amnesiac : RoleBase, IImpostor, IUsePhantomButton, IDoubleTr
         if (AddRole is not null) return AddRole.CallJudgeVote(voter, votefor, ref ExilePlayerid);
         return base.CallJudgeVote(voter, votefor, ref ExilePlayerid);
     }
-    public bool OnPetUsed() => AddRole is IPetTrigger p ? p.OnPetUsed() : false;
+    //public bool OnPetUsed() => AddRole is IPetTrigger p ? p.OnPetUsed() : false;
     bool IImpostor.CanBeLastImpostor => AddRole is IImpostor impostor ? impostor.CanBeLastImpostor : Realized;
     public bool CanKill => AddRole is IKiller impostor ? impostor.CanKill : true;
     public bool IsKiller => AddRole is IKiller impostor ? impostor.IsKiller : true;

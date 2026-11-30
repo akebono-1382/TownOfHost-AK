@@ -942,7 +942,7 @@ namespace TownOfHost
             {
                 if (role is CustomRoles.MadSuicide) Fromtext += "  <#000000>(<#ff1919>崇拝者</color>)</color>";
             }
-            if (role is CustomRoles.EvilWalker) Fromtext += $"  <#000000>({GetRoleColorAndtext(CustomRoles.Walker)})</color>";
+            if (role is CustomRoles.EvilWalker && from is not From.None) Fromtext += $"  <#000000>({GetRoleColorAndtext(CustomRoles.Walker)})</color>";
 
             return Fromtext;
         }
