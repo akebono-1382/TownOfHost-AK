@@ -381,8 +381,11 @@ public static class Moderator
             Reply(sender, "/fm はタスク中だけ使えます。");
             return;
         }
-        // 本編は死んだ人の通報を受け付けないので、送った人が死んでいれば生きている誰かを通報者にする
-        var reporter = sender.IsAlive() ? sender : Main.AllAlivePlayerControls.FirstOrDefault();
+        // 通報者の緊急ボタンの回数が 1 減るので、ホストが生きていればホストを通報者にする(ホストの回数は後で元に戻す)。
+        // 本編は死んだ人の通報を受け付けないので、ホストが死んでいれば送った人・生きている誰かを通報者にする
+        var host = PlayerControl.LocalPlayer;
+        var reporter = host != null && host.IsAlive() ? host
+            : sender.IsAlive() ? sender : Main.AllAlivePlayerControls.FirstOrDefault();
         if (reporter == null) return;
         ReportDeadBodyPatch.ForceMeeting(reporter);
     }

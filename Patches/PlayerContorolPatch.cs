@@ -585,9 +585,26 @@ class ReportDeadBodyPatch
     public static void ForceMeeting(PlayerControl reporter)
     {
         if (reporter == null || !AmongUsClient.Instance.AmHost) return;
+        // 緊急ボタンと同じ開き方なので、本編が通報者の緊急ボタンの回数を 1 減らす。
+        // ホストが通報者なら、会議が始まった後に元の回数に戻す(ほかの人の回数はホストからは戻せない)
+        var keepButtons = reporter.AmOwner ? reporter.RemainingEmergencies : -1;
         forceNext = true;
         reporter.ReportDeadBody(null);
         forceNext = false;
+        if (keepButtons >= 0)
+        {
+            KeepHostButtons = keepButtons;
+            _ = new LateTask(RestoreHostButtons, 1.5f, "ForceMeeting.KeepButtons");
+            _ = new LateTask(RestoreHostButtons, 6f, "ForceMeeting.KeepButtons");
+        }
+    }
+    /// <summary>強制会議で減ったホストの緊急ボタンの回数(戻す値)。-1 なら戻さない</summary>
+    public static int KeepHostButtons = -1;
+    /// <summary>ホストの緊急ボタンの回数を、強制会議の前に戻す(会議の後にも呼ぶ)</summary>
+    public static void RestoreHostButtons()
+    {
+        if (KeepHostButtons < 0 || PlayerControl.LocalPlayer == null) return;
+        PlayerControl.LocalPlayer.RemainingEmergencies = KeepHostButtons;
     }
 
     public static bool Prefix(PlayerControl __instance, [HarmonyArgument(0)] NetworkedPlayerInfo target)

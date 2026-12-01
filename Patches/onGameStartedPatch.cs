@@ -72,6 +72,7 @@ class ChangeRoleSettings
 
             ReportDeadBodyPatch.CannotReportList = new();
             ReportDeadBodyPatch.CannotReportByDeadBodyList = new();
+            ReportDeadBodyPatch.KeepHostButtons = -1;
             ReportDeadBodyPatch.DontReportMarkList = new();
             MeetingHudPatch.RevengeTargetPlayer = new();
             Options.UsedButtonCount = 0;

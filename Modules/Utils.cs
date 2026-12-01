@@ -1903,6 +1903,9 @@ public static class Utils
 
         ChainShifterAddon.AfterMeetingTasks();
         Roles.Unit.SignalAndCalling.AfterMeetingTasks();
+        // 強制会議で減ったホストの緊急ボタンの回数を戻す
+        ReportDeadBodyPatch.RestoreHostButtons();
+        ReportDeadBodyPatch.KeepHostButtons = -1;
         VentEnterTask.AfterMeetingTasks();
 
         if (Options.AirShipVariableElectrical.GetBool())
