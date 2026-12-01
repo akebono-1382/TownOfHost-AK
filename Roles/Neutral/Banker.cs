@@ -63,7 +63,7 @@ public sealed class Banker : RoleBase, IKiller, IAdditionalWinner
         BankerDieRemoveTurn,
         BankerWincoin,
     }
-    bool TaskMode;
+    public bool TaskMode;
     int HaveCoin;
     (int addcoin, int removecoin) ac_coins;
     bool IsDead;

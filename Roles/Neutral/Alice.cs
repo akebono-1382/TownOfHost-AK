@@ -16,14 +16,14 @@ namespace TownOfHost.Roles.Neutral;
 //キル > 0 タスク = 0の時　インポ固定
 //キル = 0 タスク > 0の時　クルー固定
 
-public sealed class Alice : RoleBase, IKiller, IPetTrigger
+public sealed class Alice : RoleBase, IKiller, IPetTrigger, IUsePhantomButton
 {
     public static readonly SimpleRoleInfo RoleInfo =
         SimpleRoleInfo.Create(
             typeof(Alice),
             player => new Alice(player),
             CustomRoles.Alice,
-            () => NeedKills.GetInt() > 0 ? RoleTypes.Impostor : RoleTypes.Crewmate,
+            () => NeedKills.GetInt() > 0 && NeedTask.GetInt() > 0 ? RoleTypes.Phantom : NeedKills.GetInt() > 0 ? RoleTypes.Impostor : RoleTypes.Crewmate,
             CustomRoleTypes.Neutral,
             26600,
             SetupOptionItem,
@@ -109,6 +109,16 @@ public sealed class Alice : RoleBase, IKiller, IPetTrigger
     public override void ApplyGameOptions(IGameOptions opt)
     {
         opt.SetVision(Impvis.GetBool());
+        AURoleOptions.PhantomCooldown = 0.1f;
+    }
+    bool IUsePhantomButton.IsresetAfterKill => false;
+    bool IUsePhantomButton.IsPhantomRole => CustomRoles.Vampire.IsEnable() && !Vampire.Placedids.Contains(Player.PlayerId);
+    void IUsePhantomButton.OnClick(ref bool AdjustKillCooldown, ref bool? ResetCooldown)
+    {
+        AdjustKillCooldown = true;
+        ResetCooldown = false;
+
+        Vampire.AddNinniku(Player);
     }
     // アリスだけ先判定じゃダメなので個別
     public new bool OnCheckMurderAsTarget(MurderInfo info)

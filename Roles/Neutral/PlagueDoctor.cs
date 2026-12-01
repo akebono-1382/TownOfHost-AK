@@ -124,7 +124,7 @@ public sealed class PlagueDoctor : RoleBase, IKiller
             //エアシップのリスポーン選択分固定で遅延させる
             InfectInactiveTime += 5f;
     }
-    public bool CanUseKillButton() => InfectCount != 0;
+    public bool CanUseKillButton() => InfectCount > 0;
     public bool CanUseImpostorVentButton() => false;
     public bool OverrideKillButtonText(out string text)
     {

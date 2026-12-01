@@ -64,7 +64,14 @@ public sealed class DoppelGanger : RoleBase, ILNKiller, ISchrodingerCatOwner, IA
     bool win;
     bool IsKilled;
     public TeamType SchrodingerCatChangeTo => TeamType.DoppelGanger;
-
+    public bool CheckKill
+    {
+        get
+        {
+            return Cankill && !Afterkill && Target != byte.MaxValue;
+        }
+    }
+    bool IKiller.CanUseKillButton() => Cankill && !Afterkill && Target != byte.MaxValue;
     enum OptionName
     {
         DoppelGangerAddWinCount,

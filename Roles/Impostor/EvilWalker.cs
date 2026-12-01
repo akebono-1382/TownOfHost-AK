@@ -35,7 +35,7 @@ public sealed class EvilWalker : RoleBase, IRoomTasker, IImpostor
         WalkerWalkTaskCount, UltraStarCankill,
     }
     int completeroom;
-    static OptionItem OptionCanKill;
+    public static OptionItem OptionCanKill;
     static OptionItem OptionKillCooldown; static float KillCooldown;
     public static OptionItem WalkTaskCount;
     static void SetupOptionItem()

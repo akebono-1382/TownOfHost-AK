@@ -1,9 +1,13 @@
 using System.Collections.Generic;
 using System.Linq;
 using AmongUs.GameOptions;
+using Hazel;
+using TownOfHost;
 using TownOfHost.Attributes;
+using TownOfHost.Modules;
 using TownOfHost.Roles.Core;
 using TownOfHost.Roles.Core.Interfaces;
+using TownOfHost.Roles.Crewmate;
 using TownOfHost.Roles.Neutral;
 using UnityEngine;
 using static UnityEngine.GraphicsBuffer;
@@ -71,7 +75,7 @@ namespace TownOfHost.Roles.Impostor
             OptionKillDelay = FloatOptionItem.Create(RoleInfo, 10, OptionName.VampireKillDelay, new(1f, 200f, 0.1f), 10f, false)
                 .SetValueFormat(OptionFormat.Seconds);
             OptionNinnikuDis = FloatOptionItem.Create(RoleInfo, 13, OptionName.VampireNinnikuDis, new(0.5f, 10f, 0.25f), 4f, false)
-                .SetValueFormat(OptionFormat.Multiplier);
+                .SetValueFormat(OptionFormat.Multiplier).SetTooltip(() => GetString("VampireNinnikuInfo"));
             SpeedDown = BooleanOptionItem.Create(RoleInfo, 11, OptionName.VampireSpeedDown, true, false);
             SpeedDownCount = FloatOptionItem.Create(RoleInfo, 12, OptionName.VampireSpeedDownCount, new(0f, 1000f, 1f), 10f, false, SpeedDown)
             .SetValueFormat(OptionFormat.Seconds);
@@ -90,13 +94,25 @@ namespace TownOfHost.Roles.Impostor
                 return;
             }
             Ninniku.Add(player.GetTruePosition());
+            Placedids.Add(player.PlayerId);
+            foreach (var pc in PlayerCatch.AllAlivePlayerControls.Where(p => p.Is(CustomRoles.Vampire)))
+            {
+                if (pc.GetRoleClass() is Vampire vampire)
+                {
+                    vampire.SendRPC(player.GetTruePosition(), player.PlayerId);
+                }
+            }
+
+            _ = new NinnikuDummy(player.transform.position, "ニンニク", 7);
+
             bool ik = player.GetRoleClass() is IKiller;
 
+            //キルク調整がいらない場合
             if (!ik)
             {
                 player.RpcProtectedMurderPlayer();
             }
-            //IUsePhantomButtonなかったらシールド消えるけど仕方ない。
+            //キルク調整があってIUsePhantomButton持ってる場合
             else if (IUsePhantomButton.IPPlayerKillCooldown.TryGetValue(player.PlayerId, out float TurnTimer))
             {
                 Main.AllPlayerKillCooldown.TryGetValue(player.PlayerId, out var killcool);
@@ -107,6 +123,20 @@ namespace TownOfHost.Roles.Impostor
                 if (cooldown <= 1) cooldown = 0.005f;
 
                 player.SetKillCooldown(cooldown);
+            }
+            //IKiller持ってるけどキルできない場合
+            else if ((player.Is(CustomRoles.Jester) && Jester.CanOutburst.GetBool() is false) ||
+                    (player.Is(CustomRoles.EvilWalker) && EvilWalker.OptionCanKill.GetBool() is false) ||
+                    (player.GetRoleClass() is Banker banker && banker.TaskMode) ||
+                    (player.GetRoleClass() is DoppelGanger doppel && !doppel.CheckKill) ||
+                    player.Is(CustomRoles.Koala) ||
+                    (player.GetRoleClass() is PhantomThief phantom && phantom.CanUseKillButton() is false) ||
+                    (player.GetRoleClass() is PlagueDoctor pd && pd.CanUseKillButton() is false) ||
+                    (player.Is(CustomRoles.RaccoonChild) && Raccoon.CanKill.GetBool() is false) ||
+                    (player.GetRoleClass() is WolfBoy wolf && wolf.ShotLimit <= 0) ||
+                    (player.GetRoleClass() is Sheriff sh && sh.ShotLimit <= 0))
+            {
+                player.RpcProtectedMurderPlayer();
             }
         }
         public void OnCheckMurderAsKiller(MurderInfo info)
@@ -134,6 +164,14 @@ namespace TownOfHost.Roles.Impostor
                 BittenPlayers.Add(target.PlayerId, 0f);
             }
             info.DoKill = false;
+        }
+        public override string GetProgressText(bool comms = false, bool GameLog = false)
+        {
+            foreach (var ninniku in Ninniku)
+            {
+                if (Vector2.Distance(Player.GetTruePosition(), ninniku) <= NinnikuDis) return Utils.ColorString(Palette.ImpostorRed, "!!"); 
+            }
+            return base.GetProgressText(comms, GameLog);
         }
         public override void OnFixedUpdate(PlayerControl _)
         {
@@ -230,6 +268,17 @@ namespace TownOfHost.Roles.Impostor
                 roleclass is Vampire)
                 Achievements.RpcCompleteAchievement(Player.PlayerId, 0, achievements[2]);
         }
+        void SendRPC(Vector2 ninniku, byte player)
+        {
+            using var sender = CreateSender();
+            NetHelpers.WriteVector2(ninniku, sender.Writer);
+            sender.Writer.Write(player);
+        }
+        public override void ReceiveRPC(MessageReader reader)
+        {
+            Ninniku.Add(NetHelpers.ReadVector2(reader));
+            Placedids.Add(reader.ReadByte());
+        }
         public static Dictionary<int, Achievement> achievements = new();
         [Attributes.PluginModuleInitializer]
         public static void Load()
@@ -240,6 +289,49 @@ namespace TownOfHost.Roles.Impostor
             achievements.Add(0, n1);
             achievements.Add(1, l1);
             achievements.Add(2, sp1);
+        }
+    }
+    public sealed class NinnikuDummy : CustomNetObject
+    {
+        private readonly string _name;
+        private readonly int _colorId;
+        private readonly Vector2 _pos;
+
+        public NinnikuDummy(
+            Vector2 position,
+            string name = "Dummy",
+            int colorId = 0)
+        {
+            _pos = position;
+            _name = name;
+            _colorId = colorId;
+            CreateNetObject(position);
+        }
+
+        protected override void OnCreated()
+        {
+            if (PlayerControl == null) return;
+
+            var host = PlayerControl.LocalPlayer;
+            byte hostColor = (byte)(host?.Data?.DefaultOutfit.ColorId ?? 0);
+
+            PlayerControl.RpcSetColor((byte)_colorId);
+            if (host != null) host.RpcSetColor(hostColor);
+            PlayerControl.RawSetColor((byte)_colorId);
+
+            SetName(_name);
+            SnapToPosition(_pos);
+
+            PlayerControl.RpcSetHat("");
+            PlayerControl.RpcSetSkin("");
+            PlayerControl.RpcSetVisor("");
+            PlayerControl.RpcSetPet("");
+
+            var captured = PlayerControl;
+            _ = new LateTask(() =>
+            {
+                if (captured != null) captured.RawSetColor((byte)_colorId);
+            }, 0.15f, "SimpleDummy.ApplyColor", true);
         }
     }
 }

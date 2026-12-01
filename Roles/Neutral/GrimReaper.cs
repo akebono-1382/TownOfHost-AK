@@ -206,7 +206,7 @@ namespace TownOfHost.Roles.Neutral
         public void RpcAddList(byte targetId)
         {
             using var sender = CreateSender();
-            sender.Writer.Write(true);
+            //sender.Writer.Write(true);
             sender.Writer.Write(targetId);
             sender.Writer.Write(cankill);
         }

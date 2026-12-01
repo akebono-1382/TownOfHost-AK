@@ -184,6 +184,7 @@ public sealed class Busker : RoleBase, IPetTrigger
         NowFakeDeath = true;
         Durationtimer = OptionDuration.GetFloat();
 
+
         Player.RpcMurderPlayer(Player);
         //Player.RpcExileV3(true);
         UtilsNotifyRoles.NotifyRoles(OnlyMeName: true, SpecifySeer: Player);
