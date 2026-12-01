@@ -703,7 +703,8 @@ class ReportDeadBodyPatch
 
         MushroomMixupDeterioratePatch.RestorName();
 
-        foreach (var role in CustomRoleManager.AllActiveRoles.Values)
+        // 会議の前に死ぬ役職(ベスティーの後追いなど)で役職の一覧が変わることがあるので、写しで回す
+        foreach (var role in CustomRoleManager.AllActiveRoles.Values.ToArray())
         {
             role.OnReportDeadBody(__instance, target);
         }

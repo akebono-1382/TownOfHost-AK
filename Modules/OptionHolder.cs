@@ -1071,30 +1071,33 @@ public static class Options
         public OptionItem numLongTasks;
         public OptionItem numShortTasks;
 
-        public OverrideTasksData(int idStart, TabGroup tab, CustomRoles role, OptionItem option = null, bool addRoleName = false)
+        /// <param name="defaults">初期値(オン/オフ, 通常タスク, ロングタスク, ショートタスク)。省略するとオフ・0・3・3 (TOH_Zero)</param>
+        public OverrideTasksData(int idStart, TabGroup tab, CustomRoles role, OptionItem option = null, bool addRoleName = false,
+            (bool on, int common, int longTasks, int shortTasks)? defaults = null)
         {
+            var def = defaults ?? (false, 0, 3, 3);
             this.IdStart = idStart;
             this.Role = role;
 
             if (option == null) option = CustomRoleSpawnChances[role];
             if (!addRoleName)
             {
-                doOverride = StringOptionItem.Create(idStart++, "doOverride", new string[] { "ColoredOff", "ColoredOn" }, 0, tab, false).SetParent(option)
+                doOverride = StringOptionItem.Create(idStart++, "doOverride", new string[] { "ColoredOff", "ColoredOn" }, def.on ? 1 : 0, tab, false).SetParent(option)
                     .SetValueFormat(OptionFormat.None);
             }
             else
             {
                 var roleName = Utils.GetRoleName(role);
                 Dictionary<string, string> replacementDic = new() { { "%role%", Utils.ColorString(Utils.GetRoleColor(role), roleName) } };
-                doOverride = StringOptionItem.Create(idStart++, "doOverride%role%", new string[] { "ColoredOff", "ColoredOn" }, 0, tab, false).SetParent(option);
+                doOverride = StringOptionItem.Create(idStart++, "doOverride%role%", new string[] { "ColoredOff", "ColoredOn" }, def.on ? 1 : 0, tab, false).SetParent(option);
                 doOverride.ReplacementDictionary = replacementDic;
             }
 
-            assignCommonTasks = IntegerOptionItem.Create(idStart++, "assignCommonTasks", new(0, 99, 1), 0, tab, false).SetParent(doOverride)
+            assignCommonTasks = IntegerOptionItem.Create(idStart++, "assignCommonTasks", new(0, 99, 1), def.common, tab, false).SetParent(doOverride)
                 .SetValueFormat(OptionFormat.Pieces);
-            numLongTasks = IntegerOptionItem.Create(idStart++, "roleLongTasksNum", new(0, 99, 1), 3, tab, false).SetParent(doOverride)
+            numLongTasks = IntegerOptionItem.Create(idStart++, "roleLongTasksNum", new(0, 99, 1), def.longTasks, tab, false).SetParent(doOverride)
                 .SetValueFormat(OptionFormat.Pieces);
-            numShortTasks = IntegerOptionItem.Create(idStart++, "roleShortTasksNum", new(0, 99, 1), 3, tab, false).SetParent(doOverride)
+            numShortTasks = IntegerOptionItem.Create(idStart++, "roleShortTasksNum", new(0, 99, 1), def.shortTasks, tab, false).SetParent(doOverride)
                 .SetValueFormat(OptionFormat.Pieces);
 
             if (!AllData.ContainsKey(role)) AllData.Add(role, this);
@@ -1104,13 +1107,14 @@ public static class Options
         {
             return new OverrideTasksData(idStart, tab, role);
         }
-        public static OverrideTasksData Create(SimpleRoleInfo roleInfo, int idOffset, OptionItem option = null, CustomRoles setRole = CustomRoles.NotAssigned)
+        public static OverrideTasksData Create(SimpleRoleInfo roleInfo, int idOffset, OptionItem option = null, CustomRoles setRole = CustomRoles.NotAssigned,
+            (bool on, int common, int longTasks, int shortTasks)? defaults = null)
         {
             bool addRoleName = false;
             if (setRole == CustomRoles.NotAssigned) setRole = roleInfo.RoleName;
             else addRoleName = true;
 
-            return new OverrideTasksData(roleInfo.ConfigId + idOffset, roleInfo.Tab, setRole, option, addRoleName);
+            return new OverrideTasksData(roleInfo.ConfigId + idOffset, roleInfo.Tab, setRole, option, addRoleName, defaults);
         }
     }
 

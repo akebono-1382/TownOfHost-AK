@@ -515,6 +515,7 @@ public static class MeetingHudPatch
             Janitor.VoteSuicide(playerId);
             Roles.Unit.SignalAndCalling.OnPlayerDead(playerId, true);
             Roles.Neutral.Reindeer.OnPlayerDead(playerId, true);
+            Roles.Crewmate.Bestie.OnExiled(playerId);
             //道連れチェック
             RevengeOnExile(playerId, deathReason);
         }

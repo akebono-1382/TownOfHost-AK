@@ -574,6 +574,7 @@ public enum CustomRoles
     MindReader,
     GuardDog,
     Santa,
+    Bestie,
     Sympathizer,
     Medic,
     CandleLighter,
