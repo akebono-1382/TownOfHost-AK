@@ -258,7 +258,7 @@ public sealed class MassMedia : RoleBase, IKiller, IKillFlashSeeable
                 MeetingVoteManager.Instance.ClearAndExile(Player.PlayerId, Player.PlayerId);
                 MeetingHudPatch.TryAddAfterMeetingDeathPlayers(CustomDeathReason.Misfire, Player.PlayerId);
 
-                UtilsGameLog.AddGameLog($"MassMedia", string.Format(GetString("MassMedia.log"), UtilsName.GetPlayerColor(Player)));
+                UtilsGameLog.AddGameLog($"MassMedia", string.Format(GetString("MassMedia.log"), UtilsName.GetPlayerColorAndText(Player)));
                 return true;
             }
         }

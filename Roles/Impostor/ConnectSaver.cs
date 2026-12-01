@@ -159,7 +159,7 @@ public sealed class ConnectSaver : RoleBase, IImpostor, ISelfVoter
             if (target1 != byte.MaxValue || target2 != byte.MaxValue)
             {
                 var Nowtargetcount = (target1 != byte.MaxValue && target2 != byte.MaxValue) ? GetString("TowPlayer") : GetString("OnePlayer");
-                var lasttext = string.Format(GetString("Skill.Balancer"), Nowtargetcount, UtilsName.GetPlayerColor(PlayerCatch.GetPlayerById(votedForId), true));
+                var lasttext = string.Format(GetString("Skill.Balancer"), Nowtargetcount, UtilsName.GetPlayerColorAndText(PlayerCatch.GetPlayerById(votedForId), true));
                 Utils.SendMessage(lasttext.ToString(), Player.PlayerId);
             }
             if (target1 != byte.MaxValue && target2 != byte.MaxValue)

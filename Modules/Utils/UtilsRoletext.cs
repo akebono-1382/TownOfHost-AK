@@ -703,7 +703,7 @@ namespace TownOfHost
 
             if (expelledid == byte.MaxValue) return GetString("voteskip");
 
-            var playername = UtilsName.GetPlayerColor(expelledid, true);
+            var playername = UtilsName.GetPlayerColorAndText(expelledid, true);
             var role = PlayerState.GetByPlayerId(expelledid)?.MainRole ?? CustomRoles.NotAssigned;
 
             if (Options.ShowVoteResult.GetBool() && role is not CustomRoles.NotAssigned)

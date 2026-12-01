@@ -209,8 +209,8 @@ public sealed class EvilMagic : RoleBase, IImpostor, IUsePhantomButton
             state.SetDead();
             var roomName = target.GetShipRoomName();
             target.GetPlayerState().KillRoom = roomName;
-            UtilsGameLog.AddGameLog($"Magic", $"{UtilsName.GetPlayerColor(target.PlayerId, true)}({UtilsRoleText.GetTrueRoleName(target.PlayerId, false).RemoveSizeTags()}) [{Utils.GetVitalText(target.PlayerId, true)}]〔{roomName}〕");
-            UtilsGameLog.AddGameLogsub($"\n\t⇐ {UtilsName.GetPlayerColor(Player.PlayerId, true)}({UtilsRoleText.GetTrueRoleName(Player.PlayerId, false)})");
+            UtilsGameLog.AddGameLog($"Magic", $"{UtilsName.GetPlayerColorAndText(target.PlayerId, true)}({UtilsRoleText.GetTrueRoleName(target.PlayerId, false).RemoveSizeTags()}) [{Utils.GetVitalText(target.PlayerId, true)}]〔{roomName}〕");
+            UtilsGameLog.AddGameLogsub($"\n\t⇐ {UtilsName.GetPlayerColorAndText(Player.PlayerId, true)}({UtilsRoleText.GetTrueRoleName(Player.PlayerId, false)})");
         }
         MagicTarget.Clear();
         HaveKillCount -= MagicUseKillCount;

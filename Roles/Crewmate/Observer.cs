@@ -79,7 +79,7 @@ public sealed class Observer : RoleBase
         {
             // 死亡検知 → 即1回だけキルフラッシュ
             Utils.AllPlayerKillFlash();
-            Utils.SendMessage($"{UtilsName.GetPlayerColor(target)} が死亡しました（by Observer）", Player.PlayerId);
+            Utils.SendMessage($"{UtilsName.GetPlayerColorAndText(target)} が死亡しました（by Observer）", Player.PlayerId);
 
             // 状態リセット＆残回数を減らす
             ObserverTarget = byte.MaxValue;

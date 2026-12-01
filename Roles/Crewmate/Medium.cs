@@ -202,7 +202,7 @@ public sealed class Medium : RoleBase, ISelfVoter
 
         Utils.SendMessage(
             string.Format(GetString("Medium.Result"),
-                targetpc.GetPlayerColor(),
+                targetpc.GetPlayerColorAndText(),
                 UtilsRoleText.GetRoleColorAndtext(targetpc.GetCustomRole())),
             Player.PlayerId, Utils.ColorString(RoleInfo.RoleColor, GetString("Message.MsgTitle")));
         nowselect = 0;
@@ -236,7 +236,7 @@ public sealed class Medium : RoleBase, ISelfVoter
             int deadIndex = nowselect + i;
             if (deadIndex >= dead.Count) break;
             TellSelct[slots[i].PlayerId] = dead[deadIndex].PlayerId;
-            lines.Add(string.Format(GetString("Medium.Votemsg"), slots[i].GetPlayerColor(), dead[deadIndex].GetPlayerColor()));
+            lines.Add(string.Format(GetString("Medium.Votemsg"), slots[i].GetPlayerColorAndText(), dead[deadIndex].GetPlayerColorAndText()));
         }
 
         // 次のタブ(まだ表示していない死亡者が残っている場合)
@@ -244,7 +244,7 @@ public sealed class Medium : RoleBase, ISelfVoter
         {
             var nextSlot = slots[perPage];
             TellSelct[nextSlot.PlayerId] = byte.MaxValue;
-            lines.Add(string.Format(GetString("Medium.NextTab"), nextSlot.GetPlayerColor()));
+            lines.Add(string.Format(GetString("Medium.NextTab"), nextSlot.GetPlayerColorAndText()));
         }
 
         Utils.SendMessage(

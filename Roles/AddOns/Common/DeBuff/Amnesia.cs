@@ -50,7 +50,7 @@ namespace TownOfHost.Roles.AddOns.Common
         {
             playerIdList.Remove(playerId);
             PlayerState.GetByPlayerId(playerId).RemoveSubRole(CustomRoles.Amnesia);
-            UtilsGameLog.AddGameLog("Amnesia", string.Format(Translator.GetString("Am.log"), UtilsName.GetPlayerColor(playerId)));
+            UtilsGameLog.AddGameLog("Amnesia", string.Format(Translator.GetString("Am.log"), UtilsName.GetPlayerColorAndText(playerId)));
             if (sync) { using var sender = new SubRoleRPCSender(CustomRoles.Amnesia, playerId); }
         }
         public static void ReceiveRPC(Hazel.MessageReader reader, byte playerId)

@@ -24,7 +24,7 @@ public interface IDoubleTrigger
     /// <summary>
     /// ダブルアクションの確認処理を行うか。<br/>
     /// falseならdoubleTriggerがチェックされず、キルが通る。<br/>
-    /// この時、Single/Double Actinは処理されない。
+    /// この時、Single/Double Actionは処理されない。
     /// </summary>
     public bool CheckAction => true;
 }

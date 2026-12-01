@@ -67,7 +67,7 @@ public sealed class EvilMaker : RoleBase, IImpostor, IUsePhantomButton
         _ = new LateTask(() => Player.SetKillCooldown(target: target), Main.LagTime, "", true);
         target.RpcProtectedMurderPlayer(Player);
         target.RpcProtectedMurderPlayer(target);
-        UtilsGameLog.AddGameLog($"SideKick", string.Format(GetString("log.Sidekick"), UtilsName.GetPlayerColor(target, true) + $"({UtilsRoleText.GetTrueRoleName(target.PlayerId)})", UtilsName.GetPlayerColor(Player, true)));
+        UtilsGameLog.AddGameLog($"SideKick", string.Format(GetString("log.Sidekick"), UtilsName.GetPlayerColorAndText(target, true) + $"({UtilsRoleText.GetTrueRoleName(target.PlayerId)})", UtilsName.GetPlayerColorAndText(Player, true)));
         target.RpcSetCustomRole(Player.Is(CustomRoles.JackalWolf) ? CustomRoles.Jackaldoll : CustomRoles.SKMadmate, log: null);
         if (Player.Is(CustomRoles.JackalWolf))
         {

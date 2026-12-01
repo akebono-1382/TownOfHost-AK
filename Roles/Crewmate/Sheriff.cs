@@ -153,7 +153,7 @@ public sealed class Sheriff : RoleBase, IKiller, ISchrodingerCatOwner, IRoomTask
     void CheckFin()
     {
         if (MyTaskState.CompletedTasksCount < MyTaskState.AllTasksCount) return;
-        UtilsGameLog.AddGameLog("Task", string.Format(Translator.GetString("Taskfin"), UtilsName.GetPlayerColor(Player, true)));
+        UtilsGameLog.AddGameLog("Task", string.Format(Translator.GetString("Taskfin"), UtilsName.GetPlayerColorAndText(Player, true)));
     }
     void IRoomTasker.OnComplete(int completeroom)
     {
@@ -250,7 +250,7 @@ public sealed class Sheriff : RoleBase, IKiller, ISchrodingerCatOwner, IRoomTask
                             (target.Is(CustomRoles.AlienHijack) && Alien.TairoDeathReason ? CustomDeathReason.Counter : CustomDeathReason.Misfire));
                 killer.RpcMurderPlayer(killer);
                 Flug3 = Utils.IsActive(Main.SabotageType) && Main.SabotageType.IsCriticalSabotage() ? 1 : 0;
-                UtilsGameLog.AddGameLog("Sheriff", string.Format(GetString("SheriffMissLog"), UtilsName.GetPlayerColor(target.PlayerId)));
+                UtilsGameLog.AddGameLog("Sheriff", string.Format(GetString("SheriffMissLog"), UtilsName.GetPlayerColorAndText(target.PlayerId)));
                 if (!MisfireKillsTarget.GetBool())
                 {
                     info.DoKill = false;

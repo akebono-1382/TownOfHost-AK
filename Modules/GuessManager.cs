@@ -206,7 +206,7 @@ public static class GuessManager
                     {
                         foreach (var pl in PlayerCatch.AllPlayerControls)
                         {
-                            Utils.SendMessage(UtilsName.GetPlayerColor(dp, true) + GetString("Meetingkill"), pl.PlayerId, GetString("MSKillTitle"));
+                            Utils.SendMessage(UtilsName.GetPlayerColorAndText(dp, true) + GetString("Meetingkill"), pl.PlayerId, GetString("MSKillTitle"));
                         }
                         ChatManager.OnDisconnectOrDeadPlayer(dp.PlayerId);
                     }, 0.1f, "Guess Msg");
@@ -214,11 +214,11 @@ public static class GuessManager
 
                 if (pc == dp)
                 {
-                    UtilsGameLog.AddGameLog("Guess", string.Format(GetString("guessfall"), UtilsName.GetPlayerColor(pc, true) + $"(<b>{UtilsRoleText.GetTrueRoleName(pc.PlayerId, false)}</b>)", UtilsName.GetPlayerColor(dareda, true), GetString($"{role}").Color(UtilsRoleText.GetRoleColor(role))));
+                    UtilsGameLog.AddGameLog("Guess", string.Format(GetString("guessfall"), UtilsName.GetPlayerColorAndText(pc, true) + $"(<b>{UtilsRoleText.GetTrueRoleName(pc.PlayerId, false)}</b>)", UtilsName.GetPlayerColorAndText(dareda, true), GetString($"{role}").Color(UtilsRoleText.GetRoleColor(role))));
                 }
                 else
                 {
-                    UtilsGameLog.AddGameLog("Guess", string.Format(GetString("guesssuccess"), UtilsName.GetPlayerColor(pc, true) + $"(<b>{UtilsRoleText.GetTrueRoleName(pc.PlayerId, false)}</b>)", UtilsName.GetPlayerColor(dp, true) + $"(<b>{UtilsRoleText.GetTrueRoleName(dp.PlayerId, false)}</b>)"));
+                    UtilsGameLog.AddGameLog("Guess", string.Format(GetString("guesssuccess"), UtilsName.GetPlayerColorAndText(pc, true) + $"(<b>{UtilsRoleText.GetTrueRoleName(pc.PlayerId, false)}</b>)", UtilsName.GetPlayerColorAndText(dp, true) + $"(<b>{UtilsRoleText.GetTrueRoleName(dp.PlayerId, false)}</b>)"));
                 }
 
                 _ = new LateTask(() =>
@@ -226,11 +226,11 @@ public static class GuessManager
                     string send = "";
                     if (pc == dp)
                     {
-                        send = string.Format(GetString("Rgobaku"), UtilsName.GetPlayerColor(pc, true), UtilsName.GetPlayerColor(dareda, true), GetString($"{role}").Color(UtilsRoleText.GetRoleColor(role)));
+                        send = string.Format(GetString("Rgobaku"), UtilsName.GetPlayerColorAndText(pc, true), UtilsName.GetPlayerColorAndText(dareda, true), GetString($"{role}").Color(UtilsRoleText.GetRoleColor(role)));
                     }
                     else
                     {
-                        send = string.Format(GetString("RMeetingKill"), UtilsName.GetPlayerColor(pc, true), UtilsName.GetPlayerColor(dp, true));
+                        send = string.Format(GetString("RMeetingKill"), UtilsName.GetPlayerColorAndText(pc, true), UtilsName.GetPlayerColorAndText(dp, true));
                     }
                     foreach (var spl in PlayerCatch.AllPlayerControls.Where(pc => !pc.IsAlive())) Utils.SendMessage(send, spl.PlayerId, GetString("RMSKillTitle"));
                 }, 2.0f, "Reikai Guess Msg");

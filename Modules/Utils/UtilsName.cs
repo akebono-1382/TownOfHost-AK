@@ -1,41 +1,56 @@
+using UnityEngine;
 using static TownOfHost.Utils;
 
 namespace TownOfHost
 {
     public static class UtilsName
     {
+        public static Color GetPlayerColor(this PlayerControl player)
+        {
+            if (player is null)
+            {
+                Logger.Error("playerがnull", "GetPlayerColor");
+                return Color.white;
+            }
+            return player.PlayerId.GetPlayerColor();
+        }
+        public static Color GetPlayerColor(this byte player)
+        {
+            if (!Main.PlayerColors.TryGetValue(player, out var color)) return Color.gray;
+            return color;
+        }
         /// <summary></summary>
         /// <param name="player">色表示にするプレイヤー</param>
         /// <param name="bold">trueの場合ボールドで返します。</param>
-        public static string GetPlayerColor(this PlayerControl player, bool bold = false)
+        public static string GetPlayerColorAndText(this PlayerControl player, bool bold = false)
         {
             if (player == null) return "";
             var name = Main.AllPlayerNames.TryGetValue(player.PlayerId, out var N) ? N : player.Data.PlayerName;
-            /*if (bold) return "<b>" + ColorString(Main.PlayerColors[player.PlayerId], $"{name}</b>");
-            else*/
+            if (bold) return "<b>" + ColorString(Main.PlayerColors[player.PlayerId], $"{name}</b>");
+            else
             return ColorString(Main.PlayerColors[player.PlayerId], $"{name}");
         }
         /// <summary></summary>
         /// <param name="player">色表示にするプレイヤー</param>
         /// <param name="bold">trueの場合ボールドで返します。</param>
-        public static string GetPlayerColor(this byte player, bool bold = false)
+        public static string GetPlayerColorAndText(this byte player, bool bold = false)
         {
             var pc = PlayerCatch.GetPlayerById(player);
             if (pc == null) return "";
             var name = Main.AllPlayerNames.TryGetValue(player, out var N) ? N : pc.Data.PlayerName;
-            /*if (bold) return "<b>" + ColorString(Main.PlayerColors[player], $"{name}</b>");
-            else*/
+            if (bold) return "<b>" + ColorString(Main.PlayerColors[player], $"{name}</b>");
+            else
             return ColorString(Main.PlayerColors[player], $"{name}");
         }
         /// <summary></summary>
         /// <param name="player">色表示にするプレイヤー</param>
         /// <param name="bold">trueの場合ボールドで返します。</param>
-        public static string GetPlayerColor(this NetworkedPlayerInfo player, bool bold = false)
+        public static string GetPlayerColorAndText(this NetworkedPlayerInfo player, bool bold = false)
         {
             if (player == null) return "";
             var name = player.PlayerName;
-            /*if (bold) return "<b>" + ColorString(Main.PlayerColors[player.PlayerId], $"{name}</b>");
-            else*/
+            if (bold) return "<b>" + ColorString(Main.PlayerColors[player.PlayerId], $"{name}</b>");
+            else
             return ColorString(Main.PlayerColors[player.PlayerId], $"{name}");
         }
 
@@ -44,7 +59,7 @@ namespace TownOfHost
             if (seer == null) seer = player;
 
             if (Main.LastNotifyNames is null)
-                Main.LastNotifyNames = new();
+                Main.LastNotifyNames = [];
 
             if (!Main.LastNotifyNames.ContainsKey((player.PlayerId, seer.PlayerId)))
                 Main.LastNotifyNames[(player.PlayerId, seer.PlayerId)] = "nulldao"; //nullチェック

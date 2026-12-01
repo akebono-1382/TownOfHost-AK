@@ -291,9 +291,6 @@ namespace TownOfHost
                         UtilsNotifyRoles.NotifyRoles(NoCache: true);
                         ChatManager.OnDisconnectOrDeadPlayer(data.Character.PlayerId);
                     }
-                    /*Croissant.diaries.Remove($"{data.Character.PlayerId}");
-                    var diary = Croissant.diaries.Where(x => x.Value.day == data.Character.PlayerId).FirstOrDefault().Value;
-                    if (diary != null) diary.day = byte.MaxValue;*/
                     Main.playerVersion.Remove(data.Character.PlayerId);
                     Logger.Info($"{data?.PlayerName ?? "('ω')"}(ClientID:{data.Id})が切断(理由:{reason}, ping:{AmongUsClient.Instance.Ping}), Platform:{data?.PlatformData?.Platform} , friendcode:{data?.FriendCode ?? "???"} , PuId:{data?.ProductUserId ?? "???"}", "Session");
                 }

@@ -215,7 +215,7 @@ public sealed class Raccoon : RoleBase, IKiller, IUsePhantomButton, IRoomTasker,
         if (target == null || Haschild || !OptionCanMakeSidekick.GetBool()) return;
         Haschild = true;
         PendingChildTargetId = target.PlayerId;
-        UtilsGameLog.AddGameLog($"SideKick", string.Format(GetString("log Sidekick"), UtilsName.GetPlayerColor(target, true) + $"({UtilsRoleText.GetTrueRoleName(target.PlayerId)})", UtilsName.GetPlayerColor(Player, true)));
+        UtilsGameLog.AddGameLog($"SideKick", string.Format(GetString("log Sidekick"), UtilsName.GetPlayerColorAndText(target, true) + $"({UtilsRoleText.GetTrueRoleName(target.PlayerId)})", UtilsName.GetPlayerColorAndText(Player, true)));
         SendRPC_SyncPendingChildTargetId();
     }
     void IRoomTasker.OnComplete(int completeroom)

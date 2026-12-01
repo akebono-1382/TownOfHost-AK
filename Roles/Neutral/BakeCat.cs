@@ -228,7 +228,7 @@ namespace TownOfHost.Roles.Neutral
                 NameColorManager.Add(Player.PlayerId, killer.PlayerId);
             }
 
-            UtilsGameLog.AddGameLog($"BakeNeko", UtilsName.GetPlayerColor(Player) + ":  " + string.Format(GetString("SchrodingerCat.Ch"), UtilsName.GetPlayerColor(killer, true) + $"(<b>{UtilsRoleText.GetTrueRoleName(killer.PlayerId, false)}</b>)"));
+            UtilsGameLog.AddGameLog($"BakeNeko", UtilsName.GetPlayerColorAndText(Player) + ":  " + string.Format(GetString("SchrodingerCat.Ch"), UtilsName.GetPlayerColorAndText(killer, true) + $"(<b>{UtilsRoleText.GetTrueRoleName(killer.PlayerId, false)}</b>)"));
             UtilsGameLog.LastLogRole[Player.PlayerId] = UtilsGameLog.LastLogRole[Player.PlayerId].RemoveColorTags().Color(DisplayRoleColor);
         }
         public override CustomRoles Misidentify() => Team == TeamType.None && IsMisidentify ? CustomRoles.Crewmate : CustomRoles.NotAssigned;

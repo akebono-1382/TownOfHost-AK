@@ -67,7 +67,7 @@ public sealed class Recorder : RoleBase
                 Logger.Error("pcが自分", nameof(Recorder));
                 continue;
             }
-            sends += $"{pc.GetPlayerColor()}に{GetString($"{tuple.Item2}")}ですれ違ったようだ...\n";
+            sends += $"{pc.GetPlayerColorAndText()}に{GetString($"{tuple.Item2}")}ですれ違ったようだ...\n";
         }
         Utils.SendMessage(sends, Player?.PlayerId ?? 255);
 

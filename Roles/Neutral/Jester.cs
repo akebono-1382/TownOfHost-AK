@@ -172,7 +172,7 @@ public sealed class Jester : RoleBase, IKiller, IRoomTasker
     void CheckFin()
     {
         if (MyTaskState.CompletedTasksCount < MyTaskState.AllTasksCount) return;
-        UtilsGameLog.AddGameLog("Task", string.Format(Translator.GetString("Taskfin"), UtilsName.GetPlayerColor(Player, true)));
+        UtilsGameLog.AddGameLog("Task", string.Format(Translator.GetString("Taskfin"), UtilsName.GetPlayerColorAndText(Player, true)));
     }
     void IRoomTasker.OnComplete(int completeroom)
     {

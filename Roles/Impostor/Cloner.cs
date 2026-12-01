@@ -152,7 +152,7 @@ namespace TownOfHost.Roles.Impostor
             if (AllDeadPlayerControls.Count() <= 0) return "";
 
             var pc = AllDeadPlayerControls.ToArray()[now];
-            var name = UtilsName.GetPlayerColor(AllDeadPlayerControls.ToArray()[now]);
+            var name = UtilsName.GetPlayerColorAndText(AllDeadPlayerControls.ToArray()[now]);
 
             return string.Format(GetString("ClonerLower"), name); ;
         }*/

@@ -160,7 +160,7 @@ public sealed class Satellite : RoleBase, ISelfVoter
     {
         if (Utils.IsActive(SystemTypes.Comms))
         {
-            Utils.SendMessage(string.Format(GetString("SatelliteModeInfoFall") + string.Format(GetString("EvilSateliteSkillInfo3"), maximum - UsedSkillCount), Player.PlayerId, $"<{RoleInfo.RoleColorCode}>{string.Format(GetString("SatelliteTitle"), UtilsName.GetPlayerColor(votedForId))}"), Player.PlayerId);
+            Utils.SendMessage(string.Format(GetString("SatelliteModeInfoFall") + string.Format(GetString("EvilSateliteSkillInfo3"), maximum - UsedSkillCount), Player.PlayerId, $"<{RoleInfo.RoleColorCode}>{string.Format(GetString("SatelliteTitle"), UtilsName.GetPlayerColorAndText(votedForId))}"), Player.PlayerId);
             return;
         }
 
@@ -168,7 +168,7 @@ public sealed class Satellite : RoleBase, ISelfVoter
 
         if (systemTypes != null)
         {
-            Utils.SendMessage(string.Format(GetString("SatelliteModeInfoAgain"), UtilsName.GetPlayerColor(votedForId), GetString($"{systemTypes}")) + string.Format(GetString("EvilSateliteSkillInfo3"), maximum - UsedSkillCount), Player.PlayerId, $"<{RoleInfo.RoleColorCode}>{string.Format(GetString("SatelliteTitle"), UtilsName.GetPlayerColor(votedForId))}");
+            Utils.SendMessage(string.Format(GetString("SatelliteModeInfoAgain"), UtilsName.GetPlayerColorAndText(votedForId), GetString($"{systemTypes}")) + string.Format(GetString("EvilSateliteSkillInfo3"), maximum - UsedSkillCount), Player.PlayerId, $"<{RoleInfo.RoleColorCode}>{string.Format(GetString("SatelliteTitle"), UtilsName.GetPlayerColorAndText(votedForId))}");
             return;
         }
 
@@ -182,7 +182,7 @@ public sealed class Satellite : RoleBase, ISelfVoter
         }
 
         Logger.Info($"{Player.Data.GetLogPlayerName()} => {PlayerCatch.GetPlayerInfoById(votedForId).GetLogPlayerName()} $({systemTypes}) , {maximum - UsedSkillCount} / {meetingmaximum - MeetingUsedSkillCount}", "Satellite");
-        Utils.SendMessage(string.Format(GetString("SatelliteModeInfo"), UtilsName.GetPlayerColor(votedForId), GetString($"{systemTypes}")) + string.Format(GetString("EvilSateliteSkillInfo3"), maximum - UsedSkillCount), Player.PlayerId, $"<{RoleInfo.RoleColorCode}>{string.Format(GetString("SatelliteTitle"), UtilsName.GetPlayerColor(votedForId))}");
+        Utils.SendMessage(string.Format(GetString("SatelliteModeInfo"), UtilsName.GetPlayerColorAndText(votedForId), GetString($"{systemTypes}")) + string.Format(GetString("EvilSateliteSkillInfo3"), maximum - UsedSkillCount), Player.PlayerId, $"<{RoleInfo.RoleColorCode}>{string.Format(GetString("SatelliteTitle"), UtilsName.GetPlayerColorAndText(votedForId))}");
     }
 
     public override string GetProgressText(bool comms = false, bool GameLog = false) => $" <{RoleInfo.RoleColorCode}>({maximum - UsedSkillCount})</color>";

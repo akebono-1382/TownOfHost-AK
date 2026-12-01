@@ -175,7 +175,7 @@ public sealed class Balancer : RoleBase, ISelfVoter
             {
                 //どちらかが決まっていなかったら一人目
                 var Nowtargetcount = (Target1 != 255 && Target2 != 255) ? GetString("TowPlayer") : GetString("OnePlayer");
-                var sendtext = string.Format(GetString("Skill.Balancer"), Nowtargetcount, UtilsName.GetPlayerColor(PlayerCatch.GetPlayerById(votedForId), true));
+                var sendtext = string.Format(GetString("Skill.Balancer"), Nowtargetcount, UtilsName.GetPlayerColorAndText(PlayerCatch.GetPlayerById(votedForId), true));
                 Utils.SendMessage(sendtext, Player.PlayerId);
             }
 
@@ -184,7 +184,7 @@ public sealed class Balancer : RoleBase, ISelfVoter
             {
                 byte[] random_target = [Target1, Target2];
                 random_target = [.. random_target.OrderBy(x => Guid.NewGuid())];
-                Voteresult = "<color=#cff100>☆" + GetString("BalancerMeeting") + "☆</color>\n" + string.Format(GetString("BalancerMeetingInfo"), UtilsName.GetPlayerColor(PlayerCatch.GetPlayerById(random_target[0]), true), UtilsName.GetPlayerColor(PlayerCatch.GetPlayerById(random_target[1]), true));
+                Voteresult = "<color=#cff100>☆" + GetString("BalancerMeeting") + "☆</color>\n" + string.Format(GetString("BalancerMeetingInfo"), UtilsName.GetPlayerColorAndText(PlayerCatch.GetPlayerById(random_target[0]), true), UtilsName.GetPlayerColorAndText(PlayerCatch.GetPlayerById(random_target[1]), true));
                 used = true;
                 target1 = Target1;
                 target2 = Target2;
@@ -342,7 +342,7 @@ public sealed class Balancer : RoleBase, ISelfVoter
             _ = new LateTask(() =>
             {
                 //名前を戻す
-                UtilsGameLog.AddGameLog("Meeting", string.Format(GetString("BalancerMeetingInfo"), UtilsName.GetPlayerColor(PlayerCatch.GetPlayerById(Target1), true), UtilsName.GetPlayerColor(PlayerCatch.GetPlayerById(Target2), true)).Split("\n")[0] + "</color>");
+                UtilsGameLog.AddGameLog("Meeting", string.Format(GetString("BalancerMeetingInfo"), UtilsName.GetPlayerColorAndText(PlayerCatch.GetPlayerById(Target1), true), UtilsName.GetPlayerColorAndText(PlayerCatch.GetPlayerById(Target2), true)).Split("\n")[0] + "</color>");
                 PlayerCatch.GetPlayerById(Target1)?.RpcSetName(Main.AllPlayerNames[Target1]);
                 PlayerCatch.GetPlayerById(Target2)?.RpcSetName(Main.AllPlayerNames[Target2]);
             }, 2.8f);

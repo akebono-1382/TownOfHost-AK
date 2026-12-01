@@ -116,7 +116,7 @@ public sealed class WhiteHacker : RoleBase
                 targetId = sourceVotedForId;
                 Useing = true;
                 Achievements.RpcCompleteAchievement(Player.PlayerId, 0, achievements[0]);
-                Utils.SendMessage(string.Format(GetString("Skill.WhiteHacker"), UtilsName.GetPlayerColor(PlayerCatch.GetPlayerById(sourceVotedForId), true), Maximum - count), Player.PlayerId);
+                Utils.SendMessage(string.Format(GetString("Skill.WhiteHacker"), UtilsName.GetPlayerColorAndText(PlayerCatch.GetPlayerById(sourceVotedForId), true), Maximum - count), Player.PlayerId);
                 SendRPC();
             }
         }

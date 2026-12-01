@@ -7,10 +7,8 @@ public interface ISelfVoter
     public void AddSelfVoter(PlayerControl player) => SelfVoteManager.AddSelfVotes(player);
 
     /// <summary>
-    /// 投票完了後でも能力を発動できます。
+    /// 投票完了後でも能力を発動できるか
     /// </summary>
     /// <returns></returns>
     public bool CanUseVoted() => false;
-
-    public bool IsCantUse() => false;
 }

@@ -180,7 +180,7 @@ public sealed class MadAvenger : RoleBase, IKillFlashSeeable, IDeathReasonSeeabl
 
                         foreach (var go in PlayerCatch.AllPlayerControls.Where(pc => pc != null && !pc.IsAlive()))
                         {
-                            Utils.SendMessage(string.Format(GetString("MadAvengerCo"), UtilsName.GetPlayerColor(pc, true)), go.PlayerId, GetString("RMSKillTitle"));
+                            Utils.SendMessage(string.Format(GetString("MadAvengerCo"), UtilsName.GetPlayerColorAndText(pc, true)), go.PlayerId, GetString("RMSKillTitle"));
                         }
 
                         foreach (var Guessdpc in Guessd)
@@ -228,13 +228,13 @@ public sealed class MadAvenger : RoleBase, IKillFlashSeeable, IDeathReasonSeeabl
                             Player.RpcExileV3();
                             MyState.DeathReason = CustomDeathReason.Misfire;
                             MyState.SetDead();
-                            Utils.SendMessage(UtilsName.GetPlayerColor(Player) + GetString("Meetingkill"), title: GetString("MSKillTitle"));
+                            Utils.SendMessage(UtilsName.GetPlayerColorAndText(Player) + GetString("Meetingkill"), title: GetString("MSKillTitle"));
                             MeetingVoteManager.Instance.ClearAndExile(Player.PlayerId, 253);
                             hudManager.ShowKillAnimation(Player.Data, Player.Data);
                             SoundManager.Instance.PlaySound(Player.KillSfx, false, 0.8f);
                             foreach (var go in PlayerCatch.AllPlayerControls.Where(pc => pc != null && !pc.IsAlive()))
                             {
-                                Utils.SendMessage(string.Format(GetString("MadAvengerDie"), UtilsName.GetPlayerColor(pc, true)), go.PlayerId, GetString("RMSKillTitle"));
+                                Utils.SendMessage(string.Format(GetString("MadAvengerDie"), UtilsName.GetPlayerColorAndText(pc, true)), go.PlayerId, GetString("RMSKillTitle"));
                             }
                             return true;
                         }

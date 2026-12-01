@@ -45,7 +45,7 @@ public static class SabotageSystemTypeUpdateSystemPatch
                     Main.SabotageType = (SystemTypes)amount;
                     var sb = Translator.GetString($"sb.{(SystemTypes)amount}");
                     if (!Main.IsActiveSabotage)
-                        UtilsGameLog.AddGameLog($"Sabotage", string.Format(Translator.GetString("Log.Sabotage"), UtilsName.GetPlayerColor(player, false), sb));
+                        UtilsGameLog.AddGameLog($"Sabotage", string.Format(Translator.GetString("Log.Sabotage"), UtilsName.GetPlayerColorAndText(player, false), sb));
                     Main.IsActiveSabotage = true;
                     Main.LastSab = player.PlayerId;
                     Main.SabotageActivetimer = 0;
@@ -72,7 +72,7 @@ public static class SabotageSystemTypeUpdateSystemPatch
                 Main.SabotageType = (SystemTypes)amount;
                 var sb = Translator.GetString($"sb.{(SystemTypes)amount}");
 
-                UtilsGameLog.AddGameLog($"Sabotage", string.Format(Translator.GetString("Log.Sabotage"), UtilsName.GetPlayerColor(player, false), sb));
+                UtilsGameLog.AddGameLog($"Sabotage", string.Format(Translator.GetString("Log.Sabotage"), UtilsName.GetPlayerColorAndText(player, false), sb));
                 Main.IsActiveSabotage = true;
                 Main.LastSab = player.PlayerId;
                 Main.SabotageActivetimer = 0;

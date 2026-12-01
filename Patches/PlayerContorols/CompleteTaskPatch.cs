@@ -33,7 +33,7 @@ namespace TownOfHost
                 ret &= true;
                 MurderMystery.OnCompleteTask(pc);
                 UtilsNotifyRoles.NotifyRoles();
-                UtilsGameLog.AddGameLog("Task", string.Format(Translator.GetString("Taskfin"), UtilsName.GetPlayerColor(pc, true)));
+                UtilsGameLog.AddGameLog("Task", string.Format(Translator.GetString("Taskfin"), UtilsName.GetPlayerColorAndText(pc, true)));
                 return ret;
             }
 
@@ -83,7 +83,7 @@ namespace TownOfHost
             {
                 if (taskState.CompletedTasksCount < taskState.AllTasksCount) return ret;
                 if (!UtilsTask.HasTasks(pc.Data)) return ret;
-                UtilsGameLog.AddGameLog("Task", string.Format(Translator.GetString("Taskfin"), UtilsName.GetPlayerColor(pc, true)));
+                UtilsGameLog.AddGameLog("Task", string.Format(Translator.GetString("Taskfin"), UtilsName.GetPlayerColorAndText(pc, true)));
             }
             return ret;
         }

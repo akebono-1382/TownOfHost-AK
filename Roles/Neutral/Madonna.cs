@@ -126,10 +126,10 @@ public sealed class Madonna : RoleBase, ISelfVoter
             Vindictive = true;
             SendRPC();
             Logger.Info($"Player: {Player.name},Target: {target.name}　相手が片思いで断わられた{LoverChenge}に役職変更。", "Madonna");
-            Utils.SendMessage(string.Format(GetString("Skill.MadonnaOneLover"), UtilsName.GetPlayerColor(target, true), GetString($"{LoverChenge}")) + GetString("VoteSkillFin"), Player.PlayerId);
-            Utils.SendMessage(string.Format(GetString("Skill.MadonnaOneLoverNo"), UtilsName.GetPlayerColor(Player, true)), target.PlayerId);
+            Utils.SendMessage(string.Format(GetString("Skill.MadonnaOneLover"), UtilsName.GetPlayerColorAndText(target, true), GetString($"{LoverChenge}")) + GetString("VoteSkillFin"), Player.PlayerId);
+            Utils.SendMessage(string.Format(GetString("Skill.MadonnaOneLoverNo"), UtilsName.GetPlayerColorAndText(Player, true)), target.PlayerId);
 
-            UtilsGameLog.AddGameLog($"Madonna", string.Format(GetString("Log.MadoonaFa"), UtilsName.GetPlayerColor(Player, true), UtilsName.GetPlayerColor(target, true)));
+            UtilsGameLog.AddGameLog($"Madonna", string.Format(GetString("Log.MadoonaFa"), UtilsName.GetPlayerColorAndText(Player, true), UtilsName.GetPlayerColorAndText(target, true)));
             target.RpcProtectedMurderPlayer();
         }
         else
@@ -139,9 +139,9 @@ public sealed class Madonna : RoleBase, ISelfVoter
                 Vindictive = true;
                 SendRPC();
                 Logger.Info($"Player: {Player.name},Target: {target.name}　視線が凄いからやめといた{LoverChenge}に役職変更。", "Madonna");
-                Utils.SendMessage(string.Format(GetString("Skill.MadonnnaOneLovertarget"), UtilsName.GetPlayerColor(target, true), GetString($"{LoverChenge}")) + GetString("VoteSkillFin"), Player.PlayerId);
+                Utils.SendMessage(string.Format(GetString("Skill.MadonnnaOneLovertarget"), UtilsName.GetPlayerColorAndText(target, true), GetString($"{LoverChenge}")) + GetString("VoteSkillFin"), Player.PlayerId);
 
-                UtilsGameLog.AddGameLog($"Madonna", string.Format(GetString("Log.MadoonaFa"), UtilsName.GetPlayerColor(Player, true), UtilsName.GetPlayerColor(target, true)));
+                UtilsGameLog.AddGameLog($"Madonna", string.Format(GetString("Log.MadoonaFa"), UtilsName.GetPlayerColorAndText(Player, true), UtilsName.GetPlayerColorAndText(target, true)));
             }
             else
                 if (!target.IsLovers() && !target.Is(CustomRoles.Vega) && !target.Is(CustomRoles.Altair))
@@ -149,8 +149,8 @@ public sealed class Madonna : RoleBase, ISelfVoter
                     IsNonLover = false;
                     SendRPC();
                     Logger.Info($"Player: {Player.name},Target: {target.name}", "Madonna");
-                    Utils.SendMessage(string.Format(GetString("Skill.MadoonnaMyCollect"), UtilsName.GetPlayerColor(target, true)) + GetString("VoteSkillFin"), Player.PlayerId);
-                    Utils.SendMessage(string.Format(GetString("Skill.MadoonnaCollect"), UtilsName.GetPlayerColor(Player, true)), target.PlayerId);
+                    Utils.SendMessage(string.Format(GetString("Skill.MadoonnaMyCollect"), UtilsName.GetPlayerColorAndText(target, true)) + GetString("VoteSkillFin"), Player.PlayerId);
+                    Utils.SendMessage(string.Format(GetString("Skill.MadoonnaCollect"), UtilsName.GetPlayerColorAndText(Player, true)), target.PlayerId);
                     target.RpcSetCustomRole(CustomRoles.MadonnaLovers);
                     Player.RpcSetCustomRole(CustomRoles.MadonnaLovers);
                     Lovers.MaMadonnaLoversPlayers.Add(Player);
@@ -158,7 +158,7 @@ public sealed class Madonna : RoleBase, ISelfVoter
                     Lovers.HaveLoverDontTaskPlayers.Add(Player.PlayerId);
                     Lovers.HaveLoverDontTaskPlayers.Add(target.PlayerId);
                     RPC.SyncMadonnaLoversPlayers();
-                    UtilsGameLog.AddGameLog($"Madonna", string.Format(GetString("Log.MadonnaCo"), UtilsName.GetPlayerColor(Player, true), UtilsName.GetPlayerColor(target, true)));
+                    UtilsGameLog.AddGameLog($"Madonna", string.Format(GetString("Log.MadonnaCo"), UtilsName.GetPlayerColorAndText(Player, true), UtilsName.GetPlayerColorAndText(target, true)));
                     Achievements.RpcCompleteAchievement(Player.PlayerId, 0, achievements[0]);
                     target.RpcProtectedMurderPlayer();
                 }
@@ -168,10 +168,10 @@ public sealed class Madonna : RoleBase, ISelfVoter
                     Vindictive = true;
                     SendRPC();
                     Logger.Info($"Player: {Player.name},Target: {target.name}　相手がラバーズなので断わられた{LoverChenge}に役職変更。", "Madonna");
-                    Utils.SendMessage(string.Format(GetString("Skill.MadoonnaMynotcollect"), UtilsName.GetPlayerColor(target, true), GetString($"{LoverChenge}")) + GetString("VoteSkillFin"), Player.PlayerId);
-                    Utils.SendMessage(string.Format(GetString("Skill.MadonnaOneLoverNo"), UtilsName.GetPlayerColor(Player, true)), target.PlayerId);
+                    Utils.SendMessage(string.Format(GetString("Skill.MadoonnaMynotcollect"), UtilsName.GetPlayerColorAndText(target, true), GetString($"{LoverChenge}")) + GetString("VoteSkillFin"), Player.PlayerId);
+                    Utils.SendMessage(string.Format(GetString("Skill.MadonnaOneLoverNo"), UtilsName.GetPlayerColorAndText(Player, true)), target.PlayerId);
 
-                    UtilsGameLog.AddGameLog($"Madonna", string.Format(GetString("Log.MadoonaFa"), UtilsName.GetPlayerColor(Player, true), UtilsName.GetPlayerColor(target, true)));
+                    UtilsGameLog.AddGameLog($"Madonna", string.Format(GetString("Log.MadoonaFa"), UtilsName.GetPlayerColorAndText(Player, true), UtilsName.GetPlayerColorAndText(target, true)));
                     target.RpcProtectedMurderPlayer();
                 }
     }
@@ -211,7 +211,7 @@ public sealed class Madonna : RoleBase, ISelfVoter
                 MyState.SetDead();
                 MyState.DeathReason = CustomDeathReason.Suicide;
                 ReportDeadBodyPatch.IgnoreBodyids[Player.PlayerId] = false;
-                UtilsGameLog.AddGameLog($"Madonna", string.Format(GetString("log.AM"), UtilsName.GetPlayerColor(PlayerCatch.GetPlayerById(Player.PlayerId))));
+                UtilsGameLog.AddGameLog($"Madonna", string.Format(GetString("log.AM"), UtilsName.GetPlayerColorAndText(PlayerCatch.GetPlayerById(Player.PlayerId))));
                 Logger.Info($"{Player.GetNameWithRole().RemoveHtmlTags()}は指定ターン経過したため自殺。", "Madonna");
             }
     }

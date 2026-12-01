@@ -562,7 +562,13 @@ public abstract class RoleBase : IDisposable
     /// </summary>
     /// <returns></returns>
     public virtual bool CallJudgeVote(PlayerControl voter, PlayerControl votefor, ref byte ExilePlayerid) => true;
-
+    /// <summary>
+    /// チャットが送られたときに呼ばれる関数
+    /// </summary>
+    /// <param name="sender">送信者</param>
+    /// <param name="message">メッセージ</param>
+    /// <returns>チャットを表示するか</returns>
+    public virtual bool OnSendChat(PlayerControl sender, string message) => true;
     /// <summary>
     /// 追加で役職を持っているのか。<br/>
     /// /mなどで表示されるようになる

@@ -161,7 +161,7 @@ public sealed class AmateurTeller : RoleBase, ISelfVoter
         UseTarget = target.PlayerId;
         TargetArrow.Add(target.PlayerId, Player.PlayerId);
         SendRPC();
-        Utils.SendMessage(UtilsName.GetPlayerColor(target.PlayerId) + GetString("AmatruertellerTellMeg"), Player.PlayerId);
+        Utils.SendMessage(UtilsName.GetPlayerColorAndText(target.PlayerId) + GetString("AmatruertellerTellMeg"), Player.PlayerId);
     }
     public override CustomRoles Misidentify() => Awakened ? CustomRoles.NotAssigned : CustomRoles.Crewmate;
     public override bool OnCompleteTask(uint taskid)

@@ -256,7 +256,7 @@ public sealed class JackalDoll : RoleBase
                     }, 3, "JackalDoolFollowSuicide", true);
                     break;
                 case Diemode.ChangeRole:
-                    UtilsGameLog.AddGameLog($"JackalDool", UtilsName.GetPlayerColor(Jd) + ":  " + string.Format(GetString("Executioner.ch"), Utils.ColorString(UtilsRoleText.GetRoleColor(CustomRoles.Jackal), GetString("Jackal")), Translator.GetRoleString($"{ChangeRoles[OptionChangeRole.GetValue()]}").Color(UtilsRoleText.GetRoleColor(ChangeRoles[OptionChangeRole.GetValue()]))));
+                    UtilsGameLog.AddGameLog($"JackalDool", UtilsName.GetPlayerColorAndText(Jd) + ":  " + string.Format(GetString("Executioner.ch"), Utils.ColorString(UtilsRoleText.GetRoleColor(CustomRoles.Jackal), GetString("Jackal")), Translator.GetRoleString($"{ChangeRoles[OptionChangeRole.GetValue()]}").Color(UtilsRoleText.GetRoleColor(ChangeRoles[OptionChangeRole.GetValue()]))));
                     if (!Utils.RoleSendList.Contains(Player.PlayerId)) Utils.RoleSendList.Add(Player.PlayerId);
                     Jd.RpcSetCustomRole(ChangeRoles[OptionChangeRole.GetValue()], log: null);
                     UtilsNotifyRoles.NotifyRoles();

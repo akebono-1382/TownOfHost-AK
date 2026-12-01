@@ -130,7 +130,7 @@ namespace TownOfHost.Roles.Crewmate
                 if (Log.Count != 0)
                     foreach (var log in Log.Values)
                     {
-                        Send += string.Format(GetString("NiceLoggerAbility"), UtilsName.GetPlayerColor(log), SetRoom);
+                        Send += string.Format(GetString("NiceLoggerAbility"), UtilsName.GetPlayerColorAndText(log), SetRoom);
                     }
                 else Send += string.Format(GetString("NiceLoggerAbility2"), SetRoom);
 

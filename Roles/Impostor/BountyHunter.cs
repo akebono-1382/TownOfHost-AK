@@ -249,7 +249,7 @@ public sealed class BountyHunter : RoleBase, IImpostor
         if (!Is(seer) || !Is(seen)) return "";
 
         var target = GetTarget();
-        return target != null ? $"{(isForHud ? GetString("BountyCurrentTarget") : "Target")}:{UtilsName.GetPlayerColor(target.PlayerId)}" : "";
+        return target != null ? $"{(isForHud ? GetString("BountyCurrentTarget") : "Target")}:{UtilsName.GetPlayerColorAndText(target.PlayerId)}" : "";
     }
     public override string GetSuffix(PlayerControl seer, PlayerControl seen = null, bool isForMeeting = false)
     {

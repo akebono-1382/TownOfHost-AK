@@ -177,7 +177,7 @@ public sealed class UnFortuner : RoleBase, IImpostor, IUsePhantomButton
         void AssignAmanojaku(PlayerControl player)
         {
             Amanojaku.Add(player.PlayerId);
-            UtilsGameLog.AddGameLog($"Amanojaku", string.Format(GetString("Log.Amanojaku"), UtilsName.GetPlayerColor(player)));
+            UtilsGameLog.AddGameLog($"Amanojaku", string.Format(GetString("Log.Amanojaku"), UtilsName.GetPlayerColorAndText(player)));
             UtilsGameLog.LastLogRole[player.PlayerId] = Utils.ColorString(UtilsRoleText.GetRoleColor(CustomRoles.Amanojaku), GetString("Amanojaku") + GetString($"{player.GetCustomRole()}"));
             if (Faction.OptionRole.TryGetValue(CustomRoles.Amanojaku, out var option) && PlayerCatch.AllPlayerControls.Any(pc => pc.Is(CustomRoles.Faction)))
             {

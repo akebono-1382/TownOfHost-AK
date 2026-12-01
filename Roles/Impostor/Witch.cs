@@ -182,7 +182,7 @@ namespace TownOfHost.Roles.Impostor
             {
                 if (pc == byte.MaxValue) continue;
                 if (targetids.Contains(pc)) continue;
-                Message += (targetids.Count == 0 ? "" : ",") + $"{UtilsName.GetPlayerColor(pc)}";
+                Message += (targetids.Count == 0 ? "" : ",") + $"{UtilsName.GetPlayerColorAndText(pc)}";
                 targetids.Add(pc);
             }
             return Message + GetString("Skill.WitchO");

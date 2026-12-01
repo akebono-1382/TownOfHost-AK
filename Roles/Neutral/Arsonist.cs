@@ -188,7 +188,7 @@ public sealed class Arsonist : RoleBase, IKiller, IUsePhantomButton
                     Player.SetKillCooldown();
                     TargetInfo = null;//塗が完了したのでTupleから削除
                     IsDoused[ar_target.PlayerId] = true;//塗り完了
-                    UtilsGameLog.AddGameLog("Arsonist", string.Format(GetString("ArsonistLogInfo"), ar_target.GetPlayerColor()));
+                    UtilsGameLog.AddGameLog("Arsonist", string.Format(GetString("ArsonistLogInfo"), ar_target.GetPlayerColorAndText()));
                     SendRPC(RPC_type.SetDousedPlayer, ar_target.PlayerId, true);
                     UtilsNotifyRoles.NotifyRoles();//名前変更
                     SendRPC(RPC_type.SetCurrentDousingTarget);

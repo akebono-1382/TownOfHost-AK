@@ -444,7 +444,7 @@ public class MeetingVoteManager
         if (num < 15 && player != null)
         {
             if (color)
-                name = UtilsName.GetPlayerColor(player);
+                name = UtilsName.GetPlayerColorAndText(player);
             else
             {
                 name = player?.GetNameWithRole().RemoveHtmlTags();

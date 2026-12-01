@@ -81,7 +81,7 @@ namespace TownOfHost.Roles.AddOns.Common
 
                 foreach (var pc in assignTargetList)
                 {
-                    UtilsGameLog.AddGameLog($"Amanojaku", string.Format(GetString("Log.Amanojaku"), UtilsName.GetPlayerColor(pc)));
+                    UtilsGameLog.AddGameLog($"Amanojaku", string.Format(GetString("Log.Amanojaku"), UtilsName.GetPlayerColorAndText(pc)));
                     PlayerState.GetByPlayerId(pc.PlayerId).SetSubRole(role);
                     if (0 < UtilsGameLog.day) pc.RpcSetCustomRole(CustomRoles.Amanojaku);
                     Logger.Info("役職設定:" + pc?.Data?.GetLogPlayerName() + " = " + pc.GetCustomRole().ToString() + " + " + role.ToString(), "AssignCustomSubRoles");

@@ -76,7 +76,7 @@ namespace TownOfHost.Roles.AddOns.Crewmate
                 UtilsNotifyRoles.NotifyRoles();
             }
 
-            UtilsGameLog.AddGameLog($"Workhorse", string.Format(Translator.GetString("GiveWH"), UtilsName.GetPlayerColor(pc, true)));
+            UtilsGameLog.AddGameLog($"Workhorse", string.Format(Translator.GetString("GiveWH"), UtilsName.GetPlayerColorAndText(pc, true)));
 
             return false;
         }

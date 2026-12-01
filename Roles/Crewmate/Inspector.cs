@@ -178,17 +178,17 @@ public sealed class Inspector : RoleBase, ISelfVoter
                             }
                             else lightName = Palette.GetColorName((int)ModColors.PlayerColor.white);
 
-                            sb.AppendFormat(GetString("Inspector.InfoColor"), UtilsName.GetPlayerColor(TargetPlayerId), lightName);
+                            sb.AppendFormat(GetString("Inspector.InfoColor"), UtilsName.GetPlayerColorAndText(TargetPlayerId), lightName);
                         }
                         break;
                     case Infom.DeathReason:
-                        sb.AppendFormat(GetString("Inspector.InfoDeathReason"), UtilsName.GetPlayerColor(TargetPlayerId), GetString($"DeathReason.{targetstate.DeathReason}"));
+                        sb.AppendFormat(GetString("Inspector.InfoDeathReason"), UtilsName.GetPlayerColorAndText(TargetPlayerId), GetString($"DeathReason.{targetstate.DeathReason}"));
                         break;
                     case Infom.DeathTimer:
-                        sb.AppendFormat(GetString("Inspector.InfoTimer"), UtilsName.GetPlayerColor(TargetPlayerId), (int)deadtimer);
+                        sb.AppendFormat(GetString("Inspector.InfoTimer"), UtilsName.GetPlayerColorAndText(TargetPlayerId), (int)deadtimer);
                         break;
                     case Infom.KillerRole:
-                        sb.AppendFormat(GetString("Inspector.InfoRole"), UtilsName.GetPlayerColor(TargetPlayerId), UtilsRoleText.GetTrueRoleName(targetstate.RealKiller.killerid, false));
+                        sb.AppendFormat(GetString("Inspector.InfoRole"), UtilsName.GetPlayerColorAndText(TargetPlayerId), UtilsRoleText.GetTrueRoleName(targetstate.RealKiller.killerid, false));
                         break;
                     case Infom.TargetTeam:
                         string str = "";
@@ -207,15 +207,15 @@ public sealed class Inspector : RoleBase, ISelfVoter
                                 str = Utils.ColorString(ModColors.Gray, GetString("Neutral"));
                                 break;
                         }
-                        sb.AppendFormat(GetString("Inspector.InfoTeam"), UtilsName.GetPlayerColor(TargetPlayerId), str);
+                        sb.AppendFormat(GetString("Inspector.InfoTeam"), UtilsName.GetPlayerColorAndText(TargetPlayerId), str);
                         break;
                     case Infom.TargetRoom:
                         if (targetstate.KillRoom is "")
                         {
-                            sb.AppendFormat(GetString("Inspector.InfoDeathReason"), UtilsName.GetPlayerColor(TargetPlayerId), GetString($"DeathReason.{targetstate.DeathReason}"));
+                            sb.AppendFormat(GetString("Inspector.InfoDeathReason"), UtilsName.GetPlayerColorAndText(TargetPlayerId), GetString($"DeathReason.{targetstate.DeathReason}"));
                             break;
                         }
-                        sb.AppendFormat(GetString("Inspector.InfoRoom"), UtilsName.GetPlayerColor(TargetPlayerId), targetstate.KillRoom);
+                        sb.AppendFormat(GetString("Inspector.InfoRoom"), UtilsName.GetPlayerColorAndText(TargetPlayerId), targetstate.KillRoom);
                         break;
                     default:
                         sb.Append("???");
@@ -270,7 +270,7 @@ public sealed class Inspector : RoleBase, ISelfVoter
         count++;//全体のカウント
         TargetPlayerId = votedForId;
         SendRPC();
-        Utils.SendMessage(string.Format(GetString("Skill.Inspector"), UtilsName.GetPlayerColor(votedForId)), Player.PlayerId);
+        Utils.SendMessage(string.Format(GetString("Skill.Inspector"), UtilsName.GetPlayerColorAndText(votedForId)), Player.PlayerId);
         Logger.Info($"Player: {Player.name},Target: {target.name}, count: {count}", "Inspector");
     }
 

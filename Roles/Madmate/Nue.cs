@@ -134,18 +134,18 @@ public sealed class Nue : RoleBase, ISelfVoter, IKiller
         var roomName = target.GetShipRoomName();
         target.GetPlayerState().KillRoom = roomName;
 
-        UtilsGameLog.AddGameLog($"Nue", $"{UtilsName.GetPlayerColor(target, true)}(<b>{UtilsRoleText.GetTrueRoleName(target.PlayerId, false)}</b>) [{Utils.GetVitalText(target.PlayerId, true)}]");
-        UtilsGameLog.AddGameLogsub($"\n\t⇐ {UtilsName.GetPlayerColor(Player, true)}(<b>{UtilsRoleText.GetTrueRoleName(Player.PlayerId, false)}</b>)");
+        UtilsGameLog.AddGameLog($"Nue", $"{UtilsName.GetPlayerColorAndText(target, true)}(<b>{UtilsRoleText.GetTrueRoleName(target.PlayerId, false)}</b>) [{Utils.GetVitalText(target.PlayerId, true)}]");
+        UtilsGameLog.AddGameLogsub($"\n\t⇐ {UtilsName.GetPlayerColorAndText(Player, true)}(<b>{UtilsRoleText.GetTrueRoleName(Player.PlayerId, false)}</b>)");
 
         if (Options.ExHideChatCommand.GetBool() && !Utils.IsRestriction())
         {
             ChatManager.OnDisconnectOrDeadPlayer(target.PlayerId);
         }
         Logger.Info($"{Player.GetNameWithRole().RemoveHtmlTags()}が({target.GetNameWithRole().RemoveHtmlTags()}を推測 {(target.PlayerId == Player.PlayerId ? "失敗" : "成功")}", "Nue");
-        Utils.SendMessage(UtilsName.GetPlayerColor(target, true) + GetString("Meetingkill"), title: GetString("MSKillTitle"));
+        Utils.SendMessage(UtilsName.GetPlayerColorAndText(target, true) + GetString("Meetingkill"), title: GetString("MSKillTitle"));
         foreach (var go in PlayerCatch.AllPlayerControls.Where(pc => pc != null && !pc.IsAlive()))
         {
-            Utils.SendMessage(string.Format(GetString("NunGuess" + (targetId == Player.PlayerId ? "Fall" : "")), UtilsName.GetPlayerColor(Player, true), UtilsName.GetPlayerColor(target, true)), go.PlayerId, GetString("RMSKillTitle"));
+            Utils.SendMessage(string.Format(GetString("NunGuess" + (targetId == Player.PlayerId ? "Fall" : "")), UtilsName.GetPlayerColorAndText(Player, true), UtilsName.GetPlayerColorAndText(target, true)), go.PlayerId, GetString("RMSKillTitle"));
         }
 
         MeetingVoteManager.ResetVoteManager(target.PlayerId);

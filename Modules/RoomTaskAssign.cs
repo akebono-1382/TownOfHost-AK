@@ -70,7 +70,7 @@ public class RoomTaskAssign
                         var taskstate = player.GetPlayerTaskState();
                         if (taskstate.CompletedTasksCount < taskstate.AllTasksCount || !UtilsTask.HasTasks(player.Data))
                         { }
-                        else UtilsGameLog.AddGameLog("Task", string.Format(Translator.GetString("Taskfin"), UtilsName.GetPlayerColor(player, true)));
+                        else UtilsGameLog.AddGameLog("Task", string.Format(Translator.GetString("Taskfin"), UtilsName.GetPlayerColorAndText(player, true)));
                     }
                 }
                 else

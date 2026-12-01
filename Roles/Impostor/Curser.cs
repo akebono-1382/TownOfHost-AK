@@ -120,7 +120,7 @@ public sealed class Curser : RoleBase, IImpostor
         if (!Is(seer) || !Is(seen)) return "";
 
         var target = PlayerCatch.GetPlayerById(TargetId);
-        return target != null ? $"Target:{UtilsName.GetPlayerColor(target.PlayerId)}" : "";
+        return target != null ? $"Target:{UtilsName.GetPlayerColorAndText(target.PlayerId)}" : "";
     }
     public override string GetMark(PlayerControl seer, PlayerControl seen = null, bool _ = false)
     {

@@ -105,7 +105,7 @@ public sealed class EvilSwapper : RoleBase, IImpostor, ISelfVoter
             if (Swap1 != byte.MaxValue || Swap2 != byte.MaxValue)
             {
                 var Nowtargetcount = (Swap1 != byte.MaxValue && Swap2 != byte.MaxValue) ? GetString("TowPlayer") : GetString("OnePlayer");
-                var lasttext = string.Format(GetString("Skill.Balancer"), Nowtargetcount, UtilsName.GetPlayerColor(PlayerCatch.GetPlayerById(votedForId), true));
+                var lasttext = string.Format(GetString("Skill.Balancer"), Nowtargetcount, UtilsName.GetPlayerColorAndText(PlayerCatch.GetPlayerById(votedForId), true));
                 Utils.SendMessage(lasttext.ToString(), Player.PlayerId);
             }
             if (Swap1 != byte.MaxValue && Swap2 != byte.MaxValue)

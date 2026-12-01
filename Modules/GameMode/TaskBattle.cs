@@ -63,7 +63,7 @@ class TaskBattle
                             pc.SyncSettings();
                         }
                         UtilsNotifyRoles.NotifyRoles();
-                        UtilsGameLog.AddGameLog("TaskBattle", string.Format(Translator.GetString("TB"), UtilsName.GetPlayerColor(pc, true), taskState.CompletedTasksCount + "/" + taskState.AllTasksCount + $" ({HudManagerPatch.GetTaskBattleTimerNonRta().Replace(" : ", "：").RemoveSizeTags()})"));
+                        UtilsGameLog.AddGameLog("TaskBattle", string.Format(Translator.GetString("TB"), UtilsName.GetPlayerColorAndText(pc, true), taskState.CompletedTasksCount + "/" + taskState.AllTasksCount + $" ({HudManagerPatch.GetTaskBattleTimerNonRta().Replace(" : ", "：").RemoveSizeTags()})"));
                         return false;
                     }
                 }
@@ -95,7 +95,7 @@ class TaskBattle
         }
 
         UtilsNotifyRoles.NotifyRoles();
-        UtilsGameLog.AddGameLog("TaskBattle", string.Format(Translator.GetString("TB"), UtilsName.GetPlayerColor(pc, true), taskState.CompletedTasksCount + "/" + taskState.AllTasksCount + $" ({HudManagerPatch.GetTaskBattleTimerNonRta().Replace(" : ", "：").RemoveSizeTags()})"));
+        UtilsGameLog.AddGameLog("TaskBattle", string.Format(Translator.GetString("TB"), UtilsName.GetPlayerColorAndText(pc, true), taskState.CompletedTasksCount + "/" + taskState.AllTasksCount + $" ({HudManagerPatch.GetTaskBattleTimerNonRta().Replace(" : ", "：").RemoveSizeTags()})"));
         return true;
     }
 

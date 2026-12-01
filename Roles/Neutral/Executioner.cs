@@ -174,7 +174,7 @@ public sealed class Executioner : RoleBase, IAdditionalWinner
     public void ChangeRole()
     {
         if (!Utils.RoleSendList.Contains(Player.PlayerId)) Utils.RoleSendList.Add(Player.PlayerId);
-        UtilsGameLog.AddGameLog($"Executioner", UtilsName.GetPlayerColor(Player) + ":  " + string.Format(GetString("Executioner.ch"), UtilsName.GetPlayerColor(TargetId, true), GetString($"{ChangeRolesAfterTargetKilled}").Color(UtilsRoleText.GetRoleColor(ChangeRolesAfterTargetKilled))));
+        UtilsGameLog.AddGameLog($"Executioner", UtilsName.GetPlayerColorAndText(Player) + ":  " + string.Format(GetString("Executioner.ch"), UtilsName.GetPlayerColorAndText(TargetId, true), GetString($"{ChangeRolesAfterTargetKilled}").Color(UtilsRoleText.GetRoleColor(ChangeRolesAfterTargetKilled))));
         Player.RpcSetCustomRole(ChangeRolesAfterTargetKilled, true);
         UtilsNotifyRoles.NotifyRoles(SpecifySeer: Player);
     }

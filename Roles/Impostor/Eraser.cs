@@ -142,7 +142,7 @@ public sealed class Eraser : RoleBase, IImpostor, IUsePhantomButton
             //ニュートラルでニュートラル消せないなら
             if (role.IsNeutral() && !CanDelNeu) continue;
 
-            UtilsGameLog.AddGameLog("Eraser", string.Format(GetString("EraserMeg"), UtilsName.GetPlayerColor(Player), UtilsName.GetPlayerColor(player)));
+            UtilsGameLog.AddGameLog("Eraser", string.Format(GetString("EraserMeg"), UtilsName.GetPlayerColorAndText(Player), UtilsName.GetPlayerColorAndText(player)));
             Logger.Info($"{Player?.Data?.GetLogPlayerName()} => {player?.Data?.GetLogPlayerName()}をのロールをクルーに", "Eraser");
 
             //ホストのみ実行

@@ -102,7 +102,7 @@ public sealed class MadReduced : RoleBase, IKillFlashSeeable, IDeathReasonSeeabl
         if (Skill)
         {
             var T = PlayerCatch.GetPlayerById(forvote);
-            Voteresult += string.Format(GetString("Skill.MadReduced"), UtilsName.GetPlayerColor(T, true), $"<b> {Vote}</b>");
+            Voteresult += string.Format(GetString("Skill.MadReduced"), UtilsName.GetPlayerColorAndText(T, true), $"<b> {Vote}</b>");
         }
     }
 }

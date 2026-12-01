@@ -61,7 +61,7 @@ public sealed class Dictator : RoleBase, ISelfVoter
                     PlayerCatch.GetPlayerById(votedForId).SetRealKiller(Player);
                     MeetingVoteManager.Instance.ClearAndExile(Player.PlayerId, votedForId);
                     CheckAchievement(votedForId);
-                    UtilsGameLog.AddGameLog($"Dictator", string.Format(GetString("Dictator.log"), UtilsName.GetPlayerColor(Player)));
+                    UtilsGameLog.AddGameLog($"Dictator", string.Format(GetString("Dictator.log"), UtilsName.GetPlayerColorAndText(Player)));
                 }
                 SetMode(Player, status is VoteStatus.Self);
                 return status is VoteStatus.Vote;
@@ -94,7 +94,7 @@ public sealed class Dictator : RoleBase, ISelfVoter
             MeetingHudPatch.TryAddAfterMeetingDeathPlayers(CustomDeathReason.Suicide, Player.PlayerId);
             PlayerCatch.GetPlayerById(sourceVotedForId).SetRealKiller(Player);
             MeetingVoteManager.Instance.ClearAndExile(Player.PlayerId, sourceVotedForId);
-            UtilsGameLog.AddGameLog($"Dictator", string.Format(GetString("Dictator.log"), UtilsName.GetPlayerColor(Player)));
+            UtilsGameLog.AddGameLog($"Dictator", string.Format(GetString("Dictator.log"), UtilsName.GetPlayerColorAndText(Player)));
         }
         return (votedForId, numVotes, false);
     }

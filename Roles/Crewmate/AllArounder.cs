@@ -130,7 +130,7 @@ public sealed class AllArounder : RoleBase, ISystemTypeUpdateHook, IKillFlashSee
             MeetingHudPatch.TryAddAfterMeetingDeathPlayers(CustomDeathReason.Suicide, Player.PlayerId);
             PlayerCatch.GetPlayerById(sourceVotedForId).SetRealKiller(Player);
             MeetingVoteManager.Instance.ClearAndExile(Player.PlayerId, sourceVotedForId);
-            UtilsGameLog.AddGameLog($"Dictator", string.Format(GetString("Dictator.log"), UtilsName.GetPlayerColor(Player)));
+            UtilsGameLog.AddGameLog($"Dictator", string.Format(GetString("Dictator.log"), UtilsName.GetPlayerColorAndText(Player)));
             return (votedForId, numVotes, false);
         }
         return baseVote;
@@ -270,18 +270,18 @@ public sealed class AllArounder : RoleBase, ISystemTypeUpdateHook, IKillFlashSee
             state.DeathReason = CustomDeathReason.Kill;
             state.SetDead();
 
-            UtilsGameLog.AddGameLog($"MeetingSheriff", $"{UtilsName.GetPlayerColor(target, true)}(<b>{UtilsRoleText.GetTrueRoleName(target.PlayerId, false)}</b>) [{Utils.GetVitalText(target.PlayerId, true)}]");
-            UtilsGameLog.AddGameLogsub($"\n\t⇐ {UtilsName.GetPlayerColor(Player, true)}(<b>{UtilsRoleText.GetTrueRoleName(Player.PlayerId, false)}</b>)");
+            UtilsGameLog.AddGameLog($"MeetingSheriff", $"{UtilsName.GetPlayerColorAndText(target, true)}(<b>{UtilsRoleText.GetTrueRoleName(target.PlayerId, false)}</b>) [{Utils.GetVitalText(target.PlayerId, true)}]");
+            UtilsGameLog.AddGameLogsub($"\n\t⇐ {UtilsName.GetPlayerColorAndText(Player, true)}(<b>{UtilsRoleText.GetTrueRoleName(Player.PlayerId, false)}</b>)");
 
             if (Options.ExHideChatCommand.GetBool())
             {
                 ChatManager.OnDisconnectOrDeadPlayer(target.PlayerId);
             }
             Logger.Info($"{Player.GetNameWithRole().RemoveHtmlTags()}がシェリフ成功({target.GetNameWithRole().RemoveHtmlTags()}) 残り{OptionSheriffShotLimit.GetInt() - NowCount}", "AllArounder");
-            Utils.SendMessage(UtilsName.GetPlayerColor(target, true) + GetString("Meetingkill"), title: GetString("MSKillTitle"));
+            Utils.SendMessage(UtilsName.GetPlayerColorAndText(target, true) + GetString("Meetingkill"), title: GetString("MSKillTitle"));
             foreach (var go in PlayerCatch.AllPlayerControls.Where(pc => pc != null && !pc.IsAlive()))
             {
-                Utils.SendMessage(string.Format(GetString("MMeetingKill"), UtilsName.GetPlayerColor(Player, true), UtilsName.GetPlayerColor(target, true)), go.PlayerId, GetString("RMSKillTitle"));
+                Utils.SendMessage(string.Format(GetString("MMeetingKill"), UtilsName.GetPlayerColorAndText(Player, true), UtilsName.GetPlayerColorAndText(target, true)), go.PlayerId, GetString("RMSKillTitle"));
             }
 
             MeetingVoteManager.ResetVoteManager(target.PlayerId);
@@ -295,18 +295,18 @@ public sealed class AllArounder : RoleBase, ISystemTypeUpdateHook, IKillFlashSee
                             (target.Is(CustomRoles.AlienHijack) && Alien.TairoDeathReason ? CustomDeathReason.Counter : CustomDeathReason.Misfire));
         MyState.SetDead();
 
-        UtilsGameLog.AddGameLog($"MeetingSheriff", $"{UtilsName.GetPlayerColor(Player, true)}(<b>{UtilsRoleText.GetTrueRoleName(Player.PlayerId, false)}</b>) [{Utils.GetVitalText(Player.PlayerId, true)}]");
-        UtilsGameLog.AddGameLogsub($"\n\t┗ {GetString("Skillplayer")}{UtilsName.GetPlayerColor(target, true)}(<b>{UtilsRoleText.GetTrueRoleName(target.PlayerId, false)}</b>)");
+        UtilsGameLog.AddGameLog($"MeetingSheriff", $"{UtilsName.GetPlayerColorAndText(Player, true)}(<b>{UtilsRoleText.GetTrueRoleName(Player.PlayerId, false)}</b>) [{Utils.GetVitalText(Player.PlayerId, true)}]");
+        UtilsGameLog.AddGameLogsub($"\n\t┗ {GetString("Skillplayer")}{UtilsName.GetPlayerColorAndText(target, true)}(<b>{UtilsRoleText.GetTrueRoleName(target.PlayerId, false)}</b>)");
 
         if (Options.ExHideChatCommand.GetBool())
         {
             ChatManager.OnDisconnectOrDeadPlayer(Player.PlayerId);
         }
         Logger.Info($"{Player.GetNameWithRole().RemoveHtmlTags()}がシェリフ失敗({target.GetNameWithRole().RemoveHtmlTags()}) 残り{OptionSheriffShotLimit.GetInt() - NowCount}", "AllArounder");
-        Utils.SendMessage(UtilsName.GetPlayerColor(Player, true) + GetString("Meetingkill"), title: GetString("MSKillTitle"));
+        Utils.SendMessage(UtilsName.GetPlayerColorAndText(Player, true) + GetString("Meetingkill"), title: GetString("MSKillTitle"));
         foreach (var go in PlayerCatch.AllPlayerControls.Where(pc => pc != null && !pc.IsAlive()))
         {
-            Utils.SendMessage(string.Format(GetString("MMeetingKillfall"), UtilsName.GetPlayerColor(Player, true), UtilsName.GetPlayerColor(target, true)), go.PlayerId, GetString("RMSKillTitle"));
+            Utils.SendMessage(string.Format(GetString("MMeetingKillfall"), UtilsName.GetPlayerColorAndText(Player, true), UtilsName.GetPlayerColorAndText(target, true)), go.PlayerId, GetString("RMSKillTitle"));
         }
 
         MeetingVoteManager.ResetVoteManager(Player.PlayerId);

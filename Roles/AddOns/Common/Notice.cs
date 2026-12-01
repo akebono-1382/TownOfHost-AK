@@ -41,7 +41,7 @@ namespace TownOfHost.Roles.AddOns.Common
             var revealTeam = OptionTellTeam.GetBool();
             var sendToAll = OptionTellEveryone.GetBool();
             var subject = revealTeam ? GetTeamText(deadPlayer) : UtilsRoleText.GetRoleColorAndtext(deadPlayer.GetCustomRole());
-            var message = string.Format(GetString(revealTeam ? "NoticeRevealTeamMessage" : "NoticeRevealRoleMessage"), UtilsName.GetPlayerColor(deadPlayer.PlayerId, true), subject);
+            var message = string.Format(GetString(revealTeam ? "NoticeRevealTeamMessage" : "NoticeRevealRoleMessage"), UtilsName.GetPlayerColorAndText(deadPlayer.PlayerId, true), subject);
             var title = Utils.ColorString(RoleColor, GetString("Notice"));
 
             if (sendToAll)

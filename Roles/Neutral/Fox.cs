@@ -146,7 +146,7 @@ public sealed class Fox : RoleBase, ISystemTypeUpdateHook, IRoomTasker
             {
                 MyState.DeathReason = CustomDeathReason.Spell;
                 Player.RpcExileV3();
-                UtilsGameLog.AddGameLog($"Fox", $"{UtilsName.GetPlayerColor(Player, true)}(<b>{UtilsRoleText.GetTrueRoleName(Player.PlayerId, false)}</b>) [{Utils.GetVitalText(Player.PlayerId, true)}]");
+                UtilsGameLog.AddGameLog($"Fox", $"{UtilsName.GetPlayerColorAndText(Player, true)}(<b>{UtilsRoleText.GetTrueRoleName(Player.PlayerId, false)}</b>) [{Utils.GetVitalText(Player.PlayerId, true)}]");
             }
         }
     }
@@ -402,8 +402,8 @@ public sealed class Fox : RoleBase, ISystemTypeUpdateHook, IRoomTasker
             if ((PlayerCatch.AllPlayerControls.Any(pc => pc.Is(CustomRoles.Guesser)) || CustomRolesHelper.CheckGuesser()) && !Options.ExHideChatCommand.GetBool())
                 ChatManager.SendPreviousMessagesToAll();
 
-            UtilsGameLog.AddGameLog($"Fox", $"{UtilsName.GetPlayerColor(Player, true)}(<b>{UtilsRoleText.GetTrueRoleName(Player.PlayerId, false)}</b>) [{Utils.GetVitalText(Player.PlayerId, true)}]");
-            UtilsGameLog.AddGameLogsub($"\n\t┗ {GetString("Skillplayer")}{UtilsName.GetPlayerColor(player, true)}(<b>{UtilsRoleText.GetTrueRoleName(player.PlayerId, false)}</b>)");
+            UtilsGameLog.AddGameLog($"Fox", $"{UtilsName.GetPlayerColorAndText(Player, true)}(<b>{UtilsRoleText.GetTrueRoleName(Player.PlayerId, false)}</b>) [{Utils.GetVitalText(Player.PlayerId, true)}]");
+            UtilsGameLog.AddGameLogsub($"\n\t┗ {GetString("Skillplayer")}{UtilsName.GetPlayerColorAndText(player, true)}(<b>{UtilsRoleText.GetTrueRoleName(player.PlayerId, false)}</b>)");
 
             /*何この処理。
             var meetingHud = MeetingHud.Instance;
@@ -419,10 +419,10 @@ public sealed class Fox : RoleBase, ISystemTypeUpdateHook, IRoomTasker
                 GameDataSerializePatch.SerializeMessageCount--;
             }*/
 
-            Utils.SendMessage(UtilsName.GetPlayerColor(Player, true) + GetString("Meetingkill"), title: GetString("MSKillTitle"));
+            Utils.SendMessage(UtilsName.GetPlayerColorAndText(Player, true) + GetString("Meetingkill"), title: GetString("MSKillTitle"));
             foreach (var go in PlayerCatch.AllPlayerControls.Where(pc => pc != null && !pc.IsAlive()))
             {
-                Utils.SendMessage(string.Format(GetString("FoxTelldie"), UtilsName.GetPlayerColor(Player, true)), go.PlayerId, GetString("RMSKillTitle"));
+                Utils.SendMessage(string.Format(GetString("FoxTelldie"), UtilsName.GetPlayerColorAndText(Player, true)), go.PlayerId, GetString("RMSKillTitle"));
             }
             MeetingVoteManager.ResetVoteManager(Player.PlayerId);
             Player.RpcMeetingKill(Player);

@@ -69,7 +69,7 @@ namespace TownOfHost.Modules.ChatManager
                 _ = new LateTask(() => player.RpcMurderPlayer(player), 0.2f, "");
                 _ = new LateTask(() =>
                 {
-                    Utils.SendMessage(Utils.GetPlayerColor(player.PlayerId, true) + "は余計なことを言ったから消えちゃった...");
+                    Utils.SendMessage(Utils.GetPlayerColorAndText(player.PlayerId, true) + "は余計なことを言ったから消えちゃった...");
                     player.RpcSnapToForced(pos);
 
                     var meetingHud = MeetingHud.Instance;

@@ -398,7 +398,7 @@ public sealed class Missioneer : RoleBase, IKiller, ISelfVoter, IAdditionalWinne
         Logger.Info($"ComplateMisson:{NowPoint + getpoint} ({NowPoint} + {getpoint}) / {NowMission}", "Missioneer");
         NowPoint += getpoint;
 
-        UtilsGameLog.AddGameLog("Missioneer", string.Format(GetString("MissioneerAddpoint"), getpoint, NowPoint, Player.Data.GetPlayerColor()));
+        UtilsGameLog.AddGameLog("Missioneer", string.Format(GetString("MissioneerAddpoint"), getpoint, NowPoint, Player.Data.GetPlayerColorAndText()));
         //勝利条件チェック
         if (WinAssignmentpoint <= NowPoint && WinAssignmentpoint is not 0)//単独
         {
@@ -454,7 +454,7 @@ public sealed class Missioneer : RoleBase, IKiller, ISelfVoter, IAdditionalWinne
             var add = "";
             if (NowMission is MissionList.KillPlayer or MissionList.SeePlayer)
             {
-                add = $"\nTarget:{target.GetPlayerControl()?.GetPlayerColor() ?? "???"}";
+                add = $"\nTarget:{target.GetPlayerControl()?.GetPlayerColorAndText() ?? "???"}";
             }
             if (NowMission is MissionList.GoRoom or MissionList.KillRoom)
             {

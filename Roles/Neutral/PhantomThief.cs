@@ -161,7 +161,7 @@ public sealed class PhantomThief : RoleBase, IKiller, IKillFlashSeeable, IRoomTa
                 }
                 else return isForHud ? notage.RemoveSizeTags() : notage;
 
-            var hehhehhe = "<size=60%>" + UtilsName.GetPlayerColor(targetId) + GetString("PhantomThiefwoitadakuze") + "</size>";
+            var hehhehhe = "<size=60%>" + UtilsName.GetPlayerColorAndText(targetId) + GetString("PhantomThiefwoitadakuze") + "</size>";
             if (isForMeeting is false) hehhehhe += "\n" + (seer.GetRoleClass() as IRoomTasker)?.GetLowerText(seer, RoleInfo.RoleColorCode) ?? "";
 
             return isForHud ? hehhehhe.RemoveSizeTags() : hehhehhe;
@@ -205,7 +205,7 @@ public sealed class PhantomThief : RoleBase, IKiller, IKillFlashSeeable, IRoomTa
                 var colorid = target.Data.DefaultOutfit.ColorId;
                 var playername = Utils.ColorString(Palette.PlayerColors[colorid], $"<u>{GetString($"PhantomThiefmeg{colorid}")}</u>");
                 sendmeg = string.Format(GetString("PhantomThiefNoticePlayer0"), playername);
-                tumari = string.Format(GetString("PhantomThiefmegInfo"), UtilsName.GetPlayerColor(target.Data));
+                tumari = string.Format(GetString("PhantomThiefmegInfo"), UtilsName.GetPlayerColorAndText(target.Data));
                 break;
             case Notice.NoticeRole:
                 var role = target.GetCustomRole().GetCustomRoleTypes().ToString();
@@ -282,7 +282,7 @@ public sealed class PhantomThief : RoleBase, IKiller, IKillFlashSeeable, IRoomTa
                     Player.RpcSetCustomRole(targetrole, log: null);
                     target.RpcSetCustomRole(CustomRoles.Emptiness, log: null);
                     CustomWinnerHolder.CantWinPlayerIds.Add(targetId);
-                    UtilsGameLog.AddGameLog($"PhantomThief", string.Format(GetString("Log.PhantomThief"), UtilsName.GetPlayerColor(Player, true), UtilsName.GetPlayerColor(targetId, true)));
+                    UtilsGameLog.AddGameLog($"PhantomThief", string.Format(GetString("Log.PhantomThief"), UtilsName.GetPlayerColorAndText(Player, true), UtilsName.GetPlayerColorAndText(targetId, true)));
                 }
                 return false;
             }
@@ -292,7 +292,7 @@ public sealed class PhantomThief : RoleBase, IKiller, IKillFlashSeeable, IRoomTa
             Player.RpcSetCustomRole(targetrole, log: null);
             target.RpcSetCustomRole(CustomRoles.Emptiness, log: null);
             CustomWinnerHolder.CantWinPlayerIds.Add(targetId);
-            UtilsGameLog.AddGameLog($"PhantomThief", string.Format(GetString("Log.PhantomThief"), UtilsName.GetPlayerColor(Player, true), UtilsName.GetPlayerColor(targetId, true)));
+            UtilsGameLog.AddGameLog($"PhantomThief", string.Format(GetString("Log.PhantomThief"), UtilsName.GetPlayerColorAndText(Player, true), UtilsName.GetPlayerColorAndText(targetId, true)));
             return true;
         }
         return false;

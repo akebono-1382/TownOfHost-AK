@@ -332,8 +332,8 @@ namespace TownOfHost
                         if (Player.PlayerId == PlayerControl.LocalPlayer.PlayerId && Player.IsGhostRole())
                         {
                             Player.RpcSetRole(Player.Is(CustomRoles.SpiritGuide) ? RoleTypes.SpiritGuide : RoleTypes.GuardianAngel, true);
-                            Player.RpcResetAbilityCooldown();
                             Player.GetPlayerState().NowRoleType = Player.Is(CustomRoles.SpiritGuide) ? RoleTypes.SpiritGuide : RoleTypes.GuardianAngel;
+                            Player.RpcResetAbilityCooldown();
                         }
                     }
                 }, Main.LagTime, "Re-SetRole", true);

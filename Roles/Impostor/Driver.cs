@@ -109,7 +109,7 @@ public sealed class Driver : RoleBase, IImpostor, IKillFlashSeeable, IDeathReaso
             killer.RpcProtectedMurderPlayer(target);
             target.RpcProtectedMurderPlayer(target);
             info.GuardPower = 1;
-            UtilsGameLog.AddGameLog($"Driver", UtilsName.GetPlayerColor(Player) + ":  " + string.Format(GetString("GuardMaster.Guard"), UtilsName.GetPlayerColor(killer, true)));
+            UtilsGameLog.AddGameLog($"Driver", UtilsName.GetPlayerColorAndText(Player) + ":  " + string.Format(GetString("GuardMaster.Guard"), UtilsName.GetPlayerColorAndText(killer, true)));
             UtilsNotifyRoles.NotifyRoles();
         }
         return true;

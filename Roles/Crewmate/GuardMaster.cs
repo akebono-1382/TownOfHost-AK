@@ -73,7 +73,7 @@ public sealed class GuardMaster : RoleBase
         info.GuardPower = 1;
         Guard--;
         SendRPC();
-        UtilsGameLog.AddGameLog($"GuardMaster", UtilsName.GetPlayerColor(Player) + ":  " + string.Format(GetString("GuardMaster.Guard"), UtilsName.GetPlayerColor(killer, true)));
+        UtilsGameLog.AddGameLog($"GuardMaster", UtilsName.GetPlayerColorAndText(Player) + ":  " + string.Format(GetString("GuardMaster.Guard"), UtilsName.GetPlayerColorAndText(killer, true)));
         Logger.Info($"{target.GetNameWithRole().RemoveHtmlTags()} : ガード残り{Guard}回", "GuardMaster");
         UtilsNotifyRoles.NotifyRoles();
         if (timer < 5)

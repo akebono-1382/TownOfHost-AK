@@ -214,7 +214,7 @@ public sealed class Turncoat : RoleBase, IKiller
         if (!Player.IsAlive() || isForMeeting) return "";
 
         var targetstate = PlayerState.GetByPlayerId(targetid);
-        var targetname = UtilsName.GetPlayerColor(targetid, true);
+        var targetname = UtilsName.GetPlayerColorAndText(targetid, true);
         if (IsTargetDied)
         {
             var role = targetstate.MainRole;

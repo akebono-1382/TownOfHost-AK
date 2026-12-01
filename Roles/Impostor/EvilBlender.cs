@@ -136,7 +136,7 @@ public sealed class EvilBlender : RoleBase, IImpostor, IUsePhantomButton
         Main.SabotageActivetimer = 0;
         limittimer = 0;
         sendtimer = 0;
-        UtilsGameLog.AddGameLog($"Sabotage", string.Format(Translator.GetString("Log.Sabotage"), UtilsName.GetPlayerColor(Player, false), GetString("EvilBlender_Sabotage")));
+        UtilsGameLog.AddGameLog($"Sabotage", string.Format(Translator.GetString("Log.Sabotage"), UtilsName.GetPlayerColorAndText(Player, false), GetString("EvilBlender_Sabotage")));
 
         foreach (var player in PlayerCatch.AllPlayerControls)
         {

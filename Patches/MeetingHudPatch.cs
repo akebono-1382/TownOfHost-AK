@@ -562,8 +562,8 @@ public static class MeetingHudPatch
                         __instance.CheckForEndVoting();
                         return;
                     }
-                    Utils.SendMessage(string.Format(GetString("Message.Executed"), UtilsName.GetPlayerColor(player, true)));
-                    UtilsGameLog.AddGameLog("Executed", string.Format(GetString("Message.Executed"), UtilsName.GetPlayerColor(player, true)));
+                    Utils.SendMessage(string.Format(GetString("Message.Executed"), UtilsName.GetPlayerColorAndText(player, true)));
+                    UtilsGameLog.AddGameLog("Executed", string.Format(GetString("Message.Executed"), UtilsName.GetPlayerColorAndText(player, true)));
                     Logger.Info($"{player.GetNameWithRole().RemoveHtmlTags()}を処刑しました", "Execution");
                     player.RpcExileV3();
                     __instance.CheckForEndVoting();
@@ -665,8 +665,8 @@ public static class MeetingHudPatch
                 AddedIdList.Add(playerId);
                 if (deathReason == CustomDeathReason.Revenge)
                 {
-                    MeetingVoteManager.Voteresult += "\n<size=60%>" + UtilsName.GetPlayerColor(PlayerCatch.GetPlayerById(playerId)) + GetString("votemi");
-                    UtilsGameLog.AddGameLog("Revenge", UtilsName.GetPlayerColor(PlayerCatch.GetPlayerById(playerId)) + GetString("votemi"));
+                    MeetingVoteManager.Voteresult += "\n<size=60%>" + UtilsName.GetPlayerColorAndText(PlayerCatch.GetPlayerById(playerId)) + GetString("votemi");
+                    UtilsGameLog.AddGameLog("Revenge", UtilsName.GetPlayerColorAndText(PlayerCatch.GetPlayerById(playerId)) + GetString("votemi"));
                 }
             }
 
