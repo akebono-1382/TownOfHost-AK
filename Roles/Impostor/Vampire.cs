@@ -2,15 +2,14 @@ using System.Collections.Generic;
 using System.Linq;
 using AmongUs.GameOptions;
 using Hazel;
-using TownOfHost;
+using UnityEngine;
+
 using TownOfHost.Attributes;
 using TownOfHost.Modules;
 using TownOfHost.Roles.Core;
 using TownOfHost.Roles.Core.Interfaces;
 using TownOfHost.Roles.Crewmate;
 using TownOfHost.Roles.Neutral;
-using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
 
 namespace TownOfHost.Roles.Impostor
 {
@@ -83,9 +82,24 @@ namespace TownOfHost.Roles.Impostor
             .SetValueFormat(OptionFormat.Seconds);
         }
         public float CalculateKillCooldown() => OptionKillCool.GetFloat();
+        public static string GetNinNikuName()
+        {
+            float dis = OptionNinnikuDis.GetFloat();
+            int size = (int)(50f * dis + 100f) * 2;
+
+            return $"<voffset=7em><alpha=#00>//</alpha></voffset><size={size}%><line-height=97%><cspace=0.16em>" +
+                   "<#0000>WW</color><mark=#3cb371>WWW</mark><#0000>WWW</color>\n" +
+                   "<#0000>W</color><mark=#3cb371>W</mark><#0000>WWW</color><mark=#3cb371>W</mark><#0000>W</color>\n" +
+                   "<mark=#3cb371>W</mark><#0000>WWWWW</color><mark=#3cb371>W</mark>\n" +
+                   "<mark=#3cb371>W</mark><#0000>WWWWW</color><mark=#3cb371>W</mark>\n" +
+                   "<mark=#3cb371>W</mark><#0000>WWWWW</color><mark=#3cb371>W</mark>\n" +
+                   "<#0000>W</color><mark=#3cb371>W</mark><#0000>WWW</color><mark=#3cb371>W</mark><#0000>W</color>\n" +
+                   "<#0000>WWW</color><mark=#3cb371>WWW</mark><#0000>WWW</color>";
+        }
+
         public static void AddNinniku(PlayerControl player)
         {
-            if (!CustomRoles.Vampire.IsEnable())
+            if (!CustomRoles.Vampire.IsEnable() && !CustomRoles.Vampire.IsPresent())
             {
                 Logger.Warn("ヴァンパイアが有効化されていません", "Vampire");
                 return;
@@ -95,7 +109,7 @@ namespace TownOfHost.Roles.Impostor
                 Logger.Warn($"{player.GetNameWithRole().RemoveHtmlTags()}はすでにニンニクを設置しています", "Vampire");
                 return;
             }
-            Ninniku.Add(player.GetTruePosition());
+            Ninniku.Add(player.GetTruePosition() + new Vector2(0f, 1.5f));
             Placedids.Add(player.PlayerId);
             foreach (var pc in PlayerCatch.AllAlivePlayerControls.Where(p => p.Is(CustomRoles.Vampire)))
             {
@@ -105,7 +119,7 @@ namespace TownOfHost.Roles.Impostor
                 }
             }
 
-            _ = new NinnikuDummy(player.transform.position, "ニンニク", 7);
+            _ = new NinnikuDummy(player.transform.position, GetNinNikuName(), 7);
 
             bool ik = player.GetRoleClass() is IKiller;
 
@@ -114,7 +128,7 @@ namespace TownOfHost.Roles.Impostor
             {
                 player.RpcProtectedMurderPlayer();
             }
-            //キルク調整があってIUsePhantomButton持ってる場合
+            //キルク調整が必要でIUsePhantomButton持ってる場合
             else if (IUsePhantomButton.IPPlayerKillCooldown.TryGetValue(player.PlayerId, out float TurnTimer))
             {
                 Main.AllPlayerKillCooldown.TryGetValue(player.PlayerId, out var killcool);
@@ -178,10 +192,12 @@ namespace TownOfHost.Roles.Impostor
         public override void OnFixedUpdate(PlayerControl _)
         {
             var oldcanbite = CanBite;
+            bool bite = true;
             foreach (var ninniku in Ninniku)
             {
-                if (Vector2.Distance(Player.GetTruePosition(), ninniku) <= NinnikuDis) CanBite = false;
+                if (Vector2.Distance(Player.GetTruePosition(), ninniku) <= NinnikuDis) bite = false;
             }
+            CanBite = bite;
             if (oldcanbite != CanBite)
             {
                 CustomButtonHud.BottonHud();

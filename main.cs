@@ -57,8 +57,8 @@ namespace TownOfHost
         // ==========
         //Sorry for many Japanese comments.
         public const string PluginGuid = "com.akebono.TownOfHost-AK";
-        public const string PluginVersion = "11.21";
-        public const string PluginShowVersion = "11.21b";
+        public const string PluginVersion = "12.02";
+        public const string PluginShowVersion = "11.21c";
         /// 配布するデバッグ版なのであればtrue。リリース時にはfalseにすること。
         public static bool DebugVersion = true;
 

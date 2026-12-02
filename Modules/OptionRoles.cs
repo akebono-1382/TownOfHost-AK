@@ -141,7 +141,7 @@ namespace TownOfHost
         /// <param name="RoleName">設定名(ユニット用)</param>
         public static OverrideTasksData Create(SimpleRoleInfo roleInfo, int idOffset, CustomRoles rolename = CustomRoles.NotAssigned, (bool defo, int common, int Long, int Short)? tasks = null, OptionItem parent = null)
         {
-            return new OverrideTasksData(roleInfo.ConfigId + idOffset, roleInfo.Tab, roleInfo.RoleName, rolename, tasks, parent);
+            return new OverrideTasksData(roleInfo.ConfigId + idOffset, roleInfo.Tab, rolename is CustomRoles.NotAssigned ? roleInfo.RoleName : rolename, rolename, tasks, parent);
         }
     }
     public class SoloWinOption
@@ -187,7 +187,7 @@ namespace TownOfHost
         }
         public static SoloWinOption Create(SimpleRoleInfo roleInfo, int idOffset, CustomRoles rolename = CustomRoles.NotAssigned, Func<bool> show = null, int defo = 0)
         {
-            return new SoloWinOption(roleInfo.ConfigId + idOffset, roleInfo.Tab, roleInfo.RoleName, rolename, show, defo: defo);
+            return new SoloWinOption(roleInfo.ConfigId + idOffset, roleInfo.Tab, rolename is CustomRoles.NotAssigned ? roleInfo.RoleName : rolename, rolename, show, defo: defo);
         }
     }
     public class WinOption
