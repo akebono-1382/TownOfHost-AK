@@ -1,12 +1,12 @@
-using AmongUs.GameOptions;
 using System;
 using System.Linq;
-using UnityEngine;
-
-using TownOfHost.Roles.Core;
+using AmongUs.GameOptions;
+using Epic.OnlineServices.RTC;
 using Hazel;
+using TownOfHost.Roles.Core;
 using TownOfHost.Roles.Core.Interfaces;
 using TownOfHost.Roles.Crewmate;
+using UnityEngine;
 
 namespace TownOfHost.Roles.Neutral;
 
@@ -47,6 +47,7 @@ public sealed class Turncoat : RoleBase, IKiller
     static OptionItem OptionCanShapeShift; static OptionItem OptionCooldown; static OptionItem OptionDuration;
     static OptionItem OptionCanSelectTarget; static bool CanSelectTarget;
     static OptionItem OptionTargetMode; static TargetModeEnum TargetMode;
+    static OptionItem DieCanWin;
     static float cooldown; static float duration;
 
     enum OptionName
@@ -79,6 +80,7 @@ public sealed class Turncoat : RoleBase, IKiller
                 .SetValueFormat(OptionFormat.Seconds);
         OptionCanSelectTarget = BooleanOptionItem.Create(RoleInfo, 16, OptionName.TurncoatCanSelectTarget, false, false);
         OptionTargetMode = StringOptionItem.Create(RoleInfo, 17, "TurncoatTargetMode", TargetModes, (int)TargetModeEnum.Shape, false, OptionCanSelectTarget);
+        DieCanWin = BooleanOptionItem.Create(RoleInfo, 18, "BankerDieCanWin", true, false);
         OptionCanTargetImpostor = BooleanOptionItem.Create(RoleInfo, 10, OptionName.TurncoatCanTargetImpostor, true, false);
         OptionCanTargetMadmate = BooleanOptionItem.Create(RoleInfo, 11, OptionName.TurncoatCanTargetMadmate, true, false);
         OptionCanTargetNeutral = BooleanOptionItem.Create(RoleInfo, 12, OptionName.TurncoatCanTargetNeutral, true, false);
@@ -191,10 +193,11 @@ public sealed class Turncoat : RoleBase, IKiller
     public override void CheckWinner(GameOverReason reason)
     {
         //生きてないなら負け。
-        if (!Player.IsAlive()/* || targetid is byte.MaxValue*/) return;
+        if (!Player.IsAlive() && !DieCanWin) return;
 
         if (targetid is byte.MaxValue)
         {
+            //return;
             SelectRand();
         }
 
