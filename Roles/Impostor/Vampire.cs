@@ -42,6 +42,7 @@ namespace TownOfHost.Roles.Impostor
             BittenPlayers.Clear();
             Spped = SpeedDownCount.GetFloat();
             tmpSpeed = Main.NormalOptions.PlayerSpeedMod;
+            CanBite = true;
         }
         [GameModuleInitializer]
         public static void Init()
@@ -68,6 +69,7 @@ namespace TownOfHost.Roles.Impostor
         Dictionary<byte, float> BittenPlayers = new(14);
         public static List<Vector2> Ninniku = new();
         public static HashSet<byte> Placedids = new();
+        bool CanBite;
         private static void SetupOptionItem()
         {
             OptionKillCool = FloatOptionItem.Create(RoleInfo, 9, GeneralOption.KillCooldown, new(0f, 180f, 0.5f), 30f, false)
@@ -175,6 +177,15 @@ namespace TownOfHost.Roles.Impostor
         }
         public override void OnFixedUpdate(PlayerControl _)
         {
+            var oldcanbite = CanBite;
+            foreach (var ninniku in Ninniku)
+            {
+                if (Vector2.Distance(Player.GetTruePosition(), ninniku) <= NinnikuDis) CanBite = false;
+            }
+            if (oldcanbite != CanBite)
+            {
+                CustomButtonHud.BottonHud();
+            }
             if (!AmongUsClient.Instance.AmHost || !GameStates.IsInTask) return;
 
             foreach (var (targetId, timer) in BittenPlayers.ToArray())
@@ -223,12 +234,12 @@ namespace TownOfHost.Roles.Impostor
         public bool OverrideKillButtonText(out string text)
         {
             text = GetString("VampireBiteButtonText");
-            return true;
+            return CanBite;
         }
         public bool OverrideKillButton(out string text)
         {
             text = "Vampire_Kill";
-            return true;
+            return CanBite;
         }
 
         private void KillBitten(PlayerControl target, bool isButton = false)
@@ -240,13 +251,12 @@ namespace TownOfHost.Roles.Impostor
             {
                 Main.AllPlayerSpeed[target.PlayerId] = tmpSpeed;
                 _ = new LateTask(() => target.MarkDirtySettings(), 0.9f, "Do-ki");
-            }, 0.4f, "Modosu");
+            }, 0.4f, "");
 
             if (target.IsAlive())
             {
                 if (CustomRoleManager.OnCheckMurder(vampire, target, target, target, true, Killpower: 1, deathReason: CustomDeathReason.Bite))
                 {
-                    target.SetRealKiller(vampire);
                     Logger.Info($"Vampireに噛まれている{target.name}を自爆させました。", "Vampire");
                     if (!isButton && vampire.IsAlive())
                         RPC.PlaySoundRPC(vampire.PlayerId, Sounds.KillSound);
@@ -263,8 +273,8 @@ namespace TownOfHost.Roles.Impostor
         public override void OnMurderPlayerAsTarget(MurderInfo info)
         {
             var roleclass = info.AttemptKiller.GetRoleClass();
-            if ((roleclass as Alien)?.mode is Alien.AlienMode.Vampire ||
-                (roleclass as JackalAlien)?.mode is Alien.AlienMode.Vampire ||
+            if (((roleclass as Alien)?.mode ?? Alien.AlienMode.Normal) is Alien.AlienMode.Vampire ||
+                ((roleclass as JackalAlien)?.mode ?? Alien.AlienMode.Normal) is Alien.AlienMode.Vampire ||
                 roleclass is Vampire)
                 Achievements.RpcCompleteAchievement(Player.PlayerId, 0, achievements[2]);
         }
