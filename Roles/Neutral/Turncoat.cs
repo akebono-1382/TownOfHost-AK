@@ -18,8 +18,8 @@ public sealed class Turncoat : RoleBase, IKiller
             player => new Turncoat(player),
             CustomRoles.Turncoat,
             () => OptionCanShapeShift.GetBool() ? RoleTypes.Shapeshifter :
-                  OptionCanSelectTarget && OptionTargetMode.GetValue() == (int)TargetModeEnum.Shape ? RoleTypes.Shapeshifter :
-                  OptionCanSelectTarget && OptionTargetMode.GetValue() == (int)TargetModeEnum.Kill ? RoleTypes.Impostor :
+                  //OptionCanSelectTarget.GetBool() && OptionTargetMode.GetValue() == (int)TargetModeEnum.Shape ? RoleTypes.Shapeshifter :
+                  //OptionCanSelectTarget.GetBool() && OptionTargetMode.GetValue() == (int)TargetModeEnum.Kill ? RoleTypes.Impostor :
                   RoleTypes.Crewmate,
             CustomRoleTypes.Neutral,
             15500,
@@ -36,8 +36,9 @@ public sealed class Turncoat : RoleBase, IKiller
         () => HasTask.False
     )      
     {
-        TargetMode = (TargetModeEnum)OptionTargetMode.GetValue();
-        CanSelectTarget = OptionCanSelectTarget;
+        TargetColorcode = "#ffffff";
+        //TargetMode = (TargetModeEnum)OptionTargetMode.GetValue();
+        //CanSelectTarget = OptionCanSelectTarget.GetBool();
         cooldown = OptionCooldown.GetFloat();
         duration = OptionDuration.GetFloat();
     }
@@ -45,8 +46,8 @@ public sealed class Turncoat : RoleBase, IKiller
     static OptionItem OptionCanTargetNeutral;
     static OptionItem OptionCanTargetMadmate;
     static OptionItem OptionCanShapeShift; static OptionItem OptionCooldown; static OptionItem OptionDuration;
-    static OptionItem OptionCanSelectTarget; static bool CanSelectTarget;
-    static OptionItem OptionTargetMode; static TargetModeEnum TargetMode;
+    //static OptionItem OptionCanSelectTarget; static bool CanSelectTarget;
+    //static OptionItem OptionTargetMode; static TargetModeEnum TargetMode;
     static OptionItem DieCanWin;
     static float cooldown; static float duration;
 
@@ -78,8 +79,8 @@ public sealed class Turncoat : RoleBase, IKiller
         OptionDuration = FloatOptionItem.Create(RoleInfo, 15, GeneralOption.ShapeDuration, new(0f, 180f, 0.5f), 0f, false, OptionCanShapeShift)
                 .SetZeroNotation(OptionZeroNotation.Infinity)
                 .SetValueFormat(OptionFormat.Seconds);
-        OptionCanSelectTarget = BooleanOptionItem.Create(RoleInfo, 16, OptionName.TurncoatCanSelectTarget, false, false);
-        OptionTargetMode = StringOptionItem.Create(RoleInfo, 17, "TurncoatTargetMode", TargetModes, (int)TargetModeEnum.Shape, false, OptionCanSelectTarget);
+        //OptionCanSelectTarget = BooleanOptionItem.Create(RoleInfo, 16, OptionName.TurncoatCanSelectTarget, false, false);
+        //OptionTargetMode = StringOptionItem.Create(RoleInfo, 17, "TurncoatTargetMode", TargetModes, (int)TargetModeEnum.Shape, false, OptionCanSelectTarget);
         DieCanWin = BooleanOptionItem.Create(RoleInfo, 18, "BankerDieCanWin", true, false);
         OptionCanTargetImpostor = BooleanOptionItem.Create(RoleInfo, 10, OptionName.TurncoatCanTargetImpostor, true, false);
         OptionCanTargetMadmate = BooleanOptionItem.Create(RoleInfo, 11, OptionName.TurncoatCanTargetMadmate, true, false);
@@ -136,10 +137,12 @@ public sealed class Turncoat : RoleBase, IKiller
         targetid = byte.MaxValue;
         IsTargetDied = false;
 
-        if (!AmongUsClient.Instance.AmHost || OptionCanSelectTarget) return;
+        if (!AmongUsClient.Instance.AmHost/* || OptionCanSelectTarget.GetBool()*/) return;
 
         SelectRand();
     }
+    //ダミーでやるとき用、オポチュ変更を消去
+    static readonly bool debug = true;
     public override void OnFixedUpdate(PlayerControl player)
     {
         if (!AmongUsClient.Instance.AmHost || AntiBlackout.IsCached || IsTargetDied || !Player.IsAlive()) return;
@@ -147,9 +150,9 @@ public sealed class Turncoat : RoleBase, IKiller
         PlayerControl target = PlayerCatch.GetPlayerById(targetid);
 
         //回線切断時。いくらなんでもなのでオポチュに
-        if (target?.Data?.Disconnected is true or null)
+        if (target is null || target.Data is null || target.Data.Disconnected)
         {
-            Player.RpcSetCustomRole(CustomRoles.Opportunist, true, true);
+            if (!debug) Player.RpcSetCustomRole(CustomRoles.Opportunist, true, true);
             return;
         }
         //死亡時
@@ -160,18 +163,21 @@ public sealed class Turncoat : RoleBase, IKiller
             UtilsNotifyRoles.NotifyRoles(Player);
         }
     }
-    public override bool CheckShapeshift(PlayerControl target, ref bool shouldAnimate)
+    /*public override bool CheckShapeshift(PlayerControl target, ref bool shouldAnimate)
     {
         if (targetid is byte.MaxValue && CanSelectTarget && TargetMode == TargetModeEnum.Kill)
         {
             targetid = target.PlayerId;
-            if (!OptionCanShapeShift)
+            SendRPC();
+            UtilsNotifyRoles.NotifyRoles(OnlyMeName: true, SpecifySeer: Player);
+
+            if (!OptionCanShapeShift.GetBool())
             {
                 Player.RpcSetRoleDesync(RoleTypes.Crewmate, Player.GetClientId());
             }
             return false;
         }
-        return OptionCanShapeShift;
+        return OptionCanShapeShift.GetBool();
     }
     public void OnCheckMurderAsKiller(MurderInfo info)
     {
@@ -179,21 +185,23 @@ public sealed class Turncoat : RoleBase, IKiller
         {
             var target = info.AttemptTarget;
             targetid = target.PlayerId;
-            if (!OptionCanShapeShift)
+            SendRPC();
+            UtilsNotifyRoles.NotifyRoles(OnlyMeName: true, SpecifySeer: Player);
+            if (!OptionCanShapeShift.GetBool())
             {
                 Player.RpcSetRoleDesync(RoleTypes.Crewmate, Player.GetClientId());
             }
             return;
         }
-    }
-    public override RoleTypes? AfterMeetingRole =>
-        OptionCanShapeShift ? RoleTypes.Shapeshifter :
-        !OptionCanShapeShift && targetid is not byte.MaxValue && CanSelectTarget ? RoleTypes.Crewmate
-        : null;
+    }*/
+    /*public override RoleTypes? AfterMeetingRole =>
+        OptionCanShapeShift.GetBool() ? RoleTypes.Shapeshifter :
+        !OptionCanShapeShift.GetBool() && targetid is not byte.MaxValue && CanSelectTarget ? RoleTypes.Crewmate
+        : null;*/
     public override void CheckWinner(GameOverReason reason)
     {
         //生きてないなら負け。
-        if (!Player.IsAlive() && !DieCanWin) return;
+        if (!Player.IsAlive() && !DieCanWin.GetBool()) return;
 
         if (targetid is byte.MaxValue)
         {
@@ -306,7 +314,7 @@ public sealed class Turncoat : RoleBase, IKiller
     }
 
     bool IKiller.CanUseImpostorVentButton() => false;
-    bool IKiller.CanUseKillButton() => targetid is byte.MaxValue && CanSelectTarget && TargetMode == TargetModeEnum.Kill;
+    bool IKiller.CanUseKillButton() => /*targetid is byte.MaxValue && CanSelectTarget && TargetMode == TargetModeEnum.Kill*/ false;
     bool IKiller.CanUseSabotageButton() => false;//サボタージュ使えてもいい気がする。
     public override void ApplyGameOptions(IGameOptions opt)
     {

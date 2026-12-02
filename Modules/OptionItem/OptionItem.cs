@@ -235,10 +235,11 @@ namespace TownOfHost
 
             return !tags.Any(tag => DisableTag.Contains(tag));
         }
-        public static implicit operator bool(OptionItem item)
+
+        /*public static implicit operator bool(OptionItem item)
         {
             return item != null && item.GetBool();
-        }
+        }*/
         public bool InfoGetBool() => CurrentValue != 0 && (Parent == null || Parent.InfoGetBool());
         public bool CheckRoleOption(OptionItem option) => option.CustomRole is not CustomRoles.NotAssigned;
 
