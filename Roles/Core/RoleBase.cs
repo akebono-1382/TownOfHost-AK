@@ -189,8 +189,6 @@ public abstract class RoleBase : IDisposable
     /// <param name="target">変身先</param>
     /// <param name="shouldAnimate">アニメーションを再生するか</param>
     public virtual bool CheckShapeshift(PlayerControl target, ref bool shouldAnimate) => true;
-
-    //IUsePhantomButtonで事足りる気はする
     /// <summary>
     /// ファントムの透明化発動前に呼ばれる関数
     /// falseを返すと透明化をなかったことにできる
@@ -198,7 +196,7 @@ public abstract class RoleBase : IDisposable
     /// Host以外も呼ばれるので注意
     /// </summary>
     /// <returns>cancelするならfalse</returns>
-    public virtual bool CheckVanish() => true;
+    //public virtual bool CheckVanish() => true;
 
     /// <summary>
     /// タスクターンに常時呼ばれる関数

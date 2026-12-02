@@ -318,7 +318,7 @@ public sealed class Amnesiac : RoleBase, IImpostor, IUsePhantomButton, IDoubleTr
     public override void OnShapeshift(PlayerControl target) => AddRole?.OnShapeshift(target);
     public override bool CanDesyncShapeshift => AddRole == null ? base.CanDesyncShapeshift : AddRole.CanDesyncShapeshift;
     public override bool CheckShapeshift(PlayerControl target, ref bool a) => AddRole == null ? base.CheckShapeshift(target, ref a) : AddRole.CheckShapeshift(target, ref a );
-    public override bool CheckVanish() => AddRole == null ? base.CheckVanish() : AddRole.CheckVanish();
+    //public override bool CheckVanish() => AddRole == null ? base.CheckVanish() : AddRole.CheckVanish();
     public override void OnReportDeadBody(PlayerControl reporter, NetworkedPlayerInfo target) => AddRole?.OnReportDeadBody(reporter, target);
     public override bool CanClickUseVentButton => AddRole == null ? base.CanClickUseVentButton : AddRole.CanClickUseVentButton;
     public override bool OnEnterVent(PlayerPhysics physics, int ventId) => AddRole == null ? base.OnEnterVent(physics, ventId) : AddRole.OnEnterVent(physics, ventId);

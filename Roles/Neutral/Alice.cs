@@ -139,7 +139,10 @@ public sealed class Alice : RoleBase, IKiller, IPetTrigger, IUsePhantomButton
         GuardCount++;
         if (GuardCount >= NeedGuard.GetInt())
         {
-            CustomWinnerHolder.ResetAndSetAndChWinner(CustomWinner.Alice, Player.PlayerId);
+            if (CustomWinnerHolder.ResetAndSetAndChWinner(CustomWinner.Alice, Player.PlayerId))
+            {
+                CustomWinnerHolder.NeutralWinnerIds.Add(Player.PlayerId);
+            }
         }
         return false;
     }
@@ -165,13 +168,18 @@ public sealed class Alice : RoleBase, IKiller, IPetTrigger, IUsePhantomButton
     {
         NowKillCool = KillCool.GetFloat();
     }
+    public override string GetLowerText(PlayerControl seer, PlayerControl seen = null, bool isForMeeting = false, bool isForHud = false)
+    {
+        if (TaskMode || Vampire.Placedids.Contains(Player.PlayerId) || seer.PlayerId != seen.PlayerId || !CustomRoles.Vampire.IsEnable()) return "";
+        return GetString("VampirePlaceLower");
+    }
     public override string GetProgressText(bool comms = false, bool GameLog = false)
     {
-        var mode = TaskMode ? "[タスク]" : "[キル]";
+        var mode = TaskMode ? GetString("TaskModeText") : GetString("KillModeText");
         var kill = !NeedKill() ? "": Utils.ColorString(MyState.GetKillCount(false) >= NeedKills.GetInt() ? Color.green : Color.gray,
             $"[{MyState.GetKillCount(false)}/{NeedKills.GetInt()}]");
 
-        return $"{kill}<#ffff0f>({GuardCount}/{NeedGuard.GetInt()}){mode}</color>";
+        return $"{kill}<{RoleInfo.RoleColorCode}>({GuardCount}/{NeedGuard.GetInt()}){mode}</color>";
     }
     void SetRoleForAliceClient(PlayerControl target, RoleTypes role)
     {

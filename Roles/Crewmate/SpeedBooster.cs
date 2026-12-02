@@ -58,7 +58,8 @@ public sealed class SpeedBooster : RoleBase
         if (Player.IsAlive()
             && BoostTarget == byte.MaxValue
             && MyTaskState.HasCompletedEnoughCountOfTasks(TaskTrigger))
-        {   //ｽﾋﾟﾌﾞが生きていて、SpeedBoostTargetに登録済みでなく、全タスク完了orトリガー数までタスクを完了している場合
+        {
+            //ｽﾋﾟﾌﾞが生きていて、SpeedBoostTargetに登録済みでなく、全タスク完了orトリガー数までタスクを完了している場合
             var rand = IRandom.Instance;
             List<PlayerControl> targetPlayers = new();
             targetPlayers.AddRange(PlayerCatch.AllAlivePlayerControls.ToArray());

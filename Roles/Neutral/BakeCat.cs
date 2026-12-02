@@ -152,6 +152,7 @@ namespace TownOfHost.Roles.Neutral
                             if (Player != pc) pc.RpcSetRoleDesync(pc.IsAlive() ? RoleTypes.Scientist : RoleTypes.CrewmateGhost, Player.GetClientId());
                         }
                     }
+                    killer.RpcSetRoleDesync(RoleTypes.Impostor, Player.GetClientId());
                 }
                 _ = new LateTask(() =>
                 {

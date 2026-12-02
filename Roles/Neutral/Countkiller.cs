@@ -134,7 +134,7 @@ public sealed class CountKiller : RoleBase, ILNKiller, ISchrodingerCatOwner, IAd
         if ((seen == seer) && WinFlag && OptionAddWin.GetBool()) return Utils.AdditionalWinnerMark;
         return "";
     }
-    public void Win()
+    private void Win()
     {
         if (OptionAddWin.GetBool()) return;
         ForceSoloWin();

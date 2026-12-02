@@ -17,7 +17,6 @@ namespace TownOfHost.Modules;
 class VersionInfoManager
 {
     public static readonly string URL = "https://raw.githubusercontent.com/akebono-1382/TownOfHost-AK/main/versions.json";
-    //public static readonly string URL = "https://raw.githubusercontent.com/akebono-1382/TOHA-Test/main/versions.json";
     public static Dictionary<string, VersionInfo> Versions { get; protected set; }
     public static VersionInfo version { get; protected set; }
     public static VersionInfo allversion { get; protected set; }

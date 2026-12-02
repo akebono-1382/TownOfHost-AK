@@ -160,7 +160,7 @@ namespace TownOfHost
         public static string lobbyname = "";
         public static float DefaultCrewmateVision;
         public static float DefaultImpostorVision;
-        public static bool DebugAntiblackout = true;
+        public static bool DebugAntiblackout = false;
 
         public const float RoleTextSize = 2f;
         public static Main Instance;

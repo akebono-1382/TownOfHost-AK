@@ -2466,6 +2466,9 @@
 "HavocOtherLowerText","","\n!!ハボックが遠吠え中!!\nボタン・通報使用不可"
 "ClonerLower","Target → {0}","複製対象 → {0}"
 "BuskerLower","Death: {0} seconds","本当に死ぬまであと<b>{0}</b>秒"
+"VampirePlaceLower","","ファントムボタン → ニンニク設置"
+"TaskModeText","[Task]","[タスク]"
+"KillModeText","[Kill]","[キル]"
 
 "## かくれんぼ設定"
 "HideAndSeekOptions","Hide and Seek Settings","かくれんぼの設定","躲猫猫设置","躲貓貓設定","Настройки Пряток","Configurações do Esconde-Esconde",""

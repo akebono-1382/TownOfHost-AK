@@ -246,8 +246,6 @@ namespace TownOfHost
             if (GetKeysDown(KeyCode.Return, KeyCode.E, KeyCode.LeftShift) && GameStates.IsInGame && PlayerControl.LocalPlayer.IsAlive())
             {
                 PlayerControl.LocalPlayer.RpcExileV3();
-                PlayerControl.LocalPlayer.Data.IsDead = true;
-                PlayerControl.LocalPlayer.RpcExileV3();
                 var state = PlayerState.GetByPlayerId(PlayerControl.LocalPlayer.PlayerId);
                 state.DeathReason = CustomDeathReason.etc;
                 state.SetDead();

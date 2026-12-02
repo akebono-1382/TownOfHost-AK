@@ -66,7 +66,7 @@ public sealed class SwitchSheriff : RoleBase, IKiller, ISchrodingerCatOwner//, I
         SheriffMisfireKillsTarget,
         SheriffShotLimit,
         SheriffCanKillAllAlive,
-        SwitchSheriffPetSwitch,
+        //SwitchSheriffPetSwitch,
         SheriffCanKillNeutrals,
         SheriffCanKill,
         SwitchSheriffCommsmode,
