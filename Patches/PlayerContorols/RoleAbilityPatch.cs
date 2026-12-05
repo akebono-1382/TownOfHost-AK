@@ -70,7 +70,7 @@ namespace TownOfHost
                     //shapeshifter.RpcShapeshift(shapeshifter, false);
                     var min = mpdistance.OrderBy(c => c.Value).FirstOrDefault();//一番値が小さい
                     PlayerControl targetm = min.Key;
-                    if (!(targetm.GetCustomRole() is CustomRoles.King or CustomRoles.Merlin or CustomRoles.AlienHijack))
+                    if (!(targetm.GetCustomRole() is CustomRoles.King or CustomRoles.Merlin or CustomRoles.AlienHijack) && !targetm.Is(CustomRoles.Loyal))
                     {
                         if (SuddenDeathMode.NowSuddenDeathTemeMode)
                         {

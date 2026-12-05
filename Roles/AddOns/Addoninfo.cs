@@ -35,6 +35,7 @@ class AddondataInfo
                 CustomRoles.LastImpostor => "ＬＩ",
                 CustomRoles.LastNeutral => "ＬＮ",
                 CustomRoles.Medicalrecord => "Ｍ",
+                CustomRoles.Loyal => "→",
 
                 //デバフ
                 CustomRoles.SlowStarter => "Ｓs",
@@ -100,6 +101,7 @@ class AddondataInfo
                     {CustomRoles.AntiTeleporter, "#793838"},
                     {CustomRoles.Trapping,"#5a8fd0"},
                     {CustomRoles.Medicalrecord,"#8D9BA6"},
+                    {CustomRoles.Loyal,"#8b0000"},
 
                     //デバフ
                     { CustomRoles.NonReport,"#006666"},

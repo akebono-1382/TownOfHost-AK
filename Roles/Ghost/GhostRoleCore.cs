@@ -81,11 +81,14 @@ class GhostRoleCore
         Connecting.SetupCustomOption();
         LastImpostor.SetupCustomOption();
         LastNeutral.SetupCustomOption();
+
         Watching.SetupCustomOption();
         PlusVote.SetupCustomOption();
         Tiebreaker.SetupCustomOption();
         Autopsy.SetupCustomOption();
         Revenger.SetupCustomOption();
+        Medicalrecord.SetupCustomOption();
+
         Speeding.SetupCustomOption();
         Guarding.SetupCustomOption();
         Absorb.SetupCustomOption();
@@ -93,10 +96,10 @@ class GhostRoleCore
         Seeing.SetupCustomOption();
         Opener.SetupCustomOption();
         AntiTeleporter.SetupCustomOption();
+        Loyal.SetupCustomOption();
+        Trapping.SetupCustomOption();
         Lighting.SetupCustomOption();
         Moon.SetupCustomOption();
-        Trapping.SetupCustomOption();
-        Medicalrecord.SetupCustomOption();
         //デバフ達
         ObjectOptionitem.Create(1_000_117, "Debuff-Addon", true, null, TabGroup.Addons)
             .SetOptionName(() => "Debuff Add-on").SetColor(UtilsRoleText.GetRoleColor(CustomRoles.SlowStarter)).SetTag(CustomOptionTags.Role);

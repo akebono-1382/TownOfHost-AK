@@ -126,10 +126,13 @@ public sealed class Eraser : RoleBase, IImpostor, IUsePhantomButton
             if (player == null) continue;
             Logger.Info($"{Player?.Data?.GetLogPlayerName()} => {player?.Data?.GetLogPlayerName()}を消そうとしてる！", "Eraser");
 
-            var role = player.GetCustomRole();
             //インポスターならキャンセル
             if (player.IsTeammate(Player) && !SuddenDeathMode.NowSuddenDeathMode) continue;
             if (player.IsAlive() is false) continue;//既に死んでたら役職を消さない。
+
+            //ロイヤル
+            if (player.Is(CustomRoles.Loyal)) continue;
+            var role = player.GetCustomRole();
 
             //消したと思ってるリスト
             TryedEraseds.Add(player.PlayerId);

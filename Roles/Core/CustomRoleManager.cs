@@ -1086,6 +1086,7 @@ public enum CustomRoles
     Absorb,
     Trapping,
     Medicalrecord,
+    Loyal,
     //デバフ
     Amnesia,
     Notvoter,

@@ -45,7 +45,8 @@ namespace TownOfHost
     public enum Sounds
     {
         KillSound,
-        TaskComplete
+        TaskComplete,
+        TaskUpdate
     }
     [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.HandleRpc))]
     internal class RPCHandlerPatch
@@ -353,6 +354,11 @@ namespace TownOfHost
             writer.WritePacked(item.GetValue());
             AmongUsClient.Instance.FinishRpcImmediately(writer);
         }
+        public static void PlaySoundRPC(PlayerControl Player, Sounds sound)
+        {
+            if (Player == null) return;
+            PlaySoundRPC(Player.PlayerId, sound);
+        }
         public static void PlaySoundRPC(byte PlayerID, Sounds sound)
         {
             if (AmongUsClient.Instance.AmHost)
@@ -444,6 +450,9 @@ namespace TownOfHost
                         break;
                     case Sounds.TaskComplete:
                         _ = SoundManager.Instance.PlaySound(DestroyableSingleton<HudManager>.Instance.TaskCompleteSound, false, 0.8f);
+                        break;
+                    case Sounds.TaskUpdate:
+                        _ = SoundManager.Instance.PlaySound(DestroyableSingleton<HudManager>.Instance.TaskUpdateSound, false, 0.8f);
                         break;
                     default:
                         break;

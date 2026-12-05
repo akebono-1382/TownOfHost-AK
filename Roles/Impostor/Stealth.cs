@@ -34,7 +34,6 @@ public sealed class Stealth : RoleBase, IImpostor, IUsePhantomButton
         from: From.TownOfHost
         );
     private static LogHandler logger = Logger.Handler(nameof(Stealth));
-
     #region カスタムオプション
     private static BooleanOptionItem optionExcludeImpostors;
     private static FloatOptionItem optionDarkenDuration;

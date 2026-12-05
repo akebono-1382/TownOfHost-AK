@@ -1,11 +1,8 @@
 using AmongUs.GameOptions;
-using UnityEngine;
 
 using TownOfHost.Roles.Core;
 using TownOfHost.Roles.Core.Interfaces;
-using static TownOfHost.Roles.Core.Interfaces.ISchrodingerCatOwner;
 using Hazel;
-using System.Linq;
 using System.Collections.Generic;
 
 namespace TownOfHost.Roles.Neutral;

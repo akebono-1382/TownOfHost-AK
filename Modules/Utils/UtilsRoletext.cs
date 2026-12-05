@@ -190,6 +190,7 @@ namespace TownOfHost
                         case CustomRoles.LastImpostor: if (Options.ChRoleText.GetBool()) sb.Append(LastImpostor.SubRoleMark); break;
                         case CustomRoles.LastNeutral: if (Options.ChRoleText.GetBool()) sb.Append(LastNeutral.SubRoleMark); break;
                         case CustomRoles.Medicalrecord: sb.Append(Medicalrecord.SubRoleMark); break;
+                        case CustomRoles.Loyal: sb.Append(Loyal.SubRoleMark); break;
 
                         //デバフ
                         case CustomRoles.SlowStarter: sb.Append(SlowStarter.SubRoleMark); break;

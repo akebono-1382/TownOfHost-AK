@@ -87,6 +87,7 @@ namespace TownOfHost
                 roleCommands.Add(CustomRoles.Absorb, "Abs");
                 roleCommands.Add(CustomRoles.Trapping, "tr");
                 roleCommands.Add(CustomRoles.Medicalrecord, "Mdr");
+                roleCommands.Add(CustomRoles.Loyal, "Lyl");
 
                 //デバフ
                 roleCommands.Add(CustomRoles.SlowStarter, "sl");

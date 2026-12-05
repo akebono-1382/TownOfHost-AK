@@ -7,13 +7,13 @@ using Hazel;
 using TownOfHost.Roles.Core;
 using TownOfHost.Roles.Core.Interfaces;
 using TownOfHost.Roles.Crewmate;
+using TownOfHost.Roles.Impostor;
 using TownOfHost.Roles.Vanilla;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
 
 namespace TownOfHost.Roles.Neutral;
 
-public sealed class Vulture : RoleBase, IKillFlashSeeable, IAdditionalWinner
+public sealed class Vulture : RoleBase, IKillFlashSeeable, IAdditionalWinner, IPetTrigger
 {
     public static readonly SimpleRoleInfo RoleInfo =
         SimpleRoleInfo.Create(
@@ -76,7 +76,7 @@ public sealed class Vulture : RoleBase, IKillFlashSeeable, IAdditionalWinner
     static OptionItem OptionCanUseVent;//ベント使えるか
     static OptionItem OptionVentCooldown; static float OptVentCooldown;//ベントクール
     static OptionItem OptionVentIntime; static float OptVentInTime;//ベント最大
-
+    static OptionItem OptionPetEat; static bool PetEat; //ペットで食べる
     int EatCount;//食べたかず
     Dictionary<byte, Vector2> DiePlayerPos = new();//死体の矢印
     Dictionary<byte, float> Viperkilledplayers = new();//とける予定の死体
@@ -100,6 +100,7 @@ public sealed class Vulture : RoleBase, IKillFlashSeeable, IAdditionalWinner
         OptionCanUseVent = BooleanOptionItem.Create(RoleInfo, 14, GeneralOption.CanVent, true, false);
         OptionVentCooldown = FloatOptionItem.Create(RoleInfo, 15, StringNames.EngineerCooldown, OptionBaseCoolTime, 15, false, OptionCanUseVent).SetValueFormat(OptionFormat.Seconds);
         OptionVentIntime = FloatOptionItem.Create(RoleInfo, 16, StringNames.EngineerInVentCooldown, OptionBaseCoolTime, 5, false, OptionCanUseVent).SetZeroNotation(OptionZeroNotation.Infinity).SetValueFormat(OptionFormat.Seconds);
+        OptionPetEat = BooleanOptionItem.Create(RoleInfo, 17, "VultruePetEat", true, false);
         OptionKillflashtaskcount = IntegerOptionItem.Create(RoleInfo, 12, OptionName.VultrueCanSeeKillFlushTaskCount, new(0, 255, 1), 3, false);
         OptionOnikuArrowtskcount = IntegerOptionItem.Create(RoleInfo, 13, OptionName.VultrueCanSeeOnikuArrowTaskCount, new(0, 255, 1), 5, false);
 
@@ -110,55 +111,89 @@ public sealed class Vulture : RoleBase, IKillFlashSeeable, IAdditionalWinner
         AURoleOptions.EngineerCooldown = OptVentCooldown;
         AURoleOptions.EngineerInVentMaxTime = OptVentInTime;
     }
+    const float Report_Distance = 5f;
+    bool IPetTrigger.OnPetUsed()
+    {
+        var eatble = GetEatbleBody();
+        if (!PetEat || eatble is null)
+        {
+            Vampire.AddNinniku(Player);
+            return true;
+        }
+        Eat(eatble);
+        return true;
+    }
+    NetworkedPlayerInfo GetEatbleBody()
+    {
+        var allbody = UnityEngine.Object.FindObjectsOfType<DeadBody>().Where(body => Vector2.Distance(body.TruePosition, Player.GetTruePosition()) <= Report_Distance && !staticEatedPlayers.Contains(body.ParentId));
+        if (allbody.Any() is false) return null;
+        allbody = allbody.OrderBy(body => Vector2.Distance(body.TruePosition, Player.GetTruePosition()));
+        var body = allbody.FirstOrDefault();
+        var info = PlayerCatch.GetPlayerInfoById(body.ParentId);
+        if (info is null) return null;
+        return info;
+    }
+    void Eat(NetworkedPlayerInfo target)
+    {
+        if (target == null || staticEatedPlayers.Contains(target?.PlayerId ?? 250)) return;
+        UtilsGameLog.AddGameLog("Vultrue", $"{UtilsName.GetPlayerColorAndText(Player)}: {UtilsName.GetPlayerColorAndText(target)}をつまみぐい！");
+        Logger.Info($"{EatCount + 1}個目のお食事", "Vulture");
+        EatCount++;
+        turneat++;
+        staticEatedPlayers.Add(target.PlayerId);
+        DiePlayerPos.Where(poss => poss.Key == target.PlayerId).Do(poss => GetArrow.Remove(Player.PlayerId, poss.Value));
+        RpcEatPlayer(target.PlayerId);
+        if (!Player.IsModClient())
+        {
+            Player.RpcProtectedMurderPlayer();
+        }
+        Achievements.RpcCompleteAchievement(Player.PlayerId, 1, achievements[0]);
+
+        //勝利の確認
+        if (OptWinEatcount <= EatCount)
+        {
+            RPC.PlaySoundRPC(Player.PlayerId, Sounds.TaskComplete);
+
+            Logger.Info($"ごちそうさまでした！", "Vulture");
+            if (CustomWinnerHolder.ResetAndSetAndChWinner(CustomWinner.Vulture, Player.PlayerId, true))
+            {
+                CustomWinnerHolder.NeutralWinnerIds.Add(Player.PlayerId);
+            }
+        }
+        else
+        {
+            RPC.PlaySoundRPC(Player.PlayerId, Sounds.TaskUpdate);
+
+            var targetpc = PlayerCatch.GetPlayerById(target.PlayerId);
+            if (targetpc != null && targetpc.GetRoleClass() is Busker busker && busker.NowFakeDeath)
+            {
+                busker.NowFakeDeath = false;
+                busker.Durationtimer = 999f;
+                var state = PlayerState.GetByPlayerId(busker.Player.PlayerId);
+                state.DeathReason = CustomDeathReason.Suicide;
+                busker.Player.RpcMurderPlayer(busker.Player, true);
+                state.SetDead();
+            }
+        }
+
+        //食べたときにシェイプを
+        if (OptEatShape)
+        {
+            var dummyshapetarget = PlayerCatch.AllPlayerControls.Where(pc => pc.PlayerId != Player.PlayerId).OrderBy(x => Guid.NewGuid()).FirstOrDefault(PlayerControl.LocalPlayer);
+            Player.RpcShapeshift(dummyshapetarget, true);
+            _ = new LateTask(() => Player.RpcShapeshift(Player, false), 1.5f + Main.LagTime, "", true);
+        }
+        if (turneat > 2)
+        {
+            Achievements.RpcCompleteAchievement(Player.PlayerId, 0, achievements[1]);
+        }
+    }
     public override bool CancelReportDeadBody(PlayerControl reporter, NetworkedPlayerInfo target, ref DontReportreson reason)
     {
-        if (reporter.PlayerId == Player.PlayerId && target != null && !staticEatedPlayers.Contains(target?.PlayerId ?? 250))
+        if (reporter.PlayerId == Player.PlayerId && target != null)
         {
-            UtilsGameLog.AddGameLog("Vultrue", $"{UtilsName.GetPlayerColorAndText(Player)}: {UtilsName.GetPlayerColorAndText(target)}をつまみぐい！");
-            Logger.Info($"{EatCount + 1}個目のお食事", "Vulture");
             reason = DontReportreson.Eat;
-            EatCount++;
-            turneat++;
-            staticEatedPlayers.Add(target.PlayerId);
-            DiePlayerPos.Where(poss => poss.Key == target.PlayerId).Do(poss => GetArrow.Remove(Player.PlayerId, poss.Value));
-            RpcEatPlayer(target.PlayerId);
-            Achievements.RpcCompleteAchievement(Player.PlayerId, 1, achievements[0]);
-
-            //勝利の確認
-            if (OptWinEatcount <= EatCount)
-            {
-                Logger.Info($"ごちそうさまでした！", "Vulture");
-                if (CustomWinnerHolder.ResetAndSetAndChWinner(CustomWinner.Vulture, Player.PlayerId, true))
-                {
-                    CustomWinnerHolder.NeutralWinnerIds.Add(Player.PlayerId);
-                }
-            }
-            else
-            {
-                var targetpc = PlayerCatch.GetPlayerById(target.PlayerId);
-                if (targetpc != null && targetpc.GetRoleClass() is Busker busker && busker.NowFakeDeath)
-                {
-                    busker.NowFakeDeath = false;
-                    busker.Durationtimer = 999f;
-                    var state = PlayerState.GetByPlayerId(busker.Player.PlayerId);
-                    state.DeathReason = CustomDeathReason.Suicide;
-                    busker.Player.RpcMurderPlayer(busker.Player, true);
-                    state.SetDead();
-                }
-            }    
-
-            //食べたときにシェイプを
-            if (OptEatShape)
-            {
-                var dummyshapetarget = PlayerCatch.AllPlayerControls.Where(pc => pc.PlayerId != Player.PlayerId).OrderBy(x => Guid.NewGuid()).FirstOrDefault(PlayerControl.LocalPlayer);
-                Player.RpcShapeshift(dummyshapetarget, true);
-                _ = new LateTask(() => Player.RpcShapeshift(Player, false), 1.5f + Main.LagTime, "", true);
-            }
-            if (turneat > 2)
-            {
-                Achievements.RpcCompleteAchievement(Player.PlayerId, 0, achievements[1]);
-            }
-
+            Eat(target);
             return true;
         }
         if (reporter?.PlayerId != target?.PlayerId && target != null && staticEatedPlayers.Contains(target?.PlayerId ?? 250))

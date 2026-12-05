@@ -35,7 +35,8 @@ class Lovers
         CustomRoles.King,
         CustomRoles.GM,
         CustomRoles.Vega,
-        CustomRoles.Altair
+        CustomRoles.Altair,
+        CustomRoles.Loyal,
     };
     public static void SetLoversOptions()
     {
@@ -99,13 +100,9 @@ class Lovers
 
         foreach (var player in PlayerCatch.AllPlayerControls)
         {
-            if (player.Is(CustomRoles.GM)) continue;
-            if (player.Is(CustomRoles.Madonna)) continue;
-            if (player.Is(CustomRoles.Limiter)) continue;
-            if (player.Is(CustomRoles.King)) continue;
-            if (player.Is(CustomRoles.Vega)) continue;
-            if (player.Is(CustomRoles.Altair)) continue;
+            if (remove.Contains(player.GetCustomRole())) continue;
             if (player.Is(CustomRoles.Ballooner) && Ballooner.OptionSuicide.GetBool()) continue;
+            if (player.Is(CustomRoles.Loyal)) continue;
 
             allPlayers.Add(player);
         }
@@ -123,6 +120,7 @@ class Lovers
                 if (pc.IsLovers()) continue;
                 if (remove.Contains(pc.GetCustomRole())) continue;
                 if (pc.Is(CustomRoles.Ballooner) && Ballooner.OptionSuicide.GetBool()) continue;
+                if (pc.Is(CustomRoles.Loyal)) continue;
 
                 if (!AssingImpostor.GetBool() && !AssingMadmate.GetBool() && !AssingCrewmate.GetBool() && !AssingNeutral.GetBool())
                 { }

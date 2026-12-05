@@ -305,6 +305,7 @@ namespace TownOfHost
                         case "GiveSunglasses": continue;
                         case "GivePowerful": continue;
                         case "GiveTrapping": continue;
+                        case "GiveLoyal": continue;
                     }
                 }
                 if (!Options.IsActiveSkeld)
@@ -401,6 +402,7 @@ namespace TownOfHost
                     case "GiveSunglasses": return false;
                     case "GivePowerful": return false;
                     case "GiveTrapping": return false;
+                    case "GiveLoyal": return false;
                 }
             }
             if (!Options.IsActiveSkeld)

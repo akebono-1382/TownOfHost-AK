@@ -96,6 +96,7 @@ namespace TownOfHost
                 CustomRoles.Notice or
                 CustomRoles.Trapping or
                 CustomRoles.Medicalrecord or
+                CustomRoles.Loyal or
                 //デバフ
                 CustomRoles.NonReport or
                 CustomRoles.Notvoter or
@@ -135,7 +136,8 @@ namespace TownOfHost
                 CustomRoles.Absorb or
                 CustomRoles.Notice or
                 CustomRoles.Medicalrecord or
-                CustomRoles.Trapping
+                CustomRoles.Trapping or
+                CustomRoles.Loyal
                 ;
         }
         public static bool IsDebuffAddon(this CustomRoles roles)

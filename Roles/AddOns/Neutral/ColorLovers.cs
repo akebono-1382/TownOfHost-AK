@@ -34,7 +34,8 @@ class ColorLovers
         CustomRoles.King,
         CustomRoles.GM,
         CustomRoles.Vega,
-        CustomRoles.Altair
+        CustomRoles.Altair,
+        CustomRoles.Loyal
     };
     public ColorLovers(CustomRoles role, int id)
     {
@@ -75,7 +76,8 @@ class ColorLovers
         var count = Math.Clamp(LoverRole.GetRealCount(), 0, PlayerCatch.AllPlayerControls.Where(
             pc => !Loverremove.Contains(pc.GetCustomRole())
             && !pc.IsLovers()
-            && !(pc.Is(CustomRoles.Ballooner) && Ballooner.OptionSuicide.GetBool()))
+            && !(pc.Is(CustomRoles.Ballooner) && Ballooner.OptionSuicide.GetBool())
+            && !pc.Is(CustomRoles.Loyal))
             .Count());
 
         if (count <= 0) return;
@@ -89,6 +91,7 @@ class ColorLovers
             if (pc.IsLovers()) continue;
             if (Loverremove.Contains(role)) continue;
             if (pc.Is(CustomRoles.Ballooner) && Ballooner.OptionSuicide.GetBool()) continue;
+            if (pc.Is(CustomRoles.Loyal)) continue;
 
             if (LoversRole1.RoleValues[AssignOptionItem.Getpresetid()].Contains(role))
             {
@@ -122,7 +125,7 @@ class ColorLovers
         if (2 <= LoverPlayer.Count) return;
         var count = Math.Clamp(LoverRole.GetRealCount(), 0,
             PlayerCatch.AllPlayerControls.Where(pc => !Loverremove.Contains(pc.GetCustomRole()) && !pc.IsLovers()
-            && !(pc.GetCustomRole() is CustomRoles.Ballooner && Ballooner.OptionSuicide.GetBool())
+            && !(pc.GetCustomRole() is CustomRoles.Ballooner && Ballooner.OptionSuicide.GetBool() && !pc.Is(CustomRoles.Loyal))
             ).Count());
         if (count <= 0) return;
 
@@ -132,6 +135,7 @@ class ColorLovers
             if (pc.IsLovers()) continue;
             if (Loverremove.Contains(pc.GetCustomRole())) continue;
             if (pc.Is(CustomRoles.Ballooner) && Ballooner.OptionSuicide.GetBool()) continue;
+            if (pc.Is(CustomRoles.Loyal)) continue;
 
             if (!AssingImpostor.GetBool() && !AssingMadmate.GetBool() && !AssingCrewmate.GetBool() && !AssingNeutral.GetBool())
             { }

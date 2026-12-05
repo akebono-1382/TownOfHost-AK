@@ -1,11 +1,11 @@
-using AmongUs.GameOptions;
 using System.Linq;
-
-using TownOfHost.Roles.Core;
-using TownOfHost.Attributes;
-using static TownOfHost.Modules.SelfVoteManager;
+using AmongUs.GameOptions;
 using Hazel;
+using TownOfHost.Attributes;
+using TownOfHost.Roles.Core;
 using TownOfHost.Roles.Core.Interfaces;
+using static TownOfHost.Modules.SelfVoteManager;
+using static UnityEngine.GraphicsBuffer;
 
 namespace TownOfHost.Roles.Neutral;
 
@@ -86,6 +86,12 @@ public sealed class Madonna : RoleBase, ISelfVoter
         MadonnaLoverAddwin = BooleanOptionItem.Create(RoleInfo, 12, Option.LoversRoleAddwin, false, false);
         MaLoversSolowin3players = BooleanOptionItem.Create(RoleInfo, 13, Option.LoverSoloWin3players, false, false);
     }
+    //テスト用
+    /*public override void OnStartMeeting()
+    {
+        Utils.SendMessage(string.Format(GetString("Skill.MadoonnaMyLoyal"), UtilsName.GetPlayerColorAndText(Player, true), GetString($"{LoverChenge}")) + GetString("VoteSkillFin"), Player.PlayerId);
+        Utils.SendMessage(string.Format(GetString("Skill.MadoonnaLoyal"), UtilsName.GetPlayerColorAndText(Player, true)), Player.PlayerId);
+    }*/
     public override string GetLowerText(PlayerControl seer, PlayerControl seen = null, bool isForMeeting = false, bool isForHud = false)
     {
         seen ??= seer;
@@ -144,7 +150,7 @@ public sealed class Madonna : RoleBase, ISelfVoter
                 UtilsGameLog.AddGameLog($"Madonna", string.Format(GetString("Log.MadoonaFa"), UtilsName.GetPlayerColorAndText(Player, true), UtilsName.GetPlayerColorAndText(target, true)));
             }
             else
-                if (!target.IsLovers() && !target.Is(CustomRoles.Vega) && !target.Is(CustomRoles.Altair))
+                if (!target.IsLovers() && !target.Is(CustomRoles.Vega) && !target.Is(CustomRoles.Altair) && !target.Is(CustomRoles.Loyal))
                 {
                     IsNonLover = false;
                     SendRPC();
@@ -167,10 +173,18 @@ public sealed class Madonna : RoleBase, ISelfVoter
                     IsNonLover = false;
                     Vindictive = true;
                     SendRPC();
-                    Logger.Info($"Player: {Player.name},Target: {target.name}　相手がラバーズなので断わられた{LoverChenge}に役職変更。", "Madonna");
-                    Utils.SendMessage(string.Format(GetString("Skill.MadoonnaMynotcollect"), UtilsName.GetPlayerColorAndText(target, true), GetString($"{LoverChenge}")) + GetString("VoteSkillFin"), Player.PlayerId);
-                    Utils.SendMessage(string.Format(GetString("Skill.MadonnaOneLoverNo"), UtilsName.GetPlayerColorAndText(Player, true)), target.PlayerId);
-
+                    if (target.Is(CustomRoles.Loyal))
+                    {
+                        Logger.Info($"Player: {Player.name},Target: {target.name}　相手がロイヤルなので断わられた{LoverChenge}に役職変更。", "Madonna");
+                        Utils.SendMessage(string.Format(GetString("Skill.MadoonnaMyLoyal"), UtilsName.GetPlayerColorAndText(target, true), GetString($"{LoverChenge}")) + GetString("VoteSkillFin"), Player.PlayerId);
+                        Utils.SendMessage(string.Format(GetString("Skill.MadoonnaLoyal"), UtilsName.GetPlayerColorAndText(Player, true)), target.PlayerId);
+                    }
+                    else
+                    {
+                        Logger.Info($"Player: {Player.name},Target: {target.name}　相手がラバーズなので断わられた{LoverChenge}に役職変更。", "Madonna");
+                        Utils.SendMessage(string.Format(GetString("Skill.MadoonnaMynotcollect"), UtilsName.GetPlayerColorAndText(target, true), GetString($"{LoverChenge}")) + GetString("VoteSkillFin"), Player.PlayerId);
+                        Utils.SendMessage(string.Format(GetString("Skill.MadonnaOneLoverNo"), UtilsName.GetPlayerColorAndText(Player, true)), target.PlayerId);
+                    }
                     UtilsGameLog.AddGameLog($"Madonna", string.Format(GetString("Log.MadoonaFa"), UtilsName.GetPlayerColorAndText(Player, true), UtilsName.GetPlayerColorAndText(target, true)));
                     target.RpcProtectedMurderPlayer();
                 }

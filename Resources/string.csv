@@ -317,7 +317,8 @@
 "Absorb","Absorb","アブソーブ"
 "Notice","Notice","ノーティス"
 "Trapping","Trapping","トラッピング"
-"Medicalrecord","Medicalrecord","カルテ"
+"Medicalrecord","Medical record","カルテ"
+"Loyal","Loyal","ロイヤル"
 
 "# デバフ属性"
 "SlowStarter","SlowStarter","スロースターター"
@@ -618,6 +619,7 @@
 "AbsorbInfo","absorb for a short while","スポンジも驚く吸収力"
 "TrappingInfo","Trap your enemies","敵を罠にはめよう","引诱敌人落入你的陷阱当中","誘捕你的敵人","Ловите своих врагов","Prenda os seus inimigos","Prenda os seus inimigos"
 "MedicalrecordInfo","","私の死因は..."
+"LoyalInfo","","絶対に裏切るもんか！"
 
 "# デバフ属性"
 "SlowStarterInfo","I'm sure he'll do it later","んー...後5分だけぇ..."
@@ -963,6 +965,7 @@
 "AbsorbInfoLong","Prevents you from being killed while the number of survivors remains above the set threshold or until the set number of days has passed.","設定人数以上が生存または、設定日数までの間、キルをガードする。"
 "TrappingInfoLong","Add-ons:\nWhen you are killed, you immobilize your killer for a configurable amount of time.","(属性):\nキルされると、キルした人を数秒間移動不可+通報不可にすることができる。\nトラッパーに付与された場合、トラッパーの移動不可秒数 + この役職の移動不可秒数間移動不可になる。\nラストインポスター・属性付与設定等で重複付与された場合、属性付与設定側の移動不可秒数 + この属性全体の設定の移動不可秒数間移動不可になる。","(船员阵营):\n陷阱师被击杀时，凶手一段时间内将不能移动。","(船員):\n如果設限者被殺,殺他的兇手將會被困在原地幾秒(可以設定)","(Член Экипажа):\nПосле того как Охотника убьют, то его убийца будет обездвижен на несколько секунд. (время зависит от настроек)","(Tripulantes): \nAo ser morto, imobilize o seu assassino por um certo período. (configurável)",""
 "MedicalrecordInfoLong","Add-ons:\n","(属性):\n死亡すると全員に死因が公開される。"
+"LoyalInfoLong","Add-ons:\n","(属性):\nサイドキックされなくなる。\nまた、ラバーズ系属性も付与されない。\n\n無効化される能力一覧→\n・<#ff1919>イレイサー</color>の消去　・<#ff1919>イビルメーカー</color>のサイドキック ・<#ff1919>マフィア</color>のサイドキック\n・<#ff1919>サイドキックマッドメイト</color>　・<#00b4eb>ジャッカルドール</color>　・<#f09199>マドンナ</color>の告白"
 
 "# デバフ属性"
 "SlowStarterInfoLong","Add-ons:\nGive to Impostor Only.\nCan't make a kill until the number of imposters is reduced.","(属性):\nインポスターにしか付与されない。\n味方の生存人数が一定人数を下回るまでキルできない。"
@@ -2036,6 +2039,7 @@
 "GiveSunglasses","Give<#2e103d>Sunglasses</color>","<#2e103d>サングラス</color>を付与する"
 "GivePowerful","Give<#f08e39>Powerful</color>","<#f08e39>パワフル</color>を付与する"
 "GiveTrapping","Give<#5a8fd0>Trapping</color>","<#5a8fd0>トラッピング</color>を付与する"
+"GiveLoyal","Give <#8b0000>Loyal</color>","<#8b0000>ロイヤル</color>を付与する"
 
 "GiveGuesserInfo","Guess the position and make the kill.","役職を推測してキルを行う"
 "GiveWatchingInfo","Anonymous voting is turned off.","匿名投票がOFFになる"
@@ -2212,7 +2216,9 @@
 "Skill.MadReduced","\n\n★","\n\n★さっきの会議で{0}の投票数が{1}票減っていたぞ!!"
 "Skill.Balancer","I've {1} the {0} person.","{0}を{1}さんにしました。"
 "Skill.MadoonnaMyCollect","I confessed to {0}!\nHe and I became Lovers.\n\n","{0}に告白しました。\n{0}とマドンナラバーズになりました！\n\n"
-"Skill.MadoonnaMynotcollect","I confessed to {0}!\nBut he has a girlfriend... :(\n\nYou Role is {1} Next Turn.\n\n","{0}に告白しました。\n{0}には大切な彼女がいるので断られました...\n\n次ターンからあなたの役職は{1}になります。\n\n"
+"Skill.MadoonnaMynotcollect","I confessed to {0}!\nBut he has a girlfriend... :(\n\nYou Role is {1} Next Turn.\n\n","{0}に告白しました。\n{0}には大切な彼女がいるので断られました...\n\n次ターンからあなたの役職は{1}になります。\n\n""Skill.MadoonnaMynotcollect","I confessed to {0}!\nBut he has a girlfriend... :(\n\nYou Role is {1} Next Turn.\n\n","{0}に告白しました。\n{0}には大切な彼女がいるので断られました...\n\n次ターンからあなたの役職は{1}になります。\n\n"
+"Skill.MadoonnaMyLoyal","I confessed to {0}!\nBut he is a Loyal... :(\n\nYou Role is {1} Next Turn.\n\n","{0}に告白しました。\n{0}は仲間を裏切りたくないので断られました...\n\n次ターンからあなたの役職は{1}になります。\n\n"
+"Skill.MadoonnaLoyal","{0} confessed to me. I refused.","{0}から告白された...\nが仲間を裏切りたくないので断った。"
 "Skill.MadoonnaCollect","{0} confessed to me.{0} and I became Lovers.","{0}から告白された...\n{0}とマドンナラバーズになりました！"
 "Skill.Madoonnanotcollect","{0} confessed to me. I refused.","{0}から告白された...\nが私には大切な彼女がいるので断った。"
 "Skill.MadonnnaOneLovertarget","I tried to confess to {0}... I can feel his eyes on me.... Am I not allowed to do that?"\n\nYou Role is {1} Next Turn.\n\n","{0}に告白しようとした...\nがどこからか物凄い視線を感じる...\n告白は控えておこう...\n\n次ターンからあなたの役職は{1}になります。\n\n"

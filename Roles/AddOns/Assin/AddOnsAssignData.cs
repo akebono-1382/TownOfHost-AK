@@ -30,14 +30,11 @@ namespace TownOfHost.Roles.AddOns.Common
         {
             CustomRoles.Emptiness,
             CustomRoles.Amnesiac,
-            CustomRoles.GuardianAngel,
             CustomRoles.SKMadmate,
-            CustomRoles.Jackaldoll,
             CustomRoles.HASFox,
             CustomRoles.HASTroll,
             CustomRoles.GM,
             CustomRoles.TaskPlayerB,
-            CustomRoles.SpiritGuide
         };
         static readonly IEnumerable<CustomRoles> ValidRoles = CustomRolesHelper.AllRoles.Where(role => !InvalidRoles.Contains(role));
 
@@ -45,6 +42,36 @@ namespace TownOfHost.Roles.AddOns.Common
         {
             this.IdStart = idStart;
             this.Role = role;
+            if (role is CustomRoles.Loyal)
+            {
+                CrewmateMaximum = IntegerOptionItem.Create(idStart++, "%roleTypes%Maximum", new(0, 15, 1), 15, TabGroup.Addons, false)
+                    .SetParent(CustomRoleSpawnChances[role]).SetParentRole(role)
+                    .SetValueFormat(OptionFormat.Players);
+                CrewmateMaximum.ReplacementDictionary = new Dictionary<string, string> { { "%roleTypes%", Utils.ColorString(Palette.CrewmateBlue, GetString("TeamCrewmate")) } };
+                CrewmateAssignTarget = (AssignOptionItem)AssignOptionItem.Create(idStart++, "FixedRole", 0, TabGroup.Addons, false, crew: true, notassing: Loyal.remove)
+                    .SetParent(CrewmateMaximum).SetParentRole(role);
+                ImpostorMaximum = IntegerOptionItem.Create(idStart++, "%roleTypes%Maximum", new(0, 3, 1), 3, TabGroup.Addons, false)
+                    .SetParent(CustomRoleSpawnChances[role])
+                    .SetValueFormat(OptionFormat.Players).SetParentRole(role);
+                ImpostorMaximum.ReplacementDictionary = new Dictionary<string, string> { { "%roleTypes%", Utils.ColorString(Palette.ImpostorRed, GetString("TeamImpostor")) } };
+                ImpostorAssignTarget = (AssignOptionItem)AssignOptionItem.Create(idStart++, "FixedRole", 0, TabGroup.Addons, false, imp: true, notassing: Loyal.remove)
+                    .SetParent(ImpostorMaximum).SetParentRole(role);
+                MadmateMaximum = IntegerOptionItem.Create(idStart++, "%roleTypes%Maximum", new(0, 15, 1), 15, TabGroup.Addons, false)
+                    .SetParent(CustomRoleSpawnChances[role]).SetParentRole(role)
+                    .SetValueFormat(OptionFormat.Players);
+                MadmateMaximum.ReplacementDictionary = new Dictionary<string, string> { { "%roleTypes%", Utils.ColorString(Palette.ImpostorRed, GetString("Madmate")) } };
+                MadmateAssignTarget = (AssignOptionItem)AssignOptionItem.Create(idStart++, "FixedRole", 0, TabGroup.Addons, false, mad: true, notassing: Loyal.remove)
+                    .SetParent(MadmateMaximum).SetParentRole(role);
+                NeutralMaximum = IntegerOptionItem.Create(idStart++, "%roleTypes%Maximum", new(0, 15, 1), 15, TabGroup.Addons, false)
+                    .SetParent(CustomRoleSpawnChances[role]).SetParentRole(role)
+                    .SetValueFormat(OptionFormat.Players);
+                NeutralMaximum.ReplacementDictionary = new Dictionary<string, string> { { "%roleTypes%", Utils.ColorString(Palette.AcceptedGreen, GetString("Neutral")) } };
+                NeutralAssignTarget = (AssignOptionItem)AssignOptionItem.Create(idStart++, "FixedRole", 0, TabGroup.Addons, false, neu: true, notassing: Loyal.remove)
+                    .SetParent(NeutralMaximum).SetParentRole(role);
+                if (!AllData.ContainsKey(role)) AllData.Add(role, this);
+                else Logger.Warn("重複したCustomRolesを対象とするAddOnsAssignDataが作成されました", "AddOnsAssignData");
+                return;
+            }
             if (assignCrewmate)
             {
                 CrewmateMaximum = IntegerOptionItem.Create(idStart++, "%roleTypes%Maximum", new(0, 15, 1), 15, TabGroup.Addons, false)
@@ -119,7 +146,9 @@ namespace TownOfHost.Roles.AddOns.Common
         {
             var rnd = IRandom.Instance;
             var candidates = new List<PlayerControl>();
-            var validPlayers = PlayerCatch.AllPlayerControls.Where(pc => ValidRoles.Contains(pc.GetCustomRole()));
+            var validPlayers = data.Role is CustomRoles.Loyal
+                ? PlayerCatch.AllPlayerControls.Where(pc => Loyal.ValidRoles.Contains(pc.GetCustomRole()))
+                : PlayerCatch.AllPlayerControls.Where(pc => ValidRoles.Contains(pc.GetCustomRole()));
 
             if (data.CrewmateMaximum != null)
             {
