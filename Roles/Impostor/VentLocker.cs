@@ -6,7 +6,6 @@ using Hazel;
 using TownOfHost.Roles.Core;
 using TownOfHost.Roles.Core.Interfaces;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
 
 namespace TownOfHost.Roles.Impostor;
 
@@ -28,7 +27,7 @@ public sealed class VentLocker : RoleBase, IImpostor, IDoubleTrigger, IUsePhanto
         : base(RoleInfo, player)
     {
         KillCooldown = OptionKillCooldown.GetFloat();
-        Cooldown = 0.1f;
+        Cooldown = OptionCooldown.GetFloat();
         Duration = OptionDuration.GetFloat();
 
         InVent = false;
