@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 using TownOfHost.Roles.Core;
 using TownOfHost.Roles.Crewmate;
+using TownOfHost.Roles.Impostor;
 using TownOfHost.Roles.Neutral;
 using static TownOfHost.Options;
 
@@ -111,8 +112,35 @@ namespace TownOfHost
                     .SetValueFormat(OptionFormat.Pieces);
                 numShortTasks.ReplacementDictionary = replacementDic;
             }
+            //Keynotfound対策
+            else if (role is CustomRoles.Braid)
+            {
+                idStart = Driver.RoleInfo.ConfigId + 50;
+                doOverride = BooleanOptionItem.Create(idStart++, "doOverride", tasks?.defo ?? false, tab, false)
+                    .SetParent(parent is null ? Options.CustomRoleSpawnChances[CustomRoles.Driver] : parent)
+                    .SetParentRole(CustomRoles.Driver)
+                    .SetValueFormat(OptionFormat.None);
+                doOverride.ReplacementDictionary = replacementDic;
+                numCommonTasks = IntegerOptionItem.Create(idStart++, "roleCommonTasksNum", new(0, 99, 1), tasks?.common ?? 3, tab, false)
+                    .SetParent(doOverride)
+                    .SetParentRole(CustomRoles.Driver)
+                    .SetValueFormat(OptionFormat.Pieces);
+                numCommonTasks.ReplacementDictionary = replacementDic;
+                numLongTasks = IntegerOptionItem.Create(idStart++, "roleLongTasksNum", new(0, 99, 1), tasks?.Long ?? 3, tab, false)
+                    .SetParent(doOverride)
+                    .SetParentRole(CustomRoles.Driver)
+                    .SetValueFormat(OptionFormat.Pieces);
+                numLongTasks.ReplacementDictionary = replacementDic;
+                numShortTasks = IntegerOptionItem.Create(idStart++, "roleShortTasksNum", new(0, 99, 1), tasks?.Short ?? 3, tab, false)
+                    .SetParent(doOverride)
+                    .SetParentRole(CustomRoles.Driver)
+                    .SetValueFormat(OptionFormat.Pieces);
+                numShortTasks.ReplacementDictionary = replacementDic;
+            }
+
             else
             {
+                //role = role == CustomRoles.Driver ? CustomRoles.Braid : role;
                 doOverride = BooleanOptionItem.Create(idStart++, "doOverride", tasks?.defo ?? false, tab, false).SetParent(parent is null ? CustomRoleSpawnChances[role] : parent).SetParentRole(role)
                     .SetValueFormat(OptionFormat.None);
                 doOverride.ReplacementDictionary = replacementDic;
@@ -135,10 +163,8 @@ namespace TownOfHost
         /// <summary>
         /// タスクの上書き設定。
         /// </summary>
-        /// <param name="idStart">ID(+4..?まで使用するので注意)</param>
-        /// <param name="tab">タブ</param>
-        /// <param name="role">設定に出すロール</param>
-        /// <param name="RoleName">設定名(ユニット用)</param>
+        /// <param name="idOffset">ID(+4..?まで使用するので注意)</param>
+        /// <param name="rolename">設定名(ユニット用)</param>
         public static OverrideTasksData Create(SimpleRoleInfo roleInfo, int idOffset, CustomRoles rolename = CustomRoles.NotAssigned, (bool defo, int common, int Long, int Short)? tasks = null, OptionItem parent = null)
         {
             return new OverrideTasksData(roleInfo.ConfigId + idOffset, roleInfo.Tab, rolename is CustomRoles.NotAssigned ? roleInfo.RoleName : rolename, rolename, tasks, parent);
@@ -187,6 +213,7 @@ namespace TownOfHost
         }
         public static SoloWinOption Create(SimpleRoleInfo roleInfo, int idOffset, CustomRoles rolename = CustomRoles.NotAssigned, Func<bool> show = null, int defo = 0)
         {
+            if (rolename is CustomRoles.MadonnaLovers) rolename = CustomRoles.NotAssigned;
             return new SoloWinOption(roleInfo.ConfigId + idOffset, roleInfo.Tab, rolename is CustomRoles.NotAssigned ? roleInfo.RoleName : rolename, rolename, show, defo: defo);
         }
     }

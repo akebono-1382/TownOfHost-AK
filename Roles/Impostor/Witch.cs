@@ -46,7 +46,6 @@ namespace TownOfHost.Roles.Impostor
             CustomRoleManager.MarkOthers.Add(GetMarkOthers);
             cool = OptionShcool.GetFloat();
             occool = cool;
-            if (NowSwitchTrigger == SwitchTrigger.TriggerDouble) Player.AddDoubleTrigger();
         }
         public override void OnDestroy()
         {
@@ -92,7 +91,6 @@ namespace TownOfHost.Roles.Impostor
             SpelledPlayer.Clear();
             NowSwitchTrigger = (SwitchTrigger)OptionModeSwitchAction.GetValue();
             Witches.Add(this);
-            Player.AddDoubleTrigger();
         }
         private void SendRPC(bool doSpell, byte target = 255)
         {

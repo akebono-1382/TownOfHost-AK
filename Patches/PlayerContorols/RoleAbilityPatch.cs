@@ -13,6 +13,7 @@ using TownOfHost.Roles.Ghost;
 using TownOfHost.Roles.AddOns.Common;
 using TownOfHost.Patches.ISystemType;
 using TownOfHost.Roles.Neutral;
+using TownOfHost.Roles.Impostor;
 
 namespace TownOfHost
 
@@ -371,6 +372,79 @@ namespace TownOfHost
             }
         }
     }
+    [HarmonyPatch(typeof(PlayerPhysics), nameof(PlayerPhysics.CoExitVent))]
+    class CoExitVentPatch
+    {
+        public static bool Prefix(PlayerPhysics __instance, [HarmonyArgument(0)] int id)
+        {
+            var user = __instance.myPlayer;
+            var pos = __instance.transform.position;
+
+            if (VentLocker.IsTarget(user))
+            {
+                if (user != PlayerControl.LocalPlayer)
+                {
+                    foreach (var pc in PlayerCatch.AllPlayerControls)
+                    {
+                        if (pc == user) continue; //本人とホストは別の処理
+                        if (pc.PlayerId == PlayerControl.LocalPlayer.PlayerId && GameStates.CalledMeeting is false)
+                        {
+                            __instance.myPlayer.RpcSnapToDesync(pc, pos);
+                            continue;
+                        }
+                        Dictionary<int, float> Distance = new();
+                        Vector2 position = pc.transform.position;
+                        //一番遠いベントを調べて送る
+                        foreach (var vent in ShipStatus.Instance.AllVents)
+                            Distance.Add(vent.Id, Vector2.Distance(position, vent.transform.position));
+                        var ventid = Distance.OrderByDescending(x => x.Value).First().Key;
+                        var sender = CustomRpcSender.Create("Farthest Vent", SendOption.None)
+                            .StartMessage(pc.GetClientId())
+                            .AutoStartRpc(__instance.NetId, (byte)RpcCalls.BootFromVent, pc.GetClientId())
+                            .Write(ventid)
+                            .EndRpc()
+                            .EndMessage();
+                        sender.SendMessage();
+                        if (GameStates.CalledMeeting is false) __instance.myPlayer.RpcSnapToDesync(pc, pos);
+                    }
+
+                    int clientId = user.GetClientId();
+                    {
+                        var sender = CustomRpcSender.Create("BootFromVent", SendOption.None);
+                        sender.AutoStartRpc(__instance.NetId, RpcCalls.BootFromVent, clientId)
+                            .Write(id).EndRpc();
+                        sender.AutoStartRpc(__instance.NetId, RpcCalls.EnterVent, clientId)
+                            .Write(id).EndRpc();
+                        sender.AutoStartRpc(user.NetId, RpcCalls.ProtectPlayer, clientId)
+                            .WriteNetObject(user)
+                            .Write(0).EndRpc();
+                        sender.EndMessage();
+                        sender.SendMessage();
+                    }
+
+                    _ = new LateTask(() =>
+                    {
+                        MessageWriter writer2 = AmongUsClient.Instance.StartRpcImmediately(__instance.NetId, (byte)RpcCalls.BootFromVent, SendOption.None, clientId);
+                        writer2.Write(id);
+                        AmongUsClient.Instance.FinishRpcImmediately(writer2);
+                        __instance.myPlayer.inVent = true;
+                        __instance.myPlayer.walkingToVent = false;
+                        __instance.myPlayer.moveable = false;
+                        __instance.myPlayer.Visible = false;
+                    }, 0.8f, "Vent- EnterVent", true);
+                    _ = new LateTask(() =>
+                    {
+                        __instance.myPlayer.inVent = true;
+                        __instance.myPlayer.walkingToVent = false;
+                        __instance.myPlayer.moveable = false;
+                        __instance.myPlayer.Visible = false;
+                    }, 1.5f, "FixVentState", true);
+                }
+                return false;
+            }
+            return true;
+        }
+    }
 
     [HarmonyPatch(typeof(PlayerPhysics), nameof(PlayerPhysics.CoEnterVent))]
     class CoEnterVentPatch
@@ -526,13 +600,13 @@ namespace TownOfHost
 
             if (!(user.Data.Role.Role == RoleTypes.Engineer || user.GetCustomRole().GetRoleInfo()?.BaseRoleType.Invoke() == RoleTypes.Engineer))//エンジニアでなく
             {
-                if (!user.CanUseImpostorVentButton()) //インポスターベントも使えない
+                if (!user.CanUseImpostorVentButton() && !VentLocker.IsTarget(user)) //インポスターベントも使えない
                 {
                     if (log) Logger.Info($"{pp.name}はエンジニアでもインポスターベントも使えないため弾きます。", "OnenterVent");
                     return false;
                 }
             }
-            if (Utils.CantUseVent)
+            if (Utils.CantUseVent && !VentLocker.IsTarget(user))
             {
                 if (log) Logger.Info($"{pp.name}がベントに入ろうとしましたがベントが無効化されているので弾きます。", "OnenterVent");
                 return false;

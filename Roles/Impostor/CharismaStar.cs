@@ -78,8 +78,6 @@ public sealed class CharismaStar : RoleBase, IImpostor, IUsePhantomButton, IDoub
 
     public override void Add()
     {
-        Player.AddDoubleTrigger();
-
         gatherLimitCount = gatherMaxCount;
         gatherChoosePlayers = new(GameData.Instance.PlayerCount);
     }

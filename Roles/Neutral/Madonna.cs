@@ -78,7 +78,7 @@ public sealed class Madonna : RoleBase, ISelfVoter
     };
     private static void SetupOptionItem()
     {
-        SoloWinOption.Create(RoleInfo, 9, CustomRoles.MadonnaLovers, () => !MadonnaLoverAddwin.GetBool(), defo: 13);
+        SoloWinOption.Create(RoleInfo, 9, CustomRoles.Madonna,/*MadonnaLovers*/ () => !MadonnaLoverAddwin.GetBool(), defo: 13);
         var cRolesString = ChangeRoles.Select(x => x.ToString()).ToArray();
         Optionlimit = IntegerOptionItem.Create(RoleInfo, 10, Option.Madonnalimit, new(1, 10, 1), 3, false).SetValueFormat(OptionFormat.day);
         OptionLoverChenge = StringOptionItem.Create(RoleInfo, 11, Option.MadonnaFallChenge, cRolesString, 4, false);

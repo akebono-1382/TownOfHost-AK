@@ -8,7 +8,7 @@
     <langVersion>preview</langVersion>
     <AssemblyName>TownOfHost-AK</AssemblyName>
     <NoWarn>CS0169, CS0414</NoWarn>
-	<AmongUs>C:\Program Files (x86)\Steam\steamapps\common\Among Us TOHP</AmongUs>
+	<AmongUs>C:\Program Files (x86)\Steam\steamapps\common\Among Us_TOHA</AmongUs>
   </PropertyGroup>
 
   <ItemGroup>
@@ -27,6 +27,10 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+  </ItemGroup>
+    
+  <ItemGroup>
+    <Folder Include="obj\" />
   </ItemGroup>
 
   <Target Name="Copy" AfterTargets="Build" Condition="'$(AmongUs)' != ''">

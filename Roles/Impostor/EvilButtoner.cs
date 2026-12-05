@@ -30,7 +30,6 @@ namespace TownOfHost.Roles.Impostor
             abilitycooldown = OptionAbilityCooldown.GetFloat();
             CanUseMeCall = OptionCanUseMeCall.GetBool();
             Limit = OptionMaximum.GetInt();
-            Player.AddDoubleTrigger();
         }
         static OptionItem OptionKillCoolDown; static float killcooldown;
         static OptionItem OptionMaximum; int Limit;

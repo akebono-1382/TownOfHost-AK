@@ -79,7 +79,20 @@ namespace TownOfHost
             int NumLongTasks = Main.NormalOptions.NumLongTasks;
             int NumShortTasks = Main.NormalOptions.NumShortTasks;
 
-            if (OverrideTasksData.AllData.TryGetValue(role, out var data) && data.doOverride.GetBool())
+            if (role is CustomRoles.Braid)
+            {
+                if (OverrideTasksData.AllData.TryGetValue(CustomRoles.Driver, out var data) && data.doOverride.GetBool())
+                {
+                    hasCommonTasks = data.numCommonTasks.GetInt() == Main.NormalOptions.NumCommonTasks;
+                    NumCommonTasks = data.numCommonTasks.GetInt();
+                    // コモンタスク(通常タスク)を割り当てるかどうか
+                    // 割り当てる場合でも再割り当てはされず、他のクルーと同じコモンタスクが割り当てられる。
+                    NumLongTasks = data.numLongTasks.GetInt();      // 割り当てるロングタスクの数
+                    NumShortTasks = data.numShortTasks.GetInt();    // 割り当てるショートタスクの数
+                                                                    // ロングとショートは常時再割り当てが行われる。
+                }
+            }
+            else if (OverrideTasksData.AllData.TryGetValue(role, out var data) && data.doOverride.GetBool())
             {
                 hasCommonTasks = data.numCommonTasks.GetInt() == Main.NormalOptions.NumCommonTasks;
                 NumCommonTasks = data.numCommonTasks.GetInt();
@@ -89,6 +102,7 @@ namespace TownOfHost
                 NumShortTasks = data.numShortTasks.GetInt();    // 割り当てるショートタスクの数
                                                                 // ロングとショートは常時再割り当てが行われる。
             }
+
             if (pc.Is(CustomRoles.Workhorse))
                 (hasCommonTasks, NumCommonTasks, NumLongTasks, NumShortTasks) = Workhorse.TaskData;
 

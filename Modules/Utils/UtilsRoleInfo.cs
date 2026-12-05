@@ -307,33 +307,33 @@ namespace TownOfHost
                 "プロボウラー" or "プロボーラー" => GetString("ProBowler"),
                 "一途な狼" or "一途" or "いちず" => GetString("EarnestWolf"),
                 "ヴァイパー" or "バイパー" => GetString("Viper"),
+                "ドライバーとブレイド" => GetString("Driver"),
+                "ゴッドファーザーとジャニター" or "ゴッド" or "ゴドファ" => GetString("Godfather"),
+                "清掃員" or "ジャニ" or "清掃" or "クリーナー" or "掃除" or "掃除員" => GetString("Janitor"),
 
                 //マッドメイト
+                "マッド" => GetString("Madmate"),
                 "サイドキックマッドメイト" => GetString("SKMadmate"),
 
                 //クルーメイト
                 "ぽんこつ占い師" or "ポンコツ占い師" => GetString("PonkotuTeller"),
                 "エンジニア" => GetString("Engineer"),
-                "科学者" => GetString("Scientist"),
-                "トラッカー" => GetString("Tracker"),
-                "ノイズメーカー" => GetString("Noisemaker"),
+                "科学者" or "科学" => GetString("Scientist"),
+                "トラッカー" or "ナイストラッカー" => GetString("Tracker"),
+                "ノイズメーカー" or "ノイメ" or "ノイズ" => GetString("Noisemaker"),
                 "裁判官" or "ジャッジ" => GetString("Judge"),
                 "巫女" or "みこ" or "ふじょ" => GetString("ShrineMaiden"),
                 "クルー" or "クルーメイト" => GetString("Crewmate"),
                 "狼少年" or "オオカミ少年" or "おおかみ少年" => GetString("WolfBoy"),
-                "ギャスプ" or "ギャプス" or "ギャスフ" => GetString("Gasp"),//これを許していいのか。
+                "ギャスプ" or "ギャプス" or "ギャスフ" or "ぎゃすぷ" => GetString("Gasp"),//これを許していいのか。
 
                 //第3陣営
                 "ラバーズ" or "リア充" or "恋人" => GetString("Lovers"),
                 "片思い" or "片想い" => GetString("OneLove"),
                 "シュレディンガーの猫" or "シュレ猫" => GetString("SchrodingerCat"),
-                "ジャッカルドール" => GetString("Jackaldoll"),
+                "ジャッカルドール" or "ドール" or "サイドキック" or "フレンズ" => GetString("Jackaldoll"),
                 "きつね" or "ようこ" or "妖狐" => GetString("Fox"),
-                "ヴァルチャー" or "バルチャー" => GetString("Vulture"),
-
-                "ドライバーとブレイド" => GetString("Driver"),
-                "ゴッドファーザーとジャニター" or "ゴッド" or "ゴドファ" => GetString("Godfather"),
-                "清掃員" or "ジャニ" or "清掃" or "クリーナー" or "掃除" or "掃除員" => GetString("Janitor"),
+                "ヴァルチャー" or "バルチャー" or "ハゲタカ" => GetString("Vulture"),
 
                 "織姫と彦星" => GetString("Vega"),
                 _ => text,

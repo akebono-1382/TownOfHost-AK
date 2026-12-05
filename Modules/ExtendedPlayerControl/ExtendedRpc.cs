@@ -542,7 +542,6 @@ namespace TownOfHost
                 {
                     if (player.PlayerId == PlayerControl.LocalPlayer.PlayerId)
                     {
-                        //GMでモーションはただうるさいだけなので消す
                         if (GameStates.IsMeeting is false && !PlayerControl.LocalPlayer.Is(CustomRoles.GM))
                             DestroyableSingleton<HudManager>.Instance.KillOverlay.ShowKillAnimation(player.Data, player.Data);
                     }
@@ -674,16 +673,12 @@ namespace TownOfHost
         }
         public static void RpcRevive(this PlayerControl pc)
         {
-            // 1. ホスト側の死亡状態を戻す
             pc.Data.IsDead = false;
-            pc.Data.MarkDirty();            // NetworkedPlayerInfoを全員に同期
-            pc.Revive();                    // ホスト自身のローカル状態(layer・見た目など)を戻す
+            pc.Revive();
+            pc.Data.MarkDirty();
 
-            // 2. 全員に「ゴースト役職ではない」役職を送る
-            //    (元の基底役職 = Crewmate / Engineer / Impostor など)
             pc.RpcSetRole(pc.GetCustomRole().GetRoleTypes(), true);
 
-            // 3. MOD側の状態も戻す
             var state = PlayerState.GetByPlayerId(pc.PlayerId);
             state.IsDead = false;
             state.DeathReason = CustomDeathReason.etc;
@@ -705,13 +700,13 @@ namespace TownOfHost
             if (seer.PlayerId == PlayerControl.LocalPlayer.PlayerId)
             {
                 pc.SetColor(Color);
-                /*if (NonSkin)
+                if (NonSkin)
                 {
                     pc.SetSkin("", Color);
                     pc.SetHat("", Color);
                     pc.SetVisor("", Color);
                     return;
-                }*/
+                }
             }
             var sender = CustomRpcSender.Create("DChengeColor", SendOption.Reliable);
             sender.StartMessage(seer.GetClientId());
@@ -721,7 +716,7 @@ namespace TownOfHost
             .Write(Color)
             .EndRpc();
 
-            /*if (NonSkin)
+            if (NonSkin)
             {
                 sender.StartRpc(pc.NetId, RpcCalls.SetHatStr)
                 .Write("")
@@ -735,39 +730,36 @@ namespace TownOfHost
                 .Write("")
                 .Write(pc.GetNextRpcSequenceId(RpcCalls.SetVisorStr))
                 .EndRpc();
-            }*/
+            }
             sender.EndMessage();
             sender.SendMessage();
         }
         public static void OnlySeeMyPet(this PlayerControl pc, string petid = null)
-        {
-            //一旦解禁
-            //return;
-            
+        {            
             petid ??= Camouflage.PlayerSkins.TryGetValue(pc.PlayerId, out var outfit) ? outfit.PetId : "";
             if (petid is "pet_EmptyPet" or "") return;
             if (CustomWinnerHolder.WinnerTeam is not CustomWinner.Default) return;
             pc.RpcSetPet("");
 
-            /*foreach (var ap in PlayerCatch.AllPlayerControls)
+            foreach (var ap in PlayerCatch.AllPlayerControls)
             {
                 var petId = "";
                 if (ap.GetClient() == null) continue;
-                if (pc.PlayerId == ap.PlayerId && pc.IsAlive()) petId = petid;
+                if (pc.PlayerId == ap.PlayerId && pc.IsAlive()) continue; //petId = petid;
 
                 MessageWriter writer = AmongUsClient.Instance.StartRpcImmediately(pc.NetId, (byte)RpcCalls.SetPetStr, SendOption.None, ap.GetClientId());
                 writer.Write(petId);
                 writer.Write(pc.GetNextRpcSequenceId(RpcCalls.SetPetStr));
                 AmongUsClient.Instance.FinishRpcImmediately(writer);
-            }*/
+            }
             
-            if (pc.IsAlive() && pc.GetClient() != null)
+            /*if (pc.IsAlive() && pc.GetClient() != null)
             {
                 MessageWriter writer = AmongUsClient.Instance.StartRpcImmediately(pc.NetId, (byte)RpcCalls.SetPetStr, SendOption.None, pc.GetClientId());
                 writer.Write(petid);
                 writer.Write(pc.GetNextRpcSequenceId(RpcCalls.SetPetStr));
                 AmongUsClient.Instance.FinishRpcImmediately(writer);
-            }
+            }*/
 
             pc.RawSetPet(pc.PlayerId == PlayerControl.LocalPlayer.PlayerId ? petid : "pet_EmptyPet", pc.Data.DefaultOutfit.ColorId);
         }

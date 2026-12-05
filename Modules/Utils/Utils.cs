@@ -935,6 +935,23 @@ namespace TownOfHost
 
             return true;
         }
+        /// <summary>
+        /// ベントに実際に入れる位置を取得します
+        /// </summary>
+        /// <param name="vent"></param>
+        /// <returns></returns>
+        public static Vector2 GetEnterblePos(this Vent vent)
+        {
+            if (vent == null)
+            {
+                Logger.Error("Ventがnull", "Utils");
+                return Vector2.zero;
+            }
+            Vector2 vpos = vent.transform.position;
+            vpos.x -= 0.05f;
+            vpos.y += 0.29f;
+            return vpos;
+        }
         public static Dictionary<int, ICollection<(byte sentto, string title, string text)>> meetingsendhis = new();
         [GameModuleInitializer]
         public static void Init()

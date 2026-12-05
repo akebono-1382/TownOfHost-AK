@@ -86,7 +86,7 @@ static class Event
     public static Dictionary<CustomRoles, Func<bool>> EventRoles = new()
     {
     };
-    public static HashSet<CustomRoles> remove = new()
+    public static CustomRoles[] remove = 
     {
         //Event
         CustomRoles.Altair,

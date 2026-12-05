@@ -2,6 +2,7 @@ using AmongUs.GameOptions;
 
 using TownOfHost.Roles.Core;
 using TownOfHost.Roles.Core.Interfaces;
+using TownOfHost.Roles.Impostor;
 using static TownOfHost.Roles.Impostor.Driver;
 
 namespace TownOfHost.Roles.Madmate;
@@ -16,7 +17,7 @@ public sealed class Braid : RoleBase, IKillFlashSeeable, IDeathReasonSeeable
             () => OptionBraidCanUseVent.GetBool() ? RoleTypes.Engineer : RoleTypes.Crewmate,
             CustomRoleTypes.Madmate,
             16100,
-            null,
+            SetupOptionItem,
             "br",
             OptionSort: (0, 1),
             introSound: () => GetIntroSound(RoleTypes.Impostor),
@@ -48,7 +49,10 @@ public sealed class Braid : RoleBase, IKillFlashSeeable, IDeathReasonSeeable
 
         CustomRoleManager.MarkOthers.Add(GetMarkOthers);
     }
-
+    private static void SetupOptionItem()
+    {
+        //OverrideTasksData.Create(RoleInfo, 50);
+    }
     public static OverrideTasksData Tasks;
     public static bool TaskFin;
     public static bool DriverseeKillFlash;

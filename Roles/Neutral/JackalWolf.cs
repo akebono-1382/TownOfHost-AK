@@ -99,7 +99,6 @@ public sealed class JackalWolf : RoleBase,
             Logger.Info($"JackalWolf + {haverole}", "JackalWolf");
         }
         AddRole?.Add();
-        Player.AddDoubleTrigger();
     }
     public override void OnDestroy()
     {

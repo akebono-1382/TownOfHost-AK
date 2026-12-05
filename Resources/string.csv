@@ -91,9 +91,9 @@
 "Miner","Miner","マイナー"
 "Blinker","Blinker","ブリンカー"
 "Timeleaper","Time Leaper","タイムリーパー"
-"Rocket","Rocket","ロケット"
 "Hatekiller","Hate Killer","ヘイトキラー"
 "EvilWalker","Evil Walker","イビルウォーカー"
+"VentLocker","VentLocker","ベントロッカー"
 "#ImpostorName"
 
 "# マッドメイト系役職"
@@ -1627,7 +1627,7 @@
 "HatekillerMinKillCooldown","Min Kill Cooldown","最低キルクールダウン"
 "HatekillerImpostorVote","Count Impostor Vote","他インポスターの投票もカウントする"
 "HatekillerSelfVote","Count Self Vote","自投票もカウントする"
-"WarlockCantMoveTime","One Click","ワンクリックボタンで呪うようにする"
+"WarlockOneClick","One Click","ワンクリックボタンで呪うようにする"
 "WarlockCantMoveTime","","呪いキル後動けない時間"
 
 "## MadMate Role Setting"

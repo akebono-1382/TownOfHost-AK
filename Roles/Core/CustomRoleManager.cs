@@ -529,6 +529,7 @@ public static class CustomRoleManager
             if (IsGame) roleClass.ChengeRoleAdd();
             if (roleClass is ISelfVoter selfVoter) selfVoter.AddSelfVoter(player);
             if (roleClass is IRoomTasker roomTasker) roomTasker.AddRoomTaker(player.PlayerId);
+            if (roleClass is IDoubleTrigger) player.AddDoubleTrigger();
         }
         else
         {
@@ -845,7 +846,7 @@ public enum CustomRoles
     NekoKabocha,
     EvilHacker,
     Insider,
-    //TOH-A
+    //TOHK
     Bomber,
     TeleportKiller,
     AntiReporter,
@@ -885,6 +886,7 @@ public enum CustomRoles
     UnFortuner,
     Bloodlust,
     EvilButtoner,
+    //TOHA
     RocketLauncher,
     Explosioner,
     Florist,
@@ -900,6 +902,7 @@ public enum CustomRoles
     Rocket,
     Hatekiller,
     EvilWalker,
+    VentLocker,
     //DEBUG only Impostor
     //Madmate
     MadGuardian,
@@ -907,7 +910,7 @@ public enum CustomRoles
     MadSnitch,
     MadAvenger,
     SKMadmate,
-    //TOH-A
+    //TOHK
     MadJester,
     MadTeller,
     MadBait,
@@ -920,6 +923,7 @@ public enum CustomRoles
     Nue,
     MadHacker,
     MadWare,
+    //TOHA
     MadWalker,
     //DEBUG only Madmate
     //Crewmate(Vanilla)
@@ -942,7 +946,7 @@ public enum CustomRoles
     Doctor,
     Seer,
     TimeManager,
-    //TOH-A
+    //TOHK
     Gasp,
     VentMaster,
     ToiletFan,
@@ -983,6 +987,7 @@ public enum CustomRoles
     Observer,
     Satellite,
     Merlin,
+    //TOHA
     DebateMaster,
     Busker,
     Medium,
@@ -999,7 +1004,7 @@ public enum CustomRoles
     Terrorist,
     Executioner,
     Jackal,
-    //TOHA
+    //TOHK
     Remotekiller,
     Chef,
     JackalMafia,
@@ -1027,6 +1032,7 @@ public enum CustomRoles
     Fool,
     JackalWolf,
     TaskPlayerB,
+    //TOHA
     Havoc,
     Usurper,
     Alice,
@@ -1041,12 +1047,12 @@ public enum CustomRoles
     //GM
     GM,
     //Combination
-    Driver,
     Braid,
+    Driver,
     Vega,
     Altair,
-    // Sub-roll after 500
-    NotAssigned = 500,
+    // Sub-role after 1000
+    NotAssigned = 1000,
     LastImpostor,
     LastNeutral,
     Workhorse,
@@ -1054,7 +1060,8 @@ public enum CustomRoles
     OneWolf,
     //第三属性
     Lovers, RedLovers, YellowLovers, BlueLovers, GreenLovers, WhiteLovers, PurpleLovers,
-    MadonnaLovers, OneLove, Amanojaku, Faction,
+    MadonnaLovers,
+    OneLove, Amanojaku, Faction,
     //AddMadmate,
     //バフ
     Guesser,

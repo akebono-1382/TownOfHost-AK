@@ -279,9 +279,9 @@ namespace TownOfHost
                             var recrole = (CustomRoles)reader.ReadPackedInt32();
                             switch (recrole)
                             {
-                                case CustomRoles.Cakeshop:
+                                /*case CustomRoles.Cakeshop:
                                     Cakeshop.ReceivePublickRPC(reader);
-                                    break;
+                                    break;*/
                                 case CustomRoles.EvilBlender:
                                     EvilBlender.ReceivePublickRpc(reader);
                                     break;

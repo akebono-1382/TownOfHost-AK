@@ -82,7 +82,7 @@ public sealed class Driver : RoleBase, IImpostor, IKillFlashSeeable, IDeathReaso
         ObjectOptionitem.Create(RoleInfo, 33, "BraidSetting", true, null).SetOptionName(() => "Braid Setting");
         OptionBraidCanSeeDriver = BooleanOptionItem.Create(RoleInfo, 19, OptionName.BraidCanSeeDriver, false, false);
         OptionBraidCanUseVent = BooleanOptionItem.Create(RoleInfo, 22, OptionName.BraidCanVent, true, false);
-        Braid.Tasks = OverrideTasksData.Create(RoleInfo, 50, CustomRoles.Braid);
+        OverrideTasksData.Create(RoleInfo, 50/*, CustomRoles.Braid*/);
     }
 
     public bool? CheckKillFlash(MurderInfo info) => Braid.DriverseeKillFlash;

@@ -242,7 +242,6 @@ public sealed class Amnesiac : RoleBase, IImpostor, IUsePhantomButton, IDoubleTr
             haverole = CustomRoles.NotAssigned;
         }
         AddRole?.Add();
-        Player.AddDoubleTrigger();
         CustomButtonHud.BottonHud();
 
         Player.SetKillCooldown();

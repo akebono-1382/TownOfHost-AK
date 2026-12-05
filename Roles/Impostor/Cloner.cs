@@ -74,12 +74,12 @@ namespace TownOfHost.Roles.Impostor
             if (target == null || target.IsAlive()) return false;
             var original = target.transform.position;
             SendRPC();
-            target.RpcSnapToForced(Player.transform.position);
             RPC.PlaySoundRPC(Player.PlayerId, Sounds.KillSound);
 
             //キルモーション出さないためにターゲット本人は除外
             foreach (var seer in PlayerCatch.AllPlayerControls.Where(p => p.PlayerId != target.PlayerId))
             {
+                target.RpcSnapToDesync(seer, Player.transform.position);
                 target.RpcMurderPlayerDesync(target, seer);
             }
             //タゲ視点
@@ -88,7 +88,6 @@ namespace TownOfHost.Roles.Impostor
             {
                 fake.RpcMurderPlayerDesync(fake, target);
             }
-            target.RpcSnapToForced(original);
             Player.RpcResetAbilityCooldown();
             if (use <= 0 && use > -20)
             {
@@ -156,7 +155,11 @@ namespace TownOfHost.Roles.Impostor
 
             return string.Format(GetString("ClonerLower"), name); ;
         }*/
-
+        public override string GetMark(PlayerControl seer, PlayerControl seen = null, bool isForMeeting = false)
+        {
+            seen ??= seer;
+            return seen.IsAlive() ? "" : "<#ff1919>×</color>";
+        }
         public override string GetProgressText(bool comms = false, bool GameLog = false)
             => use < -20 ? "" : Utils.ColorString(UtilsRoleText.GetRoleColor(CustomRoles.Cloner), $"({use})");
 

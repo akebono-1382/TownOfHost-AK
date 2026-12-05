@@ -32,7 +32,6 @@ public sealed class Altair : RoleBase, IKiller, ISchrodingerCatOwner, IAdditiona
     { }
 
     public Vega Vega = null;
-
     public float CalculateKillCooldown() => Vega.KillCooldown;
     public bool CanUseImpostorVentButton() => Vega.AltairCanUseVent;
     public bool CanUseSabotageButton() => false;
