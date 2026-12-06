@@ -28,6 +28,8 @@ public sealed class EvilWalker : RoleBase, IRoomTasker, IImpostor
     )
     {
         completeroom = 0;
+        CanVent = OptionCanVent.GetBool();
+        CanKill = OptionCanKill.GetBool();
         KillCooldown = OptionKillCooldown.GetFloat();
     }
     enum OptionName
@@ -35,18 +37,21 @@ public sealed class EvilWalker : RoleBase, IRoomTasker, IImpostor
         WalkerWalkTaskCount, UltraStarCankill,
     }
     int completeroom;
-    public static OptionItem OptionCanKill;
-    static OptionItem OptionKillCooldown; static float KillCooldown;
+    private static OptionItem OptionCanVent; static bool CanVent;
+    public static OptionItem OptionCanKill; static bool CanKill;
+    private static OptionItem OptionKillCooldown; static float KillCooldown;
     public static OptionItem WalkTaskCount;
     static void SetupOptionItem()
     {
         SoloWinOption.Create(RoleInfo, 9);
         WalkTaskCount = IntegerOptionItem.Create(RoleInfo, 10, OptionName.WalkerWalkTaskCount, (1, 99, 1), 22, false);
+        OptionCanVent = BooleanOptionItem.Create(RoleInfo, 13, GeneralOption.CanVent, false, false);
         OptionCanKill = BooleanOptionItem.Create(RoleInfo, 11, OptionName.UltraStarCankill, false, false);
         OptionKillCooldown = FloatOptionItem.Create(RoleInfo, 12, GeneralOption.KillCooldown, OptionBaseCoolTime, 40f, false, OptionCanKill)
             .SetValueFormat(OptionFormat.Seconds);
     }
-    public bool CanUseKillButton() => OptionCanKill.GetBool();
+    bool IKiller.CanKill => CanKill;
+    bool IKiller.CanUseImpostorVentButton() => CanVent;
     public float CalculateKillCooldown() => KillCooldown;
     int? IRoomTasker.GetMaxTaskCount() => WalkTaskCount.GetInt();
     bool IRoomTasker.IsAssignRoomTask() => completeroom != WalkTaskCount.GetInt();

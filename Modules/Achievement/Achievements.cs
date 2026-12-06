@@ -89,7 +89,7 @@ class Achievements
         var name = $"{achievement.id}_{key}";
         if (Translator.achievementMaps.TryGetValue(name, out var n))
         {
-            var text = n[Main.UseingJapanese ? 11 : 0];
+            var text = n[Main.UsingJapanese ? 11 : 0];
             switch (changetextflug)
             {
                 case 1: text = text.RemoveDeltext("<[^>]*?>", "???"); break;

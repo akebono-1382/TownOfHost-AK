@@ -57,8 +57,8 @@ namespace TownOfHost
         // ==========
         //Sorry for many Japanese comments.
         public const string PluginGuid = "com.akebono.TownOfHost-AK";
-        public const string PluginVersion = "12.02";
-        public const string PluginShowVersion = "12.02a";
+        public const string PluginVersion = "5.1.3.5";
+        public const string PluginShowVersion = "5.1.3.5";
         /// 配布するデバッグ版なのであればtrue。リリース時にはfalseにすること。
         public static bool DebugVersion = true;
 
@@ -113,7 +113,7 @@ namespace TownOfHost
         public static ConfigEntry<float> LastKillCooldown { get; private set; }
         public static ConfigEntry<float> LastShapeshifterCooldown { get; private set; }
         public static ConfigEntry<bool> LastKickModClient { get; private set; }
-        public static bool UseingJapanese => TranslationController.Instance.currentLanguage.languageID is SupportedLangs.Japanese;
+        public static bool UsingJapanese => TranslationController.Instance.currentLanguage.languageID is SupportedLangs.Japanese;
         public static OptionBackupData RealOptionsData;
         public static Dictionary<byte, string> AllPlayerNames = new();
         public static Dictionary<(byte, byte), string> LastNotifyNames;

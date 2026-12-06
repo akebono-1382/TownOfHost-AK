@@ -36,7 +36,7 @@ static class Event
             if (Options.CustomRoleSpawnChances.ContainsKey(role) && Options.CustomRoleSpawnChances[role].GetValue() > 0)
             {
                 Options.CustomRoleSpawnChances[role].SetValue(0, true);
-                //Options.CustomRoleSpawnChances[role].SetEnabled(() => false);
+                Options.CustomRoleSpawnChances[role].SetEnabled(() => false);
             }
             return false;
         }
@@ -102,11 +102,12 @@ static class Event
         //一旦封印
         CustomRoles.Godfather,
         CustomRoles.Janitor,
-        CustomRoles.Mafia,
         CustomRoles.EvilChainer,
         CustomRoles.Poisoner,
         CustomRoles.Miner,
         CustomRoles.Blinker,
+        CustomRoles.MadShifter,
+        CustomRoles.Havoc,
 
         CustomRoles.Raccoon,
         CustomRoles.RaccoonChild,

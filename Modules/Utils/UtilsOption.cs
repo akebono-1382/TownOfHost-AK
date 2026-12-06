@@ -940,11 +940,11 @@ namespace TownOfHost
                 case From.TownOfHost_Pko: Fromtext += "<#FF9631>TownOfHost-Pko</color>"; break;
                 case From.Endless_Host_Roles: Fromtext += "<#00ffff>EndlessHostRoles</color>"; break;
             }
-            if (Main.UseingJapanese)
+            if (Main.UsingJapanese)
             {
                 if (role is CustomRoles.MadSuicide) Fromtext += "  <#000000>(<#ff1919>崇拝者</color>)</color>";
+                if (role is CustomRoles.MadShifter) Fromtext += "  <#000000>(<#ff1919>化け狸</color>)</color>";
             }
-            if (role is CustomRoles.EvilWalker && from is not From.None) Fromtext += $"  <#000000>({GetRoleColorAndtext(CustomRoles.Walker)})</color>";
 
             return Fromtext;
         }

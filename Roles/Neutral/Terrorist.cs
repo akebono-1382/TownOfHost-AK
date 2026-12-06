@@ -38,7 +38,6 @@ public sealed class Terrorist : RoleBase
         canSuicideWin = OptionCanSuicideWin.GetBool();
     }
     private static OptionItem OptionCanSuicideWin;
-    private static OverrideTasksData Tasks;
     static OptionItem CanVent;
     static OptionItem OptionVentCooldown;
     static OptionItem OptionVentIntime;
@@ -57,7 +56,7 @@ public sealed class Terrorist : RoleBase
             .SetValueFormat(OptionFormat.Seconds);
         OptionVentIntime = FloatOptionItem.Create(RoleInfo, 13, StringNames.EngineerInVentCooldown, OptionBaseCoolTime, 5f, false, CanVent)
             .SetZeroNotation(OptionZeroNotation.Infinity).SetValueFormat(OptionFormat.Seconds);
-        Tasks = OverrideTasksData.Create(RoleInfo, 20);
+        OverrideTasksData.Create(RoleInfo, 20);
     }
 
     public override void ApplyGameOptions(IGameOptions opt)

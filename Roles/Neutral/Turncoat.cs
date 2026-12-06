@@ -142,7 +142,7 @@ public sealed class Turncoat : RoleBase, IKiller
         SelectRand();
     }
     //ダミーでやるとき用、オポチュ変更を消去
-    static readonly bool debug = true;
+    static readonly bool debug = false;
     public override void OnFixedUpdate(PlayerControl player)
     {
         if (!AmongUsClient.Instance.AmHost || AntiBlackout.IsCached || IsTargetDied || !Player.IsAlive()) return;
@@ -202,11 +202,19 @@ public sealed class Turncoat : RoleBase, IKiller
     {
         //生きてないなら負け。
         if (!Player.IsAlive() && !DieCanWin.GetBool()) return;
-
+        　
+        //ターゲット不在の場合
         if (targetid is byte.MaxValue)
         {
-            //return;
+            //選びなおす
             SelectRand();
+            //それでもいない場合、特例で勝ち
+            if (targetid is byte.MaxValue)
+            {
+                CustomWinnerHolder.AdditionalWinnerRoles.Add(CustomRoles.Turncoat);
+                CustomWinnerHolder.WinnerIds.Add(Player.PlayerId);
+                return;
+            }
         }
 
         if (targetid.GetPlayerControl() is null)//相手が回線落ちの場合の特別処理
@@ -247,16 +255,15 @@ public sealed class Turncoat : RoleBase, IKiller
         //何が何でも負けるリストに含まれている場合 → かち！
         if (CustomWinnerHolder.CantWinPlayerIds.Contains(targetid)
             //空虚者の場合
-            || (targetid.GetPlayerControl()?.GetCustomRole() ?? CustomRoles.AntiReporter) is CustomRoles.Emptiness
+            || (targetid.GetPlayerControl()?.GetCustomRole() ?? CustomRoles.Nue) is CustomRoles.Emptiness
             //スタッフで条件未達成の場合
-            || ((targetid.GetPlayerControl() != null && (targetid.GetPlayerControl()?.GetCustomRole() ?? CustomRoles.AntiReporter) is CustomRoles.Staff)
+            || ((targetid.GetPlayerControl() != null && (targetid.GetPlayerControl()?.GetCustomRole() ?? CustomRoles.Nue) is CustomRoles.Staff)
             && targetid.GetPlayerControl().GetRoleClass() is Staff staff && staff.EndedTaskInAlive is false))
         {
             Win();
             return;
         }
         //上記2つに含まれないなら負け。
-        return;
     }
     public void Win()
     {

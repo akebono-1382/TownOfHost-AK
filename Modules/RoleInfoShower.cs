@@ -417,7 +417,7 @@ class RoleInfoShower
                                         }
                                         else
                                         {
-                                            title += $"～{(Main.UseingJapanese ? "隠し実績..." : "Hide Achievement")}～</color>";
+                                            title += $"～{(Main.UsingJapanese ? "隠し実績..." : "Hide Achievement")}～</color>";
                                             if (achievement.step > 1) title += $"   ({achievement.states}/{achievement.step})";
                                             title += $"<size=50%>\n<#cccccc>{Achievements.GetAchievementNames(achievement, "Constraint", 1)}</color></size>";
                                         }
@@ -523,7 +523,7 @@ class RoleInfoShower
                                         }
                                         else
                                         {
-                                            title += $"～{(Main.UseingJapanese ? "隠し実績..." : "Hide Achievement")}～</color>";
+                                            title += $"～{(Main.UsingJapanese ? "隠し実績..." : "Hide Achievement")}～</color>";
                                             if (achievement.step > 1) title += $"   ({achievement.states}/{achievement.step})";
                                             constraint = Achievements.GetAchievementNames(achievement, "Constraint", 1);
                                             if (constraint is not "") title += $"<size=25%>\n<#cccccc>{constraint}</color></size>";

@@ -925,6 +925,7 @@ public enum CustomRoles
     MadWare,
     //TOHA
     MadWalker,
+    MadShifter,
     //DEBUG only Madmate
     //Crewmate(Vanilla)
     Engineer,

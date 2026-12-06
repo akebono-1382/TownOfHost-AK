@@ -20,8 +20,8 @@ namespace TownOfHost
                 var hasTasks = true;
                 var States = PlayerState.GetByPlayerId(p.PlayerId);
                 if (States is null) return false;
-                //if (p.Role.IsImpostor)
-                //    hasTasks = false; //タスクはCustomRoleを元に判定する
+                if (p.Role.IsImpostor)
+                    hasTasks = false; //タスクはCustomRoleを元に判定する
                 if (Options.CurrentGameMode == CustomGameMode.HideAndSeek)
                 {
                     if (p.IsDead) hasTasks = false;
@@ -51,13 +51,14 @@ namespace TownOfHost
                                 break;
                         }
                         //RoomTasker判定
-                        if (roleClass is IRoomTasker room && (room.GetMaxTaskCount() ?? 0) > 0)
+                        if (roleClass is IRoomTasker room && (room.GetMaxTaskCount() ?? 0) > 0 && role is not CustomRoles.EvilWalker)
                         {
                             hasTasks = true;
                         }
                     }
                     //イビルウォーカーはProgressの関係で変えない。
                     if (role.IsImpostor() && role is not CustomRoles.EvilWalker) hasTasks = false;
+                    if (role is CustomRoles.EvilWalker) hasTasks &= !ForRecompute;
 
                     foreach (var subRole in States.SubRoles)
                         switch (subRole)
