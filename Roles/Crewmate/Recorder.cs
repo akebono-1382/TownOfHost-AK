@@ -59,7 +59,10 @@ public sealed class Recorder : RoleBase
         foreach (var tuple in Rooms)
         {
             var id = tuple.Item1;
-            sends += $"{id.GetPlayerColorAndText()}に{GetString($"{tuple.Item2}")}ですれ違ったようだ...\n";
+            var nametext = id.GetPlayerColorAndText();
+            if (nametext is "") continue;
+
+            sends += $"{nametext}に{GetString($"{tuple.Item2}")}ですれ違ったようだ...\n";
         }
         Utils.SendMessage(sends, Player?.PlayerId ?? 255);
 

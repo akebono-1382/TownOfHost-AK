@@ -295,6 +295,11 @@
 "DemonicSupporter","DemonicSupporter","デーモンサポーター"
 "AsistingAngel","AsistingAngel","アシスティングエンジェル"
 
+"# NotAssigned"
+"NotAssigned"," "," "
+"NotAssignedInfo"," "," "
+"NotAssignedInfoLong"," "," "
+
 "# バフ属性"
 "Watching","Watching","ウォッチング","窥视者","觀察者","Наблюдатель","Observador","Observador"
 "Speeding","Speeding","スピーディング","闪电侠","","","",""
@@ -786,6 +791,7 @@
 "ObserverInfoLong","Voting for someone in a meeting marks them as a “monitored target.” When a monitored target dies, a kill flash occurs for everyone.","会議で誰かに投票する事で投票相手を「監視対象」にする。\n監視対象が死亡した時、全員にキルフラッシュが発生する。"
 "AnalyzerInfoLong","After completing a certain number of tasks, entering the vent designated for each faction allows you to check the number of surviving players in that faction at the start of the meeting.\nMadmates are counted as Crewmates, and roles that are excluded from the alive count are not counted.\nThe designated vents for each faction are indicated by colored arrows. (<#ff1919>Ⓘ</color>: Impostor <#8cffff>Ⓒ</color>: Crewmate <#cccccc>Ⓝ</color>: Neutral)","一定タスクを完了させた後に、陣営毎に指定されているベントに入ることで、\n会議開始時に、その陣営の生存人数を確認することができる。\nマッドメイトはクルーとしてカウントされ、生存カウントに含まれない役職はカウントされない。\n陣営事の指定ベントは色付き矢印で表示されている。(<#ff1919>Ⓘ</color>:インポスター <#8cffff>Ⓒ</color>:クルー <#cccccc>Ⓝ</color>:第三陣営)"
 "MediumInfoLong","","既定のタスク数を完了した状態で会議で自投票すると占いモードに変更できる。\n占いモードの状態で指定されたプレイヤーに投票すると、死者の役職を占うことができる。"
+"RecorderInfoLong","","既定のタスク数を完了した状態で誰かとすれ違うと会議開始時誰とどこですれ違ったかがチャットで表示される。"
 "#CrewmateInfoLong"
 
 "# ニュートラル役職"
@@ -1453,7 +1459,8 @@
 "SniperCanKill","Always Can Kill","弾丸所持中に通常キルできる"
 "SniperCanShapeshift","after Shapeshift","弾丸を全て消費後に変身できる"
 "SniperShowArrowTime","Snipe position see time","スナイプ位置の表示時間"
-"SniperFriendlyFire","Friendly Fire","フレンドリーファイアを有効にする""TimeThiefDecreaseMeetingTime","Time Thief Time Stolen","減少する会議時間","蚀时者每次击杀缩短的会议时间","時間小偷每次殺人減少的會議時間","Уменьшить длительность обсуждения на","Tempo Roubado de Reunião",""
+"SniperFriendlyFire","Friendly Fire","フレンドリーファイアを有効にする"
+"TimeThiefDecreaseMeetingTime","Time Thief Time Stolen","減少する会議時間","蚀时者每次击杀缩短的会议时间","時間小偷每次殺人減少的會議時間","Уменьшить длительность обсуждения на","Tempo Roubado de Reunião",""
 "TimeThiefReturnStolenTimeUponDeath","Return Stolen Time After Death","死亡後に盗んだ時間を返す","蚀时者死亡后会议时间重置","時間小偷死亡後將會議時間重設","Вернуть украденное время после его смерти","Devolver Tempo Roubado ao Morrer",""
 "EvilTrackerCanSeeKillFlash","Can See ''Kill Flash''","インポスターキル時にフラッシュが見える","内鬼进行击杀时邪恶的追踪者可见击杀闪光","當狼人隊友殺人時邪惡的追蹤者可以看到閃光","Может видеть ''Вспышку Убийства''","Pode Ver ""Clarão"" Quando Impostor Matar",""
 "EvilTrackerTargetMode","Can Set Target","ターゲットの設定タイミング","目标更换时点","可以更換目標","Может установить цель","Pode Definir Alvos",""
