@@ -429,6 +429,7 @@
 "RocketInfo","","空高く打ち上がれ！"
 "HatekillerInfo","","疑心こそが力となる"
 "EvilWalkerInfo","","インポスターの為、歩き続けるのだ"
+"EvilSwapperInfo","","会議を錯乱させろ"
 "#ImpostorInfo"
 
 "# マッドメイト系役職"
@@ -713,6 +714,7 @@
 "RocketInfoLong","","キルボタンを使用するとターゲットを掴むことができる。\n掴まれたプレイヤーはロケットの位置に拘束される。\n一人以上掴んでいる状態でワンクリックボタンを押すと掴まれたプレイヤーを打ち上げることができる。\n打ち上げられたプレイヤーは上に飛んでいき、一定時間経過又は会議開始時に死体が残らず死亡する。打ち上げられているプレイヤーは誰からもキルできず、打ち上げられている状態だとタスク・キルが不可能になる。\nペンギンと違い、掴める人数に制限はない。\n通常キルを行うことはできない。"
 "HatekillerInfoLong","","会議で自身に投票された票数1票につき、1ターンだけキルクールが設定値だけ減少する。(設定有)"
 "EvilWalkerInfoLong","","インポスターだが部屋に行くタスクが割り当てられる。\n生存中に部屋に行くタスクをすべて完了させると、その時点でインポスター勝利できる。\nこの役職の部屋に行くタスクはクルーのタスク勝利には影響しない。"
+"EvilSwapperInfoLong","","既定の人数キルした状態で会議で自投票後二人のプレイヤーに投票すると二人の票数を会議後入れ替えることができる。"
 "#ImpostorInfoLong"
 
 "# マッドメイト系役職"
@@ -1380,7 +1382,7 @@
 "TellerCanSeeRolename","Check results during task turn","名前の上に結果を残す"
 "TellRole","Tell the role, not the team","陣営ではなく役職を占う"
 "OptionSetKillcooldown","Used Reset Killcool","能力使用後、キルクールをリセットする"
-"TaskTrigger","Tasks Until Boost Activated","効果を発動するタスク数","","","Количество задач повышающие скорость","Tarefas Para Ativar Impulso",""
+"TaskTrigger","Tasks Until Ability Activated","能力を発動できるタスク数","","","Количество задач повышающие скорость","Tarefas Para Ativar Impulso",""
 "AssignMode","Assign Algorithm Mode","アサインモード","分配算法","","Алгоритм назначения","Atribuir Modo do Algorítimo",""
 "AssignAlgorithm.Fixed","Fixed","固定","固定","","Фиксированный","Fixo",""
 "AssignAlgorithm.Random","Random","ランダム","随机","","Случайный","Aleatório",""
@@ -1395,11 +1397,11 @@
 "TaskWin","","勝利に必要なタスク数"
 "SyncCoolKillcool","","キルとクールダウンを同期する"
 "FriendlyFire","Friendly Fire","フレンドリーファイアを有効にする"
-"# 公式の「通気口」をMODの「ベント」に統一する"
 "EngineerCooldown","","ベントクールダウン"
 "EngineerInVentCooldown","","ベントに入れる時間"
 "PhantomCanKillInvis","","透明化中もキルできる"
 "PhantomCanSeeNakama","","透明化中も味方インポスターからは視認できる"
+"KillTrigger","KIlls Until Ability Activated","能力を発動できるキル数"
 
 "## Impostor Role Setting"
 "AlienFirstAbility","Firse Turn Have Ability","初手ターンから能力を持っている"
@@ -2204,6 +2206,7 @@
 "Mode.AlienUetuke"," Mode","<#ff1919>植え付け</color>モード"
 "Mode.Dictator","Dictator","<#df9b00>独裁</color>モード"
 "Mode.Guess","Guess Mode","<#be7c35>推測</color>モード"
+"Mode.EvilSwapper","Swap Mode","入れ替えモード"
 
 "Mode.CrewSatellite","Search Mode","<#00e1ff>探知</color>モード","","","","",""
 

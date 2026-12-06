@@ -2,6 +2,7 @@ using System.Linq;
 using AmongUs.GameOptions;
 using TownOfHost.Roles.Core;
 using TownOfHost.Roles.Core.Interfaces;
+using UnityEngine.UIElements;
 using static TownOfHost.Modules.SelfVoteManager;
 
 namespace TownOfHost.Roles.Impostor;
@@ -23,32 +24,37 @@ public sealed class EvilSwapper : RoleBase, IImpostor, ISelfVoter
         );
     public EvilSwapper(PlayerControl player) : base( RoleInfo, player )
     {
+        KillCooldown = OptionKillCoolDown.GetFloat();
+        CanButton = OptionCanButton.GetBool();
+        KillTrigger = OptionKillTrigger.GetInt();
+
         swap = OptionMaxswap.GetInt();
         Swap1 = byte.MaxValue;
         Swap2 = byte.MaxValue;
     }
     bool ISelfVoter.CanUseVoted() => swap > 0;
-    static OptionItem OptionKillCoolDown;
-    static OptionItem OptionMaxswap;
-    private static OptionItem OptionCanButton;
-    int swap;
+    private static OptionItem OptionKillCoolDown; static float KillCooldown; //キルクール
+    private static OptionItem OptionKillTrigger; static int KillTrigger;
+    private static OptionItem OptionMaxswap; int swap; //入れ替え最大数
+    private static OptionItem OptionCanButton; static bool CanButton; //ボタンを押せる
 
     public byte Swap1;
     public byte Swap2;
     enum OptionName
     {
-        GrimReaperCanButtom
+        GrimReaperCanButtom, KillTrigger
     }
     private static void SetupOptionItem()
     {
         OptionKillCoolDown = FloatOptionItem.Create(RoleInfo, 10, GeneralOption.KillCooldown, OptionBaseCoolTime, 30f, false)
                 .SetValueFormat(OptionFormat.Seconds);
+        OptionKillTrigger = IntegerOptionItem.Create(RoleInfo, 13, OptionName.KillTrigger, new(0, 14, 1), 2, false);
         OptionMaxswap = IntegerOptionItem.Create(RoleInfo, 11, GeneralOption.OptionCount, new(1, 99, 1), 1);
         OptionCanButton = BooleanOptionItem.Create(RoleInfo, 12, OptionName.GrimReaperCanButtom, false);
     }
     public override bool CancelReportDeadBody(PlayerControl reporter, NetworkedPlayerInfo target, ref DontReportreson reportreson)
     {
-        if (reporter.Is(CustomRoles.EvilSwapper) && target == null && !OptionCanButton.GetBool())
+        if (reporter.Is(CustomRoles.EvilSwapper) && target == null && !CanButton)
         {
             reportreson = DontReportreson.Other;
             return true;
@@ -58,7 +64,7 @@ public sealed class EvilSwapper : RoleBase, IImpostor, ISelfVoter
     public override bool CheckVoteAsVoter(byte votedForId, PlayerControl voter)
     {
         if (!Canuseability()) return true;
-        if (Madmate.MadAvenger.Skill) return true;
+        if (Madmate.MadAvenger.Skill || swap <= 0 || MyState.GetKillCount(true) < KillTrigger) return true;
         if (Swap1 == byte.MaxValue || Swap2 == byte.MaxValue)
         {
             if (CheckSelfVoteMode(Player, votedForId, out var status))
@@ -116,7 +122,7 @@ public sealed class EvilSwapper : RoleBase, IImpostor, ISelfVoter
             swap--;
         }
     }
-    public float CalculateKillCooldown() => OptionKillCoolDown.GetFloat();
+    public float CalculateKillCooldown() => KillCooldown;
     public override string GetProgressText(bool comms = false, bool GameLog = false) =>
         Utils.ColorString(RoleInfo.RoleColor, $"({swap})");
 }
