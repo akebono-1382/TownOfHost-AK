@@ -886,6 +886,7 @@
 
 "# NeutralDescInfos"
 "VultureDesc","By pressing the report button, you can eat on a dead body. {1}{0}\n\nBy completing tasks, you can see kill flashes and receive arrows pointing to bodies.\nBodies that were ate on that turn will be marked with <#6f4204>×</color> during meetings. {2}","通報ボタンを押すことで死体をつまみぐいする事ができる。{1}{0}\n\nタスクを行うことでキルフラッシュが見えたり、\n死体への矢印を受け取ることができる\nそのターンにつまみぐいされた死体は会議で<#6f4204>×</color>がつく。{2}"
+"VultureDescPetEat","By pressing the Pet button, you can eat on a dead body. {1}{0}\n\nBy completing tasks, you can see kill flashes and receive arrows pointing to bodies.\nBodies that were ate on that turn will be marked with <#6f4204>×</color> during meetings. {2}","死体を通報できる状態でペットを撫でることで死体をつまみぐいする事ができる。{1}{0}\n\nタスクを行うことでキルフラッシュが見えたり、\n死体への矢印を受け取ることができる\nそのターンにつまみぐいされた死体は会議で<#6f4204>×</color>がつく。{2}"
 "VultrueDescSoloWin","\n\nAchieving <b>{0}</b> ate will result in an instant solo victory.","\n\n<b>{0}</b>回つまみぐいを行うとその時点で単独勝利する"
 "VultrueDescAddWin","\n\nIf you perform <b>{0}</b> ate and survive until the end of the game, you gain an additional victory.","\n\n<b>{0}</b>回つまみぐいを行い、ゲーム終了時に自身が生存していれば追加勝利する"
 "VultrueDescEatShape","\n<u>When ate, the shapeshift cancellation animation is visible to everyone</u>","\n<u>つまみぐいを行うと、シェイプ解除のアニメーションが全員に見える</u>"
@@ -1934,6 +1935,7 @@
 "VultrueWinEatcount","WinEatcount","勝利に必要なつまみぐい数"
 "VultrueAddWinEatcount","Add Win Eatcount","追加勝利に必要なつまみ食い数"
 "VultrueEatShape","Eat Shape","つまみぐいした時、シェイプの殻を表示する"
+"VultruePetEat","Pet Eat","ペットで捕食する"
 "TurncoatCanTargetImpostor","Can Target Impostor","<#ff1919>インポスター</color>をターゲットにできる"
 "TurncoatCanTargetMadmate","Can Target Madmate","<#ff7f50>マッドメイト</color>をターゲットにできる"
 "TurncoatCanTargetNeutral","Can Target Neutral","<#cccccc>ニュートラル</color>をターゲットにできる"

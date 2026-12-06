@@ -41,7 +41,9 @@ public sealed class Vulture : RoleBase, IKillFlashSeeable, IAdditionalWinner, IP
                 if (OptionEatShape.GetBool())
                     shape = GetString("VultrueDescEatShape");
 
-                return string.Format(GetString("VultureDesc"), solo, add, shape);
+                var desc = OptionPetEat.GetBool() ? GetString("VultureDescPetEat") : GetString("VultureDesc");
+
+                return string.Format(desc, solo, add, shape);
             }
         );
     public Vulture(PlayerControl player)
