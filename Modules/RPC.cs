@@ -281,10 +281,10 @@ namespace TownOfHost
                             switch (recrole)
                             {
                                 /*case CustomRoles.Cakeshop:
-                                    Cakeshop.ReceivePublickRPC(reader);
+                                    Cakeshop.ReceivePublicRpc(reader);
                                     break;*/
                                 case CustomRoles.EvilBlender:
-                                    EvilBlender.ReceivePublickRpc(reader);
+                                    EvilBlender.ReceivePublicRpc(reader);
                                     break;
                             }
                         }

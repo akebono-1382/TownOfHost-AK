@@ -307,14 +307,14 @@ public sealed class EvilBlender : RoleBase, IImpostor, IUsePhantomButton
         }
         AmongUsClient.Instance.FinishRpcImmediately(writer);
     }
-    public static void ReceivePublickRpc(MessageReader reader)
+    public static void ReceivePublicRpc(MessageReader reader)
     {
         switch (reader.ReadInt32())
         {
             case 0:
                 UseingId = reader.ReadByte();
                 if (UseingId == byte.MaxValue) break;
-                if (UseingId.GetPlayerControl()?.GetRoleClass() is EvilBlender EvilBlender)
+                if (CustomRoleManager.GetByPlayerId(UseingId) is EvilBlender EvilBlender)
                 {
                     EvilBlender.limittimer = 0;
                 }

@@ -153,7 +153,7 @@ public sealed class Cakeshop : RoleBase, INekomata
         sender.WritePacked((int)addon);
         AmongUsClient.Instance.FinishRpcImmediately(sender);
     }
-    public static void ReceivePublickRPC(MessageReader reader)
+    public static void ReceivePublicRpc(MessageReader reader)
     {
         var role = (CustomRoles)reader.ReadPackedInt32();
         if (role is CustomRoles.NotAssigned)

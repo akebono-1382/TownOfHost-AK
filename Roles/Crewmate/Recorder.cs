@@ -26,9 +26,12 @@ public sealed class Recorder : RoleBase
         : base(RoleInfo, player)
     {
         TaskTrigger = OptionTaskTrigger.GetInt();
+
+        Count = 0;
     }
     private List<(byte, SystemTypes)> Rooms = new();
-    private const float Distance = 1.8f;
+    private const float Distance = 1.8f; //すれ違い判定される距離
+    int Count;
     #region Option
     private static OptionItem OptionTaskTrigger;
     private static int TaskTrigger;
@@ -56,18 +59,7 @@ public sealed class Recorder : RoleBase
         foreach (var tuple in Rooms)
         {
             var id = tuple.Item1;
-            var pc = PlayerCatch.GetPlayerById(id);
-            if (pc is null)
-            {
-                Logger.Error("pcがnull", nameof(Recorder));
-                continue;
-            }
-            else if (Is(pc))
-            {
-                Logger.Error("pcが自分", nameof(Recorder));
-                continue;
-            }
-            sends += $"{pc.GetPlayerColorAndText()}に{GetString($"{tuple.Item2}")}ですれ違ったようだ...\n";
+            sends += $"{id.GetPlayerColorAndText()}に{GetString($"{tuple.Item2}")}ですれ違ったようだ...\n";
         }
         Utils.SendMessage(sends, Player?.PlayerId ?? 255);
 
@@ -75,8 +67,17 @@ public sealed class Recorder : RoleBase
     }
     public override void OnFixedUpdate(PlayerControl player)
     {
-        if (!MyTaskState.HasCompletedEnoughCountOfTasks(TaskTrigger) || player is null) return;
-        foreach (var pc in PlayerCatch.AllAlivePlayerControls.Where(p => p != null && !IsContainsRooms(p) && Vector2.Distance(player.GetTruePosition(), p.GetTruePosition()) <= Distance && !Is(p)))
+        if (!MyTaskState.HasCompletedEnoughCountOfTasks(TaskTrigger) || !Player.IsAlive()) return;
+
+        Count--;
+        if (Count > 0) return;
+        Count = 3;
+
+        foreach (var pc in PlayerCatch.AllAlivePlayerControls.Where(p =>
+            p != null
+            && !IsContainsRooms(p)
+            && Vector2.Distance(player.GetTruePosition(), p.GetTruePosition()) <= Distance
+            && !Is(p)))
         {
             if (pc.GetPlainShipRoom() is null) continue;
             Rooms.Add((pc.PlayerId, pc.GetPlainShipRoom().RoomId));
