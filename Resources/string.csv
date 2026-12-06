@@ -2206,8 +2206,7 @@
 "Mode.AlienUetuke"," Mode","<#ff1919>植え付け</color>モード"
 "Mode.Dictator","Dictator","<#df9b00>独裁</color>モード"
 "Mode.Guess","Guess Mode","<#be7c35>推測</color>モード"
-"Mode.EvilSwapper","Swap Mode","入れ替えモード"
-
+"Mode.EvilSwapper","Swap Mode","<#90ee90>入れ替え</color>モード"
 "Mode.CrewSatellite","Search Mode","<#00e1ff>探知</color>モード","","","","",""
 
 "Vote.Divied","Vote→Divination ability to activate","誰かに投票→占い能力発動"
@@ -2215,6 +2214,7 @@
 "Vote.Balancer","Vote(Select two)→Balancer ability to activate","誰かに投票(2人選択)→天秤の能力発動"
 "Vote.MeetingSheriff","Vote→Sheriff ability to activate","誰かに投票→シェリフの能力発動"
 "Vote.Satellite","Vote → UseAbility","誰かに投票 → 対象の経路を表示"
+"Vote.EvilSwapper","Vote(tow)→ ability to activate","誰かに投票(2人選択)→投票数を交換"
 "Vote.ConnectSaver","Vote(tow)→ ability to activate","誰かに投票(2人選択)→対象の命を接続"
 "Vote.Madonna","Vote→Confession","誰かに投票→告白"
 "Vote.Dictator","Vote → DictatorAbility","誰かに投票 → その人を追放"

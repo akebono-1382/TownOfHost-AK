@@ -70,7 +70,7 @@ public sealed class EvilSwapper : RoleBase, IImpostor, ISelfVoter
             if (CheckSelfVoteMode(Player, votedForId, out var status))
             {
                 if (status is VoteStatus.Self)
-                    Utils.SendMessage(string.Format(GetString("SkillMode"), GetString("Mode.ConnectSaver"), GetString("Vote.ConnectSaver")) + GetString("VoteSkillMode"), Player.PlayerId);
+                    Utils.SendMessage(string.Format(GetString("SkillMode"), GetString("Mode.EvilSwapper"), GetString("Vote.EvilSwapper")) + GetString("VoteSkillMode"), Player.PlayerId);
                 if (status is VoteStatus.Skip)
                 {
                     Swap1 = byte.MaxValue;
