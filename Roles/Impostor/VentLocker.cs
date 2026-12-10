@@ -112,6 +112,7 @@ public sealed class VentLocker : RoleBase, IImpostor, IDoubleTrigger, IUsePhanto
         Target = target;
         invent ??= target != null;
         InVent = invent.Value;
+        UtilsNotifyRoles.NotifyRoles(ForceLoop: true, SpecifySeer: Player);
         SendRPC();
     }
     void IUsePhantomButton.OnClick(ref bool AdjustKillCooldown, ref bool? ResetCooldown)
