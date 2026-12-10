@@ -30,6 +30,7 @@ public sealed class Alice : RoleBase, IKiller, IPetTrigger, IUsePhantomButton
             "Alc",
             "#ffff0f",
             (6, 7),
+            true,
             from: From.ExtremeRoles,
             introSound: () => GetIntroSound(RoleTypes.Shapeshifter),
             Desc: () =>
