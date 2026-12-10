@@ -705,7 +705,7 @@
 "UnFortunerInfoLong","An Impostor who can grant attributes.\nThe kill target at the moment the Phantom button is used will receive a random attribute at the start of the next meeting.\n\nIf 'Grant one attribute per use' is ON, or if no overwrite attributes are configured, one random attribute is applied.\nOtherwise, all configured attributes are applied.","属性を付与することのできるインポスター。\nファントムボタンを使用した時のキルターゲットに\n次会議開始時、ランダムで属性を付与する。\n\n'1回使用で属性を1つ渡す'がON、または上書きする付与属性が未設定の場合は、ランダムで1つ。\nそれ以外の場合は設定した属性が全て付与される。"
 "EvilButtonerInfoLong","","キルボタンを押すことでターゲットを指定することができる。\nターゲットを指定した後ファントムボタンを押すことで対象名義で緊急会議を招集することができる。\n死亡済、残り招集回数が0の場合は指定できない。\nまた、ノンレポートなどの理由で会議が招集できない場合は効果が発揮されない。"
 "FloristInfoLong","","キルボタンが光っている状態でワンクリックボタンを使用することで、1番近くにいるプレイヤー(インポスターを除く)に花を植え付けることができる。\n一番近いプレイヤーがすでに花を植え付けいるプレイヤーの場合、花に水をやることができる。水をやると花が一定回数成長し、成長回数が一定回数になるとその花が植え付けられていたプレイヤーは死亡する。\nフローリスト自身と仲間のインポスターは花を植えられたプレイヤーと成長回数が視認できる。"
-"ClonerInfoLong","","そのターンに一人以上死亡した状態でペットを使用すると、複製する対象を切り替えることができる。\nファントムボタンを押すと、現在の複製対象の死体が自身の位置に複製される。"
+"ClonerInfoLong","","死亡しているプレイヤーにシェイプシフトしようとすると、そのターゲットの死体を自身の位置に複製する。\nシェイプシフト不可。"
 "EvilChainerInfoLong","","キルボタンが光っている状態でワンクリックボタンを使用すると、使用時のキルターゲットを鎖で繋ぐことができる。\n鎖で繋いだプレイヤーをキルすると他の繋いだプレイヤーも死亡する。"
 "UnderdogInfoLong","","生存インポスター数が一定人数になるとキルクールが短縮される。"
 "MinerInfoLong","","シェイプシフトすることで穴を掘ることができる。\n穴を二つ掘ると二つの穴が接続される。\n接続された穴に誰かが近づくと近づいたプレイヤーがその穴と接続された穴にテレポートする。"
