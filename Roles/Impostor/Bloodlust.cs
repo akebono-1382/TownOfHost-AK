@@ -35,7 +35,7 @@ public sealed class Bloodlust : RoleBase, IImpostor, IUsePhantomButton
     {
         Bloodlusts.Clear();
     }
-    static HashSet<Bloodlust> Bloodlusts;
+    static HashSet<Bloodlust> Bloodlusts = new();
     static OptionItem OptionKillCooldown;
     static OptionItem OptionTimeUntilRed;
 
