@@ -121,7 +121,7 @@ public sealed class VentLocker : RoleBase, IImpostor, IDoubleTrigger, IUsePhanto
         ResetCooldown = false;
 
         if (InVent || Target is null) return;
-        var vent = GetNearstVent(Target);
+        var vent = GetNearstVent(Player);
         if (vent is null) return;
 
         Target.RpcSnapToForced(vent.GetEnterblePos());
@@ -135,7 +135,9 @@ public sealed class VentLocker : RoleBase, IImpostor, IDoubleTrigger, IUsePhanto
             {
                 if (Target is null) return;
                 Target.MyPhysics.RpcBootFromVent(vent.Id);
-                SetTarget(null, false);
+                Target = null;
+                InVent = false;
+                SendRPC();
                 Player.SyncSettings();
                 Player.RpcResetAbilityCooldown();
             }, Duration);

@@ -108,6 +108,7 @@ static class Event
         CustomRoles.Blinker,
         CustomRoles.Havoc,
         CustomRoles.EvilSwapper,
+        CustomRoles.VentLocker,
 
         CustomRoles.Raccoon,
         CustomRoles.RaccoonChild,
