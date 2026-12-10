@@ -314,7 +314,7 @@ namespace TownOfHost
                                 {
                                     if (role.IsImpostor())
                                     {
-                                        TargetMark.Append($"<yellow>({target.GetPlayerTaskState().CompletedTasksCount}/{target.GetPlayerTaskState().GetNeedCountOrAll()})</color>");
+                                        TargetMark.Append(Utils.ColorString(Color.yellow, $"({target.GetPlayerTaskState().CompletedTasksCount}/{target.GetPlayerTaskState().GetNeedCountOrAll()})"));
                                     }
                                 }
                             }
@@ -703,7 +703,7 @@ namespace TownOfHost
                                 {
                                     if (role.IsImpostor())
                                     {
-                                        TargetMark.Append($"<yellow>({target.GetPlayerTaskState().CompletedTasksCount}/{target.GetPlayerTaskState().GetNeedCountOrAll()})</color>");
+                                        TargetMark.Append(Utils.ColorString(Color.yellow, $"({target.GetPlayerTaskState().CompletedTasksCount}/{target.GetPlayerTaskState().GetNeedCountOrAll()})"));
                                     }
                                 }
                             }
