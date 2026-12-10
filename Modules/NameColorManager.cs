@@ -114,6 +114,7 @@ namespace TownOfHost
                 || (seer.Is(CountTypes.Remotekiller) && target.Is(CountTypes.Remotekiller))
                 || (seer.Is(CountTypes.GrimReaper) && target.Is(CountTypes.GrimReaper))
                 || (seer.Is(CountTypes.Raccoon) && Racpending.Contains(target.PlayerId))
+                || (seer.GetRoleClass() is Rocket rocket && rocket.KnowTargetRoleColor(seer))
                 ;
         }
         public static bool TryGetData(PlayerControl seer, PlayerControl target, out string colorCode)

@@ -1634,7 +1634,7 @@
 "RocketFirstGrabCooldown","First Grab Cooldown","最初の掴むクールダウン"
 "RocketSecondGrabCooldown","Second Grab Cooldown","二人目以降の掴むクールダウン"
 "RocketLaunchCooldown","Launch Cooldown","打ち上げクールダウン"
-"RocketGrabedCanKill","Grabbed Player Can Kill Rocket","掴まれているプレイヤーがキルできる"
+"RocketGrabedCanKill","Grabbed Player Can Kill Rocket","掴まれているプレイヤーがロケットをキルできる"
 "RocketLaunchAfterMeeting","Launch After Meeting","会議終了時掴んでいたプレイヤーを打ち上げる"
 "HatekillerFirstKillCooldown","First Kill Cooldown","初期キルクールダウン"
 "HatekillerDecreaseKillCool","Vote Kill Cooldown","一票で減少するキルクールダウン"

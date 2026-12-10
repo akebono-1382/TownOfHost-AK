@@ -172,8 +172,6 @@ public sealed class Rocket : RoleBase, IImpostor, IUsePhantomButton
     }
     #endregion
 
-    #region 変更+同期
-    // 各コレクションの変更は必ずここを通し、変更と同時にRPCを送る
     void AddGrabbed(byte id)
     {
         if (!GrabbedPlayers.Contains(id)) GrabbedPlayers.Add(id);
@@ -225,8 +223,6 @@ public sealed class Rocket : RoleBase, IImpostor, IUsePhantomButton
     {
         if (Waits.Remove(id)) SendRPC_Waits(id, false);
     }
-    #endregion
-
     public static HashSet<Rocket> Rockets = new();
     public List<byte> GrabbedPlayers = new();
     public List<byte> Ignore = new();
@@ -300,6 +296,8 @@ public sealed class Rocket : RoleBase, IImpostor, IUsePhantomButton
 
         LaunchAll();
     }
+    public bool KnowTargetRoleColor(PlayerControl seer)
+        => GrabbedPlayers.Contains(seer.PlayerId);
     public override void OnReportDeadBody(PlayerControl reporter, NetworkedPlayerInfo target)
     {
         foreach (var launched in LaunchedPlayers.Keys.ToArray())
@@ -346,7 +344,7 @@ public sealed class Rocket : RoleBase, IImpostor, IUsePhantomButton
             }
             var pc = PlayerCatch.GetPlayerById(grab);
             if (pc is null) continue;
-            if (Vector2.Distance(pc.GetTruePosition(), Player.GetTruePosition()) < 1f) continue;
+            //if (Vector2.Distance(pc.GetTruePosition(), Player.GetTruePosition()) < 1f) continue;
             if (GrabWaits.TryGetValue(grab, out var wait))
             {
                 GrabWaits[grab] = --wait;
