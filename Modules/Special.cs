@@ -86,7 +86,7 @@ static class Event
     public static Dictionary<CustomRoles, Func<bool>> EventRoles = new()
     {
     };
-    public static CustomRoles[] remove = 
+    public static CustomRoles[] remove =
     {
         //Event
         CustomRoles.Altair,
@@ -106,12 +106,23 @@ static class Event
         CustomRoles.Poisoner,
         CustomRoles.Miner,
         CustomRoles.Blinker,
-        CustomRoles.MadShifter,
         CustomRoles.Havoc,
 
         CustomRoles.Raccoon,
         CustomRoles.RaccoonChild,
         CustomRoles.DebateMaster,
+        CustomRoles.MadDecoy,
+        CustomRoles.MadShifter,
+        CustomRoles.Florist,
+
+        //検討
+        /*CustomRoles.Alien,
+        CustomRoles.AlienHijack,
+        CustomRoles.Jumper,
+
+        CustomRoles.Shyboy,
+
+        CustomRoles.JackalAlien,*/
     };
 
     public static Dictionary<(CustomRoles role, bool isApiData), bool> cachedEventFlags = new(EventRoles.Count);

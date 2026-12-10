@@ -20,6 +20,7 @@ namespace TownOfHost
         StandardHAS,//= 0x04
         SuddenDeath,//= 0x05
         MurderMystery,//= 0x06
+        KickCan, //= 0x07
         All = int.MaxValue
     }
 
@@ -30,6 +31,7 @@ namespace TownOfHost
         HideAndSeek,//かくれんぼモード
         TaskBattle,//タスクバトルMode
         SuddenDeath,//サドンデス(Sta)
+        KickCan, //缶蹴りモード
         MurderMystery,
         StandardHAS,//役職入りかくれんぼ(Sta)
         Role,//役職設定

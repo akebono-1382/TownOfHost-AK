@@ -69,7 +69,7 @@ public sealed class EvilHacker : RoleBase, IImpostor, IKillFlashSeeable
     private static bool CanseeTaskTurn;
     static Dictionary<byte, string> NameAddmin = new();
 
-    private static HashSet<EvilHacker> instances = new(1);
+    private static HashSet<EvilHacker> instances = new();
 
     private HashSet<MurderNotify> activeNotifies = new(2);
 

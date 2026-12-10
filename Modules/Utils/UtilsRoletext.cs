@@ -416,7 +416,7 @@ namespace TownOfHost
         }
         public static string GetTaskProgressText(byte playerId, bool comms = false, bool ShowManegementText = true, bool hide = false)
         {
-            if (GameStates.introDestroyed is false) return "";
+            if (GameStates.introDestroyed is false || KickCan.NowKickCanMode) return "";
             var pc = GetPlayerById(playerId);
             if (pc == null) return "";
             var cr = pc.GetCustomRole();

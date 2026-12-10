@@ -131,6 +131,7 @@ namespace TownOfHost
                             if (SuddenDeathMode.SuddenPlayerArrow.GetBool()) SuddenDeathMode.ItijohoSend();
                         }
                         MurderMystery.OnFixedUpdate();
+                        KickCan.OnFixedUpdate();
 
                         if (!GameStates.IsMeeting && timer is 7)
                         {

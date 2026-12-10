@@ -34,7 +34,7 @@ public sealed class Hatekiller : RoleBase , IImpostor
     }
     void SendRPC()
     {
-        if (!PlayerCatch.AnyModClient()) return;
+        if (!AmongUsClient.Instance.AmHost) return;
         using var sender = CreateSender();
         sender.Writer.Write(KillCooldown);
     }
@@ -63,22 +63,22 @@ public sealed class Hatekiller : RoleBase , IImpostor
     public float CalculateKillCooldown() => KillCooldown;
     public static void CheckVote(PlayerControl voter, PlayerControl voteFor, int numVotes)
     {
-        bool nullflag = false;
-        if (voter is null)
-        {
+        //bool nullflag = false;
+        if (voter is null) return;
+        /*{
             nullflag = true;
             Logger.Error("voterがnull!", "HateKiller");
-        }
-        if (voteFor is null)
-        {
+        }*/
+        if (voteFor is null) return;
+        /*{
             nullflag = true;
             Logger.Error("voteForがnull!", "HateKiller");
-        }
-        if (nullflag)
-        {
-            Logger.Error("voterまたはvoteForがnullのためreturn", "HateKiller");
+        }*/
+        //if (nullflag)
+        /*{
+            Logger.Error("voterまたはvoteForがnullです", "HateKiller");
             return;
-        }
+        }*/
         if (voteFor.GetRoleClass() is not Hatekiller hatekiller) return;
         if (hatekiller.KillCooldown <= MinKillCooldown)
         {

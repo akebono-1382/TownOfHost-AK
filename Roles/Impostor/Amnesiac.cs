@@ -2,12 +2,10 @@ using System;
 using System.Collections.Generic;
 using AmongUs.GameOptions;
 using Hazel;
-using TownOfHost.Roles.AddOns.Common;
 using TownOfHost.Roles.Core;
 using TownOfHost.Roles.Core.Interfaces;
 using TownOfHost.Roles.Crewmate;
 using UnityEngine;
-using static TownOfHost.Roles.Impostor.Assassin;
 
 namespace TownOfHost.Roles.Impostor;
 
@@ -92,7 +90,7 @@ public sealed class Amnesiac : RoleBase, IImpostor, IUsePhantomButton, IDoubleTr
             if (data.Key.IsImpostor() is false && data.Key
                 is not CustomRoles.Remotekiller and not CustomRoles.GrimReaper
                 and not CustomRoles.Havoc and not CustomRoles.Raccoon
-                && data.Key is not CustomRoles.NotAssigned) continue;
+                and not CustomRoles.NotAssigned) continue;
 
             if (data.Key is CustomRoles.AlienHijack or CustomRoles.Mafia or CustomRoles.Godfather
                          or CustomRoles.Janitor or CustomRoles.Amnesiac
@@ -107,7 +105,7 @@ public sealed class Amnesiac : RoleBase, IImpostor, IUsePhantomButton, IDoubleTr
     enum Options
     {
         AmnesiacCantKillImpostor,
-        AmnesiacMatchSettingstoSheriff,
+        //AmnesiacMatchSettingstoSheriff,
         AmnesiacRealize,//←がONの状態での追加設定↓
         AssasinHasOtherRole,
         AssassinHaveRole,
@@ -149,7 +147,7 @@ public sealed class Amnesiac : RoleBase, IImpostor, IUsePhantomButton, IDoubleTr
         haverole = CustomRoles.NotAssigned;
     }
     public override void OverrideTrueRoleName(ref Color roleColor, ref string roleText) =>
-        //記憶喪失者表示いらないかも。
+    //記憶喪失者表示いらないかも。
         roleText = Translator.GetString($"{haverole}").Color(UtilsRoleText.GetRoleColor(haverole)) + Translator.GetString("Amnesiac");
     //併せ持ちのが短かったらそっちにする
     public float CalculateKillCooldown() =>

@@ -211,9 +211,6 @@ public sealed class EvilChainer : RoleBase, IImpostor, IUsePhantomButton
         bool a = Chain.Count >= OneChainMax.GetInt() && OneChainMax.GetInt() != 0;
         if (a is false || NowLimit <= 0) return "";
 
-        return Utils.ColorString(
-            Palette.ImpostorRed,
-            GetString("BloodlustAbilityExposed")
-            );
+        return Utils.ColorString(Palette.ImpostorRed, GetString("BloodlustAbilityExposed"));
     }*/
 }

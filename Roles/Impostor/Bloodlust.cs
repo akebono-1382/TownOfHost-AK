@@ -5,6 +5,7 @@ using UnityEngine;
 using TownOfHost.Roles.Core;
 using TownOfHost.Roles.Core.Interfaces;
 using System.Collections.Generic;
+using TownOfHost.Attributes;
 
 namespace TownOfHost.Roles.Impostor;
 
@@ -28,12 +29,11 @@ public sealed class Bloodlust : RoleBase, IImpostor, IUsePhantomButton
     public Bloodlust(PlayerControl player)
         : base(RoleInfo, player)
     {
-        Bloodlusts = new();
     }
-    public void OnClick(ref bool AdjustKillCooldown, ref bool? ResetCooldown)
+    [GameModuleInitializer]
+    public static void Init()
     {
-        AdjustKillCooldown = true;
-        ResetCooldown = false;
+        Bloodlusts.Clear();
     }
     static HashSet<Bloodlust> Bloodlusts;
     static OptionItem OptionKillCooldown;
@@ -70,6 +70,12 @@ public sealed class Bloodlust : RoleBase, IImpostor, IUsePhantomButton
         {
             AURoleOptions.PhantomCooldown = OptionTimeUntilRed.GetFloat() + Main.LagTime;
         }
+    }
+
+    public void OnClick(ref bool AdjustKillCooldown, ref bool? ResetCooldown)
+    {
+        AdjustKillCooldown = true;
+        ResetCooldown = false;
     }
     public override bool CanUseAbilityButton() => Player.IsAlive();
     public override string GetLowerText(PlayerControl seer, PlayerControl seen = null, bool isForMeeting = false, bool isForHud = false)
