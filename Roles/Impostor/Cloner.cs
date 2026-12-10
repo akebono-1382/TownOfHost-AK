@@ -30,13 +30,13 @@ namespace TownOfHost.Roles.Impostor
             player
         )
         {
-            player = null;
-            //now = 0;
+            KillCooldown = OptionKillCoolDown.GetFloat();
+            Cooldown = OptionCoolDown.GetFloat();
             use = OptUseCount.GetInt() == 0 ? -50 : OptUseCount.GetInt();
         }
-        static OptionItem KillCoolDown;
-        static OptionItem CoolDown;
-        static OptionItem OptUseCount;
+        private static OptionItem OptionKillCoolDown; static float KillCooldown;
+        private static OptionItem OptionCoolDown; static float Cooldown;
+        private static OptionItem OptUseCount;
         int use;
         /*public static IEnumerable<PlayerControl> AllDeadPlayerControls =>
             PlayerCatch.AllPlayerControls.ToArray().Where(p => p != null && !p.IsAlive() &&
@@ -45,19 +45,19 @@ namespace TownOfHost.Roles.Impostor
         int now;*/
         private static void SetupOptionItem()
         {
-            KillCoolDown = FloatOptionItem.Create(RoleInfo, 3, GeneralOption.KillCooldown, new(0, 180, 0.5f), 30f, false)
+            OptionKillCoolDown = FloatOptionItem.Create(RoleInfo, 3, GeneralOption.KillCooldown, new(0, 180, 0.5f), 30f, false)
                 .SetValueFormat(OptionFormat.Seconds);
-            CoolDown = FloatOptionItem.Create(RoleInfo, 4, GeneralOption.Cooldown, OptionBaseCoolTime, 30f, false)
+            OptionCoolDown = FloatOptionItem.Create(RoleInfo, 4, GeneralOption.Cooldown, OptionBaseCoolTime, 30f, false)
                 .SetValueFormat(OptionFormat.Seconds);
             OptUseCount = IntegerOptionItem.Create(RoleInfo, 5, GeneralOption.OptionCount, new(0, 99, 1), 0, false)
                 .SetValueFormat(OptionFormat.Times).SetZeroNotation(OptionZeroNotation.Infinity);
         }
-        public float CalculateKillCooldown() => KillCoolDown.GetFloat();
+        public float CalculateKillCooldown() => KillCooldown;
         //bool IUsePhantomButton.IsPhantomRole => use > 0 || use < -20;
         //bool IUsePhantomButton.IsresetAfterKill => false;
         public override void ApplyGameOptions(IGameOptions opt)
         {
-            AURoleOptions.ShapeshifterCooldown = CoolDown.GetFloat();
+            AURoleOptions.ShapeshifterCooldown = Cooldown;
             AURoleOptions.ShapeshifterDuration = 0.1f;
             AURoleOptions.ShapeshifterLeaveSkin = false;
             //AURoleOptions.PhantomCooldown = CoolDown.GetFloat();
