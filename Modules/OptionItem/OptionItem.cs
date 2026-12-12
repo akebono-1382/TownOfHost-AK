@@ -135,7 +135,7 @@ namespace TownOfHost
 #if DEBUG
                 IdDuplicated = true;
 #endif
-                Logger.Error($"ID:{id}が重複しています name:{name} : {_fastOptions[id].Name}", "OptionItem");
+                Logger.Error($"ID:{id}が重複しています name:{name} : {_fastOptions[id].Name} Itemname : {_fastOptions[id]}", "OptionItem");
             }
             if (name == "KillCooldown")
             {

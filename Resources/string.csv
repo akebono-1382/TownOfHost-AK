@@ -94,6 +94,7 @@
 "Hatekiller","Hate Killer","ヘイトキラー"
 "EvilWalker","Evil Walker","イビルウォーカー"
 "VentLocker","VentLocker","ベントロッカー"
+"Eclipse","Eclipse","エクリプス"
 "#ImpostorName"
 
 "# マッドメイト系役職"
@@ -430,6 +431,7 @@
 "HatekillerInfo","","疑心こそが力となる"
 "EvilWalkerInfo","","インポスターの為、歩き続けるのだ"
 "EvilSwapperInfo","","会議を錯乱させろ"
+"EclipseInfo","","災いが降り注ぐ"
 "#ImpostorInfo"
 
 "# マッドメイト系役職"
@@ -715,6 +717,7 @@
 "HatekillerInfoLong","","会議で自身に投票された票数1票につき、1ターンだけキルクールが設定値だけ減少する。(設定有)"
 "EvilWalkerInfoLong","","インポスターだが部屋に行くタスクが割り当てられる。\n生存中に部屋に行くタスクをすべて完了させると、その時点でインポスター勝利できる。\nこの役職の部屋に行くタスクはクルーのタスク勝利には影響しない。"
 "EvilSwapperInfoLong","","既定の人数キルした状態で会議で自投票後二人のプレイヤーに投票すると二人の票数を会議後入れ替えることができる。"
+"EclipseInfoLong","","クールダウンが明けた状態でペットを撫でると一定時間後その場に自身にのみマークを設置する。\nマークを設置中は動けない。\nマークを二つ以上設置しようとすると古いマークが消去される。\nマークを設置した状態でファントムボタンを押すと、一定時間後マークから一定範囲内にいる自身含むすべてのプレイヤーをキルする。\nマーククールダウンは役職名の横に表示される。"
 "#ImpostorInfoLong"
 
 "# マッドメイト系役職"
@@ -873,6 +876,7 @@
 "FloristDesc","{0}{1}{2}{3}{4}","キルボタンが光っている状態でワンクリックボタンを使用し<b>{3}</b>秒近づくことで、1番近くにいるプレイヤー(インポスターを除く)に花を植え付けることができる。\n一番近いプレイヤーがすでに花を植え付けいるプレイヤーの場合、花に水をやることができる。水をやると花が<b>{0}</b>回成長する。\nまた、会議開始時にも<b>{1}</b>回成長する。\n花が<b>{2}</b>回成長するとその花が植え付けられていたプレイヤーは死亡する。\nフローリスト自身と仲間のインポスターは花を植えられたプレイヤーの名前横に▼(成長回数)と表示される。{4}"
 "FloristDesctarget","","\n<u>花を植え付けられた本人にも花を植え付けた最初の会議後から自身の残り成長回数が見える。</u>"
 "UnderdogDesc","{0} Alive impostors => killcool is {1} sec","生存しているインポスターが<b>{0}</b>人になるとキルクールダウンが<b>{1}</b>秒になる。"
+"EclipseDesc","{0}{1}","クールダウンが明けた状態でペットを撫でると<b>{0}</b>秒後その場に自身にのみマークを設置する。\nマークを設置中は動けない。\nマークを二つ以上設置しようとすると古いマークが消去される。\nマークを設置した状態でファントムボタンを押すと、<b>{1}</b>秒後マークから一定範囲内にいる自身含むすべてのプレイヤーをキルする。\nマーククールダウンは役職名の横に表示される。"
 
 "# MadmateDescInfos"
 
@@ -1643,6 +1647,12 @@
 "HatekillerSelfVote","Count Self Vote","自投票もカウントする"
 "WarlockOneClick","One Click","ワンクリックボタンで呪うようにする"
 "WarlockCantMoveTime","","呪いキル後動けない時間"
+"EclipseMarkCooldown","Mark Cooldown","マーククールダウン"
+"EclipseMarkTime","Mark Time","マークにかかる時間"
+"EclipseMeetingreset","Meeting Reset","会議後マークをリセットする"
+"EclipseMarkReset","Mark Reset Shot Cooldown","マーク使用時メテオクールをリセットする"
+"EclipseShotCooldown","Shot Cooldown","メテオクールダウン"
+"EclipseWarningTime","Warning Time","隕石投下の警告時間"
 
 "## MadMate Role Setting"
 "MadmateOption","MadMate Options","マッドメイト系役職の設定"
@@ -2491,6 +2501,7 @@
 "VampirePlaceLower","","ファントムボタン → ニンニク設置"
 "TaskModeText","[Task]","[タスク]"
 "KillModeText","[Kill]","[キル]"
+"Eclipse_OtherLower","!! Shot !!","!!隕石注意!!"
 
 "## かくれんぼ設定"
 "HideAndSeekOptions","Hide and Seek Settings","かくれんぼの設定","躲猫猫设置","躲貓貓設定","Настройки Пряток","Configurações do Esconde-Esconde",""

@@ -168,7 +168,7 @@ public static class MeetingHudPatch
             MeetingStates.MeetingCalled = true;
             GameStates.ExiledAnimate = false;
 
-            if (Options.ExHideChatCommand.GetBool() && !Assassin.NowUse && Utils.IsRestriction() is false)
+            if (Options.ExHideChatCommand.GetBool() && !Assassin.NowUse/* && Utils.IsRestriction() is false*/) //cmdなくても
             {
                 ChatManager.StratMeetingSetDead();
             }

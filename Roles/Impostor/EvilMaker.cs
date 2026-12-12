@@ -49,7 +49,7 @@ public sealed class EvilMaker : RoleBase, IImpostor, IUsePhantomButton
     public override void ApplyGameOptions(IGameOptions opt) => AURoleOptions.PhantomCooldown = AbilityCooldown;
     public void OnClick(ref bool AdjustKillCooldown, ref bool? ResetCooldown)
     {
-        ResetCooldown = true;
+        ResetCooldown = false;
 
         if (Used) return;
 
@@ -58,6 +58,7 @@ public sealed class EvilMaker : RoleBase, IImpostor, IUsePhantomButton
         if ((target.GetCustomRole() is CustomRoles.SKMadmate or CustomRoles.King or CustomRoles.Merlin or CustomRoles.AlienHijack || target.IsTeammate(Player)) && !SuddenDeathMode.NowSuddenDeathMode) return;
         if (target.Is(CustomRoles.Loyal)) return;
 
+        ResetCooldown = true;
         Used = true;
         AdjustKillCooldown = false;
         if (SuddenDeathMode.NowSuddenDeathTemeMode)

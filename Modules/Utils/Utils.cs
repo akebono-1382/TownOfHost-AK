@@ -155,13 +155,14 @@ namespace TownOfHost
             };
         }
         public static bool NowKillFlash = false;
-        public static void KillFlash(this PlayerControl player, bool force = false, bool blackout = true)
+        public static void KillFlash(this PlayerControl player, bool force = false, bool blackout = true, bool check = true, float durat = -1)
         {
             //キルフラッシュ(ブラックアウト+リアクターフラッシュ)の処理
             bool ReactorCheck = IsActive(GetCriticalSabotageSystemType());
 
             var Duration = Options.KillFlashDuration.GetFloat();
             if (ReactorCheck) Duration += 0.2f; //リアクター中はブラックアウトを長くする
+            if (durat != -1) Duration = durat;
 
             //実行
             var state = PlayerState.GetByPlayerId(player.PlayerId);

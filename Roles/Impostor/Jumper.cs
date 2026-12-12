@@ -75,7 +75,7 @@ public sealed class Jumper : RoleBase, IImpostor, IUsePhantomButton
     {
         JumperOneCoolTime, JumperCCoolTime, JumperJumpcount, JumperJumpDis, JumperDistance
     }
-    static Dictionary<int, float> junpdis = new()
+    public static Dictionary<int, float> junpdis = new()
     {
         { 1, 1.22f},
         { 2,  1.82f },

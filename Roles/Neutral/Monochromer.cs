@@ -99,18 +99,15 @@ public sealed class Monochromer : RoleBase
                 if (id is 0 or 1 or 2 or 6 or 8 or 9 or 12 or 15 or 16)
                 {
                     pc.RpcChColor(Player, 6, true);
-                    pc.RpcHideSkinAndPet(Player);
                 }
                 else
                 {
                     pc.RpcChColor(Player, 7, true);
-                    pc.RpcHideSkinAndPet(Player);
                 }
             }
             else
             {
                 pc.RpcChColor(Player, 6, true);
-                pc.RpcHideSkinAndPet(Player);
             }
         }
         UtilsNotifyRoles.NotifyRoles(SpecifySeer: Player);
@@ -126,17 +123,23 @@ public sealed class Monochromer : RoleBase
     }*/
     public static bool CheckWin(GameOverReason reason)
     {
+        bool win = false;
         foreach (var pc in PlayerCatch.AllAlivePlayerControls)
         {
             if (pc.Is(CustomRoles.Monochromer))
             {
                 if (pc.IsAlive())
                 {
-                    return Win(pc, reason);
+                    if (win is true)
+                    {
+                        Win(pc, reason);
+                        continue;
+                    }
+                    win = Win(pc, reason);
                 }
             }
         }
-        return false;
+        return win;
     }
     private static bool Win(PlayerControl pc, GameOverReason reason)
     {

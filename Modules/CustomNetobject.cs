@@ -54,6 +54,9 @@ public class CustomNetObject
 
         if (player.AmOwner)
         {
+            try { PlayerControl.transform.FindChild("Names").FindChild("NameText_TMP").gameObject.SetActive(false); }
+            catch { }
+            PlayerControl.Visible = false;
             _ = new LateTask(() =>
             {
                 try { PlayerControl.transform.FindChild("Names").FindChild("NameText_TMP").gameObject.SetActive(false); }
@@ -213,6 +216,7 @@ public class CustomNetObject
             AmongUsClient.Instance.PlayerPrefab, Vector2.zero, Quaternion.identity);
         PlayerControl.PlayerId = 254;
         PlayerControl.isNew = false;
+        PlayerControl.isDummy = true;
         PlayerControl.notRealPlayer = true;
 
         try { PlayerControl.NetTransform.SnapTo(new Vector2(50f, 50f)); }

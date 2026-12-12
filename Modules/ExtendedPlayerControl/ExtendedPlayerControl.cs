@@ -378,7 +378,7 @@ namespace TownOfHost
             return isSidekickableCustomRole ||
                role.CanMakeMadmate();
         }
-        public static bool IsModClient(this PlayerControl player) => Main.playerVersion.ContainsKey(player.PlayerId);
+        public static bool IsModClient(this PlayerControl player) => Main.playerVersion.ContainsKey(player.PlayerId) || player.PlayerId == 0;
 
         ///<summary>
         ///プレイヤーのRoleBehaviourのGetPlayersInAbilityRangeSortedを実行し、戻り値を返します。

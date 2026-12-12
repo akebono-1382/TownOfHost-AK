@@ -741,27 +741,27 @@ namespace TownOfHost
             if (CustomWinnerHolder.WinnerTeam is not CustomWinner.Default) return;
             pc.RpcSetPet("");
 
-            foreach (var ap in PlayerCatch.AllPlayerControls)
+            /*foreach (var ap in PlayerCatch.AllPlayerControls.Where(p => p.PlayerId != pc.PlayerId))
             {
-                var petId = "";
+                var petId = "pet_EmptyPet";
                 if (ap.GetClient() == null) continue;
-                if (pc.PlayerId == ap.PlayerId && pc.IsAlive()) continue; //petId = petid;
+                //if (pc.PlayerId == ap.PlayerId && pc.IsAlive()) petId = petid;
 
                 MessageWriter writer = AmongUsClient.Instance.StartRpcImmediately(pc.NetId, (byte)RpcCalls.SetPetStr, SendOption.None, ap.GetClientId());
                 writer.Write(petId);
                 writer.Write(pc.GetNextRpcSequenceId(RpcCalls.SetPetStr));
                 AmongUsClient.Instance.FinishRpcImmediately(writer);
-            }
-            
-            /*if (pc.IsAlive() && pc.GetClient() != null)
+            }*/
+
+            if (pc.IsAlive() && pc.GetClient() != null)
             {
                 MessageWriter writer = AmongUsClient.Instance.StartRpcImmediately(pc.NetId, (byte)RpcCalls.SetPetStr, SendOption.None, pc.GetClientId());
                 writer.Write(petid);
                 writer.Write(pc.GetNextRpcSequenceId(RpcCalls.SetPetStr));
                 AmongUsClient.Instance.FinishRpcImmediately(writer);
-            }*/
-
-            pc.RawSetPet(pc.PlayerId == PlayerControl.LocalPlayer.PlayerId ? petid : "pet_EmptyPet", pc.Data.DefaultOutfit.ColorId);
+            }
+            if (pc.PlayerId == PlayerControl.LocalPlayer.PlayerId) return;
+            pc.RawSetPet("pet_EmptyPet", pc.Data.DefaultOutfit.ColorId);
         }
         public static void AllPlayerOnlySeeMePet() => PlayerCatch.AllPlayerControls.Do(pc => pc.OnlySeeMyPet(Camouflage.PlayerSkins.TryGetValue(pc.PlayerId, out var outfit) ? outfit.PetId : ""));
     }

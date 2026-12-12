@@ -10,6 +10,7 @@ using TownOfHost.Roles.Crewmate;
 using TownOfHost.Roles.Impostor;
 using TownOfHost.Roles.Vanilla;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace TownOfHost.Roles.Neutral;
 
@@ -64,6 +65,7 @@ public sealed class Vulture : RoleBase, IKillFlashSeeable, IAdditionalWinner, IP
         OptKillflashTaskcount = OptionKillflashtaskcount.GetInt();
         OptOnikuArrowtaskcount = OptionOnikuArrowtskcount.GetInt();
         OptVentInTime = OptionVentIntime.GetFloat();
+        PetEat = OptionPetEat.GetBool();
         OptVentCooldown = OptionVentCooldown.GetFloat();
 
         CustomRoleManager.MarkOthers.Add(GetMarkOthers);

@@ -51,7 +51,7 @@ public sealed class AntiReporter : RoleBase, IImpostor, IUsePhantomButton
         AntiReporterResetse
     }
     static float Cooldown;
-    static int Use;
+    int Use;
     static bool AntiReporterResetMeeting;
     static float AntiReporterResetse;
     private static void SetupOptionItem()

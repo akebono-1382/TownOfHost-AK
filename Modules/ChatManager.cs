@@ -674,7 +674,7 @@ namespace TownOfHost.Modules.ChatManager
         {
             if (!AmongUsClient.Instance.AmHost) return;
 
-            if (Utils.IsRestriction() is false)
+            //if (Utils.IsRestriction() is false)
             {
                 _ = new LateTask(() =>
                 {

@@ -46,7 +46,8 @@ namespace TownOfHost
     {
         KillSound,
         TaskComplete,
-        TaskUpdate
+        TaskUpdate,
+        ReactorSound
     }
     [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.HandleRpc))]
     internal class RPCHandlerPatch
@@ -453,6 +454,9 @@ namespace TownOfHost
                         break;
                     case Sounds.TaskUpdate:
                         _ = SoundManager.Instance.PlaySound(DestroyableSingleton<HudManager>.Instance.TaskUpdateSound, false, 0.8f);
+                        break;
+                    case Sounds.ReactorSound:
+                        _ = SoundManager.Instance.PlaySound(DestroyableSingleton<ShipStatus>.Instance.SabotageSound, false, 0.8f);
                         break;
                     default:
                         break;

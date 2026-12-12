@@ -650,7 +650,7 @@ public static class CustomRoleManager
         var sb = new StringBuilder(100);
         foreach (var lower in LowerOthers)
         {
-            sb.Append(lower(seer, seen, isForMeeting, isForHud));
+            sb.Append(lower(seer, seen, isForMeeting/*, isForHud*/, seer.IsModClient()));
         }
         return sb.ToString();
     }
@@ -903,6 +903,7 @@ public enum CustomRoles
     Hatekiller,
     EvilWalker,
     VentLocker,
+    Eclipse,
     //DEBUG only Impostor
     //Madmate
     MadGuardian,

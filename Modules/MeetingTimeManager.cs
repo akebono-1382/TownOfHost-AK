@@ -33,6 +33,10 @@ namespace TownOfHost.Modules
         }
         public static void OnReportDeadBody()
         {
+            foreach (var mark in MarkDummy.Instances)
+            {
+                mark.OnMeeting();
+            }
             if (Roles.Crewmate.Balancer.Id != 255 && Roles.Crewmate.Balancer.target1 is not 255 && Roles.Crewmate.Balancer.target1 is not 255)
             {
                 Balancer(Roles.Crewmate.Balancer.meetingtime);

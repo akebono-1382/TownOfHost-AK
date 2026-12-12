@@ -939,6 +939,7 @@ namespace TownOfHost
                 case From.TownOfHost_hamo: Fromtext += "<#fb85ff>TownOfHost-hamo</color>"; break;
                 case From.TownOfHost_Pko: Fromtext += "<#FF9631>TownOfHost-Pko</color>"; break;
                 case From.Endless_Host_Roles: Fromtext += "<#00ffff>EndlessHostRoles</color>"; break;
+                case From.UchuAddon: Fromtext += $"<#0065f4>{from}</color>"; break;
             }
             if (Main.UsingJapanese)
             {

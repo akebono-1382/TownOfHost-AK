@@ -32,7 +32,8 @@ public enum From
     TownOfHost_K,
     TownOfHost_hamo,
     TownOfHost_Pko,
-    Endless_Host_Roles
+    Endless_Host_Roles,
+    UchuAddon
 }
 public class SimpleRoleInfo
 {
